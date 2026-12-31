@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-24T10:18:36.765Z",
+  "roomId": 2130,
+  "match": "#1莉雅水v7final vs TechAle — gameLog (8)",
+  "summary": "Partita col preset 8 (Linnea + Furina + Illuga tutor MA) contro Linnea/Jahoda/Hydro Tulpa (Fell Dragon + Fierce/Friendly). Il log dura 2 round (3m57) e si ferma a phase=end del R2 senza gameEnd: Linnea e Furina KO, resta solo Illuga a 2 HP contro Linnea 3, Jahoda 10 e Hydro Tulpa 9. Errori chiave: (1) dopo la Capture scontata avevi 4 dadi (Dendro×3, Cryo); Narration al 32 converte Cryo in Geo e la seconda Capture a costo pieno al 33 ne costa 3, lasciandoti 1 solo Dendro: lo switch a Furina al 40 consuma l'ultimo dado e Salon R1 non parte; (2) hai giocato Silver in R1 senza Salon (ordine sbagliato: Salon deve entrare prima di Silver), poi Salon è arrivata solo in R2 dopo Silver; (3) avevi Friendly Companion (step27) e Fierce Companion (step34) in mano e non li hai mai giocati; (4) al step62, con Illuga attivo e 4 dadi, hai usato Dawnbearing Songbird (3 dadi) invece di Fierce+Friendly (2 dadi, con Salon u2) che faceva molti più danni e poteva eliminare Linnea avversaria. Lost Legacies è rimasta in mano tutta la partita.",
+  "roundComments": {
+    "1": "Apertura senza Hydro/Omni ma con Witch×2, Flowing Rings, Narration e Lost. Linea MA corretta (Flowing → Witch → tune Seats → MA → Capture gratuita → Capture scontata → Friendly), ma poi hai speso 3 dadi per una seconda Capture a costo pieno (step33) e sei rimasto a 1 dado: lo switch a Furina (step40) è arrivato a 0 dadi e Salon R1 non è stata castata. Silver è stata giocata in R1 (step43) senza Salon: Ferocity R1 persa. Fierce Companion (step34) e Friendly Companion (step27) sono rimasti in mano tutta la partita. L'avversario intanto ha sviluppato Fell Dragon (step51) e il combo Fierce+Friendly (step52-53) che ha ucciso Furina.",
+    "2": "A inizio R2 Furina 6 HP, Linnea 3, Illuga 10; avversario Linnea 7 con Silver F2. Casti Salon R2 (step48) ma è tardi e ora Salon entra dopo Silver. Al step53 l'avversario con Fierce+Friendly uccide Furina (6→0) e danneggia Illuga (10→4); poi burst (step54) porta Illuga a 1. Switch a Linnea a 3 HP (step55) e Capture scontata (step59) portano Linnea avversaria a 3, ma Ultimate Surfing Buddy (step61) uccide Linnea tua e rimuove Silver. Resta Illuga con 4 dadi e Fierce+Friendly in mano: al step62 scegli Dawnbearing Songbird (3 dadi, 3 danni) invece di Fierce+Friendly (2 dadi, con Salon u2 ≈ 6 danni tra trigger immediati e End Phase): Linnea avversaria resta a 3. Lost Legacies/Witch/Flowing/Cleaning restano in mano."
+  },
+  "steps": {
+    "18": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Flowing Rings gratis su Linnea",
+      "text": "Equipaggi Flowing Rings (0 cost): disegnerai 1 carta dopo il prossimo Normal Attack (Capture Protocol).",
+      "tags": [
+        "Flowing Rings",
+        "R1"
+      ]
+    },
+    "19": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Witch's Homework → Master Adventurer",
+      "text": "Prima ricerca MA con Witch's Homework (1 dado Pyro). Con MA in mano puoi equipaggiarlo subito.",
+      "tags": [
+        "tutor",
+        "MA"
+      ]
+    },
+    "20": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Elemental Tuning di Seats → Geo",
+      "text": "Scarti il token Seats (0 cost) con Elemental Tuning per convertire Electro in Geo: fissi il colore per MA. Buon uso del fodder.",
+      "tags": [
+        "tuning",
+        "Geo",
+        "Seats"
+      ]
+    },
+    "21": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Master Adventurer + Capture gratuita",
+      "text": "MA su Linnea: free Capture 2 danni a Linnea avversaria (11→9) + Rare-Colored Capybara nemico; poi ottieni anche Silver Capybara (step22).",
+      "tags": [
+        "MA",
+        "Capture"
+      ]
+    },
+    "26": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Capture scontata (1 Geo) → Friendly Companion",
+      "text": "Usi la discount di MA (1 dado Geo) per la Capture: 2 danni a Linnea avversaria (9→7) e cattura Half-Tulpa usage 2→1 → Friendly Companion in mano (step27).",
+      "tags": [
+        "Capture",
+        "Friendly",
+        "R1"
+      ]
+    },
+    "27": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Friendly Companion ottenuta in R1",
+      "text": "Hai Friendly Companion in mano già dal R1: con un summon adatto (Salon/Silver/Toy) è un trigger extra di End Phase. La terrai in mano fino alla fine senza mai giocarla.",
+      "tags": [
+        "Friendly",
+        "R1"
+      ]
+    },
+    "33": {
+      "kind": "mistake",
+      "severity": 3,
+      "title": "Capture a costo pieno (3 dadi): niente Salon in R1",
+      "text": "Dopo la Capture scontata del 26 avevi 4 dadi (Dendro×3, Cryo); al 32 Narration trasforma Cryo in Geo (resti con Dendro×3+Geo) e al 33 la seconda Capture a costo pieno costa 3 dadi (2 Dendro+1 Geo), lasciandoti 1 solo Dendro. Alternativa: non fare la seconda Capture e conservare i 4 dadi per switch Furina (1) + Salon (3); oppure, se vuoi comunque la Capture, sappi che resti a 1 dado e Salon R1 non è castabile. Al 40 switchi Furina usando l'ultimo dado e Salon R1 non parte. La linea corretta: MA → free Capture → Capture scontata → switch Furina (1) → Elemental Tuning di Lost/Witch/Narration per convertire i 3 dadi in Hydro → Salon (3) → Silver (0). Rinunci a 2 danni/Fierce (che comunque non userai), ma entri in R2 con Salon prima di Silver e Ferocity da R1.",
+      "tags": [
+        "R1",
+        "Capture",
+        "Salon",
+        "ordine",
+        "dado sprecato"
+      ]
+    },
+    "34": {
+      "kind": "mistake",
+      "severity": 2,
+      "title": "Fierce Companion in mano dal R1, mai giocata",
+      "text": "Con la Capture a costo pieno ottieni Fierce Companion (step34). Insieme a Friendly Companion (step27) era il tuo combo più forte, ma le tieni entrambe in mano per tutta la partita. Con Salon/Toy/Silver sul campo, Fierce + Friendly triggera Fierce due volte e ritriggera tutti gli altri summon: è il tipo di combo che l'avversario ha usato al step53 per ucciderti Furina. Vanno giocate appena hai una finestra di 2 dadi, non tenute fino alla fine.",
+      "tags": [
+        "Fierce",
+        "Friendly",
+        "combo",
+        "mano"
+      ]
+    },
+    "40": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Switch Furina con l'ultimo dado: Salon impossibile",
+      "text": "Lo switch Linnea→Furina costa 1 dado Dendro e ti lascia a 0 dadi: Salon Solitaire costa 3 Hydro, quindi in R1 non la casti. Lo switch difensivo è ragionevole (Linnea era a 2 HP), ma il dado per Salon andava riservato prima.",
+      "tags": [
+        "switch",
+        "Furina",
+        "Salon",
+        "R1"
+      ]
+    },
+    "43": {
+      "kind": "mistake",
+      "severity": 3,
+      "title": "Silver giocata in R1 senza Salon",
+      "text": "Giochi Silver Capybara in R1 (step43) con Salon assente. Silver deve entrare DOPO Salon: Salon End Phase le dà +Ferocity e la sua esplosione scala su quella Ferocity. Senza Salon in R1, Silver fa usage 2→1 senza accumulare Ferocity; quando casti Salon in R2 (step48) Salon entra dopo Silver nell'ordine dei summon, quindi Silver triggera/explode prima di Salon e non sfrutta i trigger di Salon. Se Salon non è in campo in R1, Silver va tenuta in mano per R2 dopo Salon (oppure casti Salon R1 come da linea corretta).",
+      "tags": [
+        "Silver",
+        "Salon",
+        "ordine",
+        "Ferocity"
+      ]
+    },
+    "48": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Salon Solitaire castata in R2 (tardi, dopo Silver)",
+      "text": "Finalmente casti Salon (3 dadi) in R2, ma l'ordine è ormai Silver→Salon: la Ferocity R1 è persa e Silver non ha accumulato i trigger di Salon. Inoltre Friendly/Fierce sono ancora in mano: dopo Salon avevi 5 dadi, potevi iniziare il combo con Fierce (1) + Friendly (1) su Salon/Fierce prima di subire il combo avversario.",
+      "tags": [
+        "Salon",
+        "R2",
+        "ordine",
+        "Fierce",
+        "Friendly"
+      ]
+    },
+    "53": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Furina KO dal combo Fierce+Friendly avversario",
+      "text": "L'avversario gioca Fierce (step52) + Friendly (step53): Fierce triggera tutti i summon (Fell Dragon, Half-Tulpa, Toy Guard, Silver) e uccide Furina (6→0), poi Illuga scende a 4. È lo stesso combo che avevi in mano tu (Fierce step34 + Friendly step27) e che non hai mai usato.",
+      "tags": [
+        "Furina",
+        "combo",
+        "Fierce",
+        "Friendly"
+      ]
+    },
+    "55": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Switch a Linnea a 3 HP",
+      "text": "Torni su Linnea (3 HP) per usare la discount/Capture, lasciando Illuga a 1 HP in panchina. Linnea è esposta a Capture e Ultimate Surfing Buddy: al step56 scende a 1 e al step61 muore.",
+      "tags": [
+        "switch",
+        "Linnea",
+        "R2"
+      ]
+    },
+    "58": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Lost Legacies e Witch's Homework ancora in mano",
+      "text": "Avevi Lost Legacies dal R1 (redraw completo+1 a costo 0) e la seconda Witch's Homework in mano: invece di ciclare le carte morte (Lost/Witch/Flowing/Cleaning) con Lost Legacies, resti con una mano bloccata e senza secondo MA/Salon. Lost Legacies va usata quando la mano è piena di carte inutilizzate e non hai pezzi chiave da salvare.",
+      "tags": [
+        "Lost Legacies",
+        "mano",
+        "ciclo"
+      ]
+    },
+    "62": {
+      "kind": "mistake",
+      "severity": 3,
+      "title": "Dawnbearing Songbird invece di Fierce+Friendly (con Salon u2)",
+      "text": "Dopo il KO di Linnea e lo switch a Illuga (step61) hai 4 dadi (Omni2, Geo2) e in mano Fierce Companion + Friendly Companion, con Salon u2 sul campo. Scegli Dawnbearing Songbird (2 Geo+Omni) per 3 danni a Linnea avversaria (6→3), lasciandoti 1 dado. Con Fierce (1) + Friendly (1) su Fierce: Fierce fa 2 Physical + ritriggera Salon (1 Hydro, più eventuale secondo colpo se alleato ≥6 HP), e in End Phase Fierce triggera di nuovo (2 Physical + Salon): molti più danni e proprio la linea che poteva eliminare Linnea avversaria a 6 HP. Fierce+Friendly era il lethal/valore che hai tenuto in mano tutta la partita.",
+      "tags": [
+        "Fierce",
+        "Friendly",
+        "Salon",
+        "Dawnbearing",
+        "ordine"
+      ]
+    },
+    "67": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Fine R2: Illuga 2 HP vs Linnea 3 + Jahoda 10 + Hydro Tulpa 9",
+      "text": "Il log si ferma a phase=end del R2 senza gameEnd. Restano Illuga 2 HP da solo contro Linnea 3, Jahoda 10 e Hydro Tulpa 9, con Fell Dragon/Half-Tulpa/Silver avversari sul campo: l'End Phase avversaria (Fell/Half-Tulpa) è letale su Illuga 2. La partita era già persa per gli errori di ordine R1 (Salon/Silver) e per Fierce+Friendly mai usato.",
+      "tags": [
+        "R2",
+        "fine",
+        "sconfitta"
+      ]
+    }
+  }
+}

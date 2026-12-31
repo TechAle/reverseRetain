@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-24T15:18:37.044Z",
+  "roomId": 9915,
+  "match": "TechAle vs #9🔥2莉叶林v7final — gameLog (12)",
+  "summary": "Partita col preset 8 (Linnea + Furina + Illuga tutor MA) contro Linnea + Illuga + Lyney (Fell Dragon ×2, Fierce/Friendly, Lava Blessing). Durata 5m04, 3 round, log troncato al step 85 senza gameEnd. R1 molto buono: Moonsign, MA+Capture, A Blessing sul Rare per dado, seconda Capture, switch Furina, Salon R1, Silver e Friendly su Salon (P1 Linnea 8→5, Silver F3→7 a fine R1). In R2 P1 con Capture+MA rimuove Salon u1 (step 48-49) e poi esegue il combo Fell Dragon (effect 4) + Fierce + Friendly: 2 (Fierce) + 2 (Silver F2) + 4 (Fell) = 8 danni esatti. Tu al step 51 switchi Furina 4 HP → Illuga 8 HP: la combo uccide Illuga, non Furina. Restando su Furina perdevi solo 4 HP e conservavi Illuga 8 (poi il burst Memo di P1 colpiva l'altro attivo). Dopo il combo però fai una grande rimonta: triple Capture con MA che uccide P1 Linnea (6→4→2→0) e rimuove Fierce, Woven + switch a Furina 1 HP come sacrificio calcolato per assorbire Fell Dragon (effect 5) al posto di Linnea 5 (step 74, scelta corretta), Silver F7 esplode su Lyney (10→2), Fierce+Friendly uccide Lyney, burst Memo su Illuga (10→7). Il log si ferma con Linnea 4 HP + Fierce u1 e in mano Fierce + Lumi Impressive contro Illuga 7 HP + Fell Dragon effect 5 u1: partita ancora aperta, troncata (probabile timeout).",
+  "roundComments": {
+    "1": "R1 molto solido: Moonsign (5), MA+Capture gratuita (6), A Blessing sul Rare u1 per +1 Geo (18), seconda Capture (19), poi dopo il turno P1 Witch→MA2 (29-30). Switch Linnea→Furina a 4 HP (33) e Salon R1 (37). Al 41-42 Silver + Friendly Companion su Salon: trigger immediato, P1 Linnea 8→5, Silver F0→3 (poi F7 a fine R1). A fine R1 TechAle ha Linnea 4, Furina 10, Illuga 9; P1 Linnea 5. Gli avversari hanno però già Fell Dragon ×2 in mano e P1 imposta Chenyu Vale/White Glove: il piano P1 è Fell Dragon + Fierce/Friendly.",
+    "2": "P1 apre con Sunyata Flower→Chang→Capture Protocol con MA: Furina 6→4 e rimuove il tuo Salon u1 (step 48-49). Tu fai Legend (50), ma al 51 switchi Furina 4→Illuga 8: P1 gioca Fell Dragon (effect 4, usage 3), Fierce e poi Friendly su Fierce → 2 (Fierce) + 2 (Silver F2 che si scarta) + 4 (Fell) = 8 danni esatti e Illuga muore (8→0). Restando su Furina perdevi solo 4 HP e tenevi Illuga 8; dopo il burst Memo di P1 (step 55) saresti stato molto più avanti. Dopo il combo P1 Linnea è a 6; dal 64 al 70 fai tre Capture Protocol (la prima scontata, poi due a costo pieno) e la uccidi (6→4→2→0), ottenendo Fierce/Friendly e rimuovendo il Fierce di P1. P1 passa a Lyney; tu Woven (73) e switch a Furina 1 HP (74) per far assorbire il Fell Dragon effect 5 a Furina invece che a Linnea 5: sacrificio calcolato giusto. R2 end: Furina muore (1→0), Linnea 5→6, Silver F7 esplode su P1 Lyney (10→2), P1 Fell usage 2→1.",
+    "3": "R3: P1 Lyney scende a 2 HP dopo Silver; usa Bewildering Lights su Linnea (6→3). Tu Fierce Companion (81) + Friendly Companion su Fierce (82): Fierce fa 2 Physical e uccide Lyney (2→0); P1 passa a Illuga 10. Cleaning Time converte Cryo→Geo (83), burst Memo (84) cura Linnea 3→4, fa 3 danni a Illuga (10→7) e crea Lumi Impressive Strike. P1 scarta/tuna Conclusive Ovation (85); il log finisce qui senza gameEnd. Resti con Linnea 4 HP, Fierce u1 sul campo, in mano Moon and Homeland, Fierce Companion, To the Moon, Lumi Impressive; P1 ha Illuga 7, Fell Dragon effect 5 u1 e White Glove u1. La posizione è ancora aperta (Fell Dragon effect 5 minaccia Linnea a fine turno), ma il log è troncato prima del risultato."
+  },
+  "steps": {
+    "5": {
+      "kind": "good", "severity": 0,
+      "title": "Moonsign: Ascendant Gleam a costo 0",
+      "text": "Apri con Moonsign (0 cost) e ottieni Seats Sacred and Secular. P1 intanto gioca Chang per Lava Blessing.",
+      "tags": ["R1", "Moonsign"]
+    },
+    "6": {
+      "kind": "good", "severity": 0,
+      "title": "MA + Capture gratuita: P1 Linnea 11→9 e primo Silver",
+      "text": "MA su Linnea + Capture Protocol gratis: 2 danni a P1 Linnea (11→9), Rare-Colored Capybara su P1 e primo Silver. Apertura corretta.",
+      "tags": ["R1", "MA", "Capture", "Silver"]
+    },
+    "18": {
+      "kind": "good", "severity": 0,
+      "title": "A Blessing sul Rare-Colored Capybara u1 → +1 Geo",
+      "text": "P1 ti ha lasciato un Rare-Colored Capybara usage 1: lo scarti con A Blessing per +1 Geo invece di lasciarlo scadere. Buona conversione di un summon in dado.",
+      "tags": ["R1", "A Blessing", "dadi"]
+    },
+    "19": {
+      "kind": "good", "severity": 0,
+      "title": "Seconda Capture: P1 Linnea 9→7",
+      "text": "Capture Protocol a 1 Geo: 2 danni a P1 Linnea (9→7), Linnea energia 2. Ottimo uso del dado Geo generato.",
+      "tags": ["R1", "Capture"]
+    },
+    "29": {
+      "kind": "good", "severity": 0,
+      "title": "Witch's Homework → MA2",
+      "text": "Witch trova il secondo Master Adventurer; al 30 lo equipaggi e fai Capture gratis: P1 Linnea 9→7 e Friendly Companion in mano (step 31).",
+      "tags": ["R1", "Witch", "MA2"]
+    },
+    "33": {
+      "kind": "good", "severity": 0,
+      "title": "Switch a Furina dopo la burst di P1 (Linnea 4 HP)",
+      "text": "P1 burst Memo porta Linnea 7→4; switch a Furina (12 HP) è il tank difensivo corretto. Poi Salon R1 (37).",
+      "tags": ["R1", "switch", "Furina"]
+    },
+    "37": {
+      "kind": "good", "severity": 0,
+      "title": "Salon Solitaire in R1",
+      "text": "Casti Salon Solitaire con 3 Hydro (2 Omni + 1 Hydro): Salon Members u2, Furina energia 1.",
+      "tags": ["R1", "Salon"]
+    },
+    "41": {
+      "kind": "good", "severity": 0,
+      "title": "Silver Capybara dopo Salon",
+      "text": "Giochi Silver DOPO Salon (step 41): riceverà Ferocity dai trigger di Salon.",
+      "tags": ["R1", "Silver", "Salon", "ordine"]
+    },
+    "42": {
+      "kind": "good", "severity": 0,
+      "title": "Friendly Companion su Salon: trigger immediato, P1 Linnea 8→5",
+      "text": "Friendly Companion su Salon ne aumenta l'usage e triggera subito l'End Phase: P1 Linnea 8→5, Illuga 10→9 per il self-piercing, Silver F0→3. A fine R1 Silver arriva a F7: valore enorme.",
+      "tags": ["R1", "Friendly", "Salon", "Silver"]
+    },
+    "48": {
+      "kind": "note", "severity": 0,
+      "title": "P1 Capture con MA: Furina 6→4 e rimuove il tuo Salon u1",
+      "text": "P1 usa Capture Protocol con MA: Furina scende 6→4 e il tuo Salon usage 1 viene rimosso (step 49), creando Fierce Companion in mano a P1. Il tuo Salon R1 era a usage 1 all'inizio del R2: vulnerabile alla Capture avversaria.",
+      "tags": ["R2", "P1", "Capture", "Salon"]
+    },
+    "50": {
+      "kind": "good", "severity": 0,
+      "title": "The Legend of Vennessa: ramp di dadi",
+      "text": "Legend converte 3 Electro in 4 dadi di colori diversi: +1 dado netto e colori utili. Buon ramp, ma poi il turno va speso con attenzione al combo P1.",
+      "tags": ["R2", "Legend", "dadi"]
+    },
+    "51": {
+      "kind": "mistake", "severity": 3,
+      "title": "Switch Furina 4 HP → Illuga 8 HP: P1 fa esattamente 8 danni e uccide Illuga",
+      "text": "Dopo la Capture P1 hai Furina a 4 HP e Illuga a 8. Scegli di switchare a Illuga per tankare, ma P1 ha Fell Dragon (effect 4, usage 3), Fierce Companion e Friendly Companion: al 54 Friendly su Fierce fa 2 (Fierce) + 2 (Silver F2 che si scarta e esplode) + 4 (Fell Dragon) = 8 danni esatti, uccidendo Illuga (8→0). Restando su Furina, la stessa combo da 8 avrebbe ucciso solo Furina (4 HP, 4 danni sprecati in overkill) e tu avresti conservato Illuga a 8 HP; il burst Memo di P1 al 55 avrebbe poi colpito l'altro attivo lasciandoti due personaggi con molti più HP (circa 10 totali invece di 6). Contro combo da 8, sacrifica l'attivo a HP più basso, non il tank da 8.",
+      "tags": ["R2", "switch", "Illuga", "Furina", "Fell Dragon", "Fierce", "Friendly"]
+    },
+    "54": {
+      "kind": "note", "severity": 0,
+      "title": "Combo P1: Fierce + Friendly + Silver F2 + Fell Dragon 4 = 8 danni",
+      "text": "Fierce 2 Physical + Silver F2 (usage 1→0, esplosione 2) + Fell Dragon effect 4 Piercing = 8 danni a Illuga 8→0. P1 Linnea viene curata 4→5 dal Silver; Rare e Silver di P1 vengono scartati; Fell usage 3→2. Furina subentra a 4 HP.",
+      "tags": ["R2", "P1", "combo", "Illuga", "KO"]
+    },
+    "55": {
+      "kind": "note", "severity": 0,
+      "title": "Burst Memo di P1: Furina 4→1",
+      "text": "P1 usa Memo: Survival Guide in Extreme Conditions: Furina 4→1, P1 Linnea 5→6, P1 ottiene Lumi Impressive Strike. Sei in svantaggio ma ancora in partita.",
+      "tags": ["R2", "P1", "burst"]
+    },
+    "57": {
+      "kind": "good", "severity": 0,
+      "title": "Lost Legacies/Seats → Woven Stone + Moon and Homeland",
+      "text": "Sistemi la mano e trovi Woven Stone + Moon and Homeland, utili per i turni successivi. Witch al 56 era però a vuoto: entrambi gli MA erano già fuori dal mazzo.",
+      "tags": ["R2", "Lost", "Moon"]
+    },
+    "64": {
+      "kind": "good", "severity": 0,
+      "title": "Triple Capture con MA: P1 Linnea 6→4→2→0 KO",
+      "text": "Dopo la fine turno P1, con Linnea attiva fai tre Capture Protocol: la prima scontata (1 Geo, P1 Linnea 6→4, rimuove Lumi Super e ottiene Fierce), poi due a costo pieno (4→2 e 2→0 KO). Ottieni Fierce Companion, Friendly Companion e un altro Fierce, e rimuovi il Fierce di P1. Rimonta eccellente.",
+      "tags": ["R2", "Capture", "Linnea", "KO"]
+    },
+    "73": {
+      "kind": "good", "severity": 0,
+      "title": "Woven Stone → Geo per lo switch",
+      "text": "Dopo il KO di P1 Linnea hai bisogno di un Geo per lo switch: Woven Stone te lo dà. P1 passa a Lyney.",
+      "tags": ["R2", "Woven", "dadi"]
+    },
+    "74": {
+      "kind": "good", "severity": 0,
+      "title": "Switch a Furina 1 HP: sacrificio calcolato contro Fell Dragon effect 5",
+      "text": "P1 ha Fell Dragon effect 5 usage 2: a fine R2 farà 5 danni Piercing all'attivo. Se resti su Linnea 5 HP, Linnea muore. Switchi a Furina 1 HP: Furina assorbe il Fell Dragon e muore, ma Linnea sale 5→6 e sopravvive. Scelta corretta e coraggiosa, non un errore.",
+      "tags": ["R2", "switch", "Furina", "sacrificio", "Fell Dragon"]
+    },
+    "77": {
+      "kind": "note", "severity": 0,
+      "title": "R3: Furina KO per Fell Dragon, Silver F7 esplode su Lyney 10→2",
+      "text": "A inizio R3: Furina 1→0 KO per Fell Dragon effect 5; Linnea 5→6. Il tuo Silver Capybara F7 si scarta a usage 0 ed esplode su Lyney: 10→2. P1 Fell usage 2→1, White Glove 2→1. Resti Linnea 6 + Silver gone vs Lyney 2 + Illuga 10.",
+      "tags": ["R3", "Silver", "Lyney", "KO"]
+    },
+    "79": {
+      "kind": "note", "severity": 0,
+      "title": "Lyney Bewildering Lights: Linnea 6→3",
+      "text": "P1 Lyney usa Bewildering Lights: 3 danni a Linnea (6→3), Lyney energia 1. Linnea è di nuovo in range di morte.",
+      "tags": ["R3", "P1", "Lyney", "Linnea"]
+    },
+    "81": {
+      "kind": "good", "severity": 0,
+      "title": "Fierce + Friendly: Lyney 2→0 KO",
+      "text": "Giochi Fierce Companion (81) e Friendly Companion su Fierce (82): Fierce fa 2 Physical e uccide Lyney a 2 HP. P1 passa a Illuga 10 HP. Ottima conversione dei token ottenuti con le Capture.",
+      "tags": ["R3", "Fierce", "Friendly", "Lyney", "KO"]
+    },
+    "83": {
+      "kind": "good", "severity": 0,
+      "title": "Cleaning Time: Cryo→Geo per la burst",
+      "text": "Cleaning Time converte il Cryo in Geo: hai i 3 Geo (con sconto Lair) per Memo. Buon setup del colore.",
+      "tags": ["R3", "Cleaning", "Geo"]
+    },
+    "84": {
+      "kind": "good", "severity": 0,
+      "title": "Burst Memo: Linnea 3→4, Illuga 10→7, crea Lumi Impressive",
+      "text": "Memo cura Linnea 3→4, fa 3 danni a Illuga (10→7) e crea Lumi Unleashes an Impressive Strike! in mano. P1 Illuga resta a 7.",
+      "tags": ["R3", "burst", "Linnea", "Illuga"]
+    },
+    "85": {
+      "kind": "note", "severity": 0,
+      "title": "Log troncato: Linnea 4 + Fierce u1 vs Illuga 7 + Fell Dragon effect 5 u1",
+      "text": "P1 scarta/tuna Conclusive Ovation e il log si ferma (step 85, 5m04, winner None): probabile timeout/troncamento. Tu hai Linnea 4 HP, Fierce Companion usage 1 sul campo, in mano Moon and Homeland, Fierce Companion, To the Moon, Lumi Impressive Strike, 3 dadi (Hydro×2, Cryo). P1 ha Illuga 7 HP, Fell Dragon effect 5 usage 1, White Glove usage 1, 5 dadi e 5 carte. La posizione è ancora aperta: puoi aggiungere un secondo Fierce e Lumi Super (2 danni End Phase), ma Fell Dragon effect 5 minaccia Linnea 4 a fine turno. Partita non conclusa nel log.",
+      "tags": ["R3", "fine", "timeout", "riepilogo"]
+    }
+  }
+}

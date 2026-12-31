@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-24T15:10:17.331Z",
+  "roomId": 223,
+  "match": "TechAle vs #8🔥4少鹿芙v7final — gameLog (11)",
+  "summary": "Partita col preset 8 (Linnea + Furina + Illuga tutor MA) contro Columbina + Lauma + Furina (Lunar-Bloom / Bloom Blessing: Overgrow). Durata 7m50, 4 round, log troncato all'inizio del R4 (step 93) senza gameEnd. Dopo l'End Phase del R3 resti solo con Linnea 4 HP: Furina (2→0) e Illuga (9→0) muoiono, mentre Lauma (1→0) muore per Silver/Lumi e P1 resta con Columbina 9 e Furina 6. Il colpo di grazia è la bomba di fine R3 di P1: Furina avversaria ha creato Universal Revelry e accumulato 12 stack di Revelry, più Gravity Ripple, Frostgrove Sanctuary (2 danni), Gravity Interference e Bloom Blessing: Overgrow. Errori principali di TechAle: (1) R2 step 30, switch a Linnea prima del turno P1: la burst Hydro di P1 Furina sull'aura Dendro di Linnea (con Overgrow) fa 6 danni (10→4); restando su Furina la burst ne avrebbe fatti 2 (7→5) e dopo la fine turno P1 (step 44) c'erano gli 8 dadi per fare comunque tutta la combo Witch→MA2→Capture×2→switch Furina→Salon, tenendo Linnea a 10 HP. (2) R3 step 74, switch Illuga→Linnea a 4 HP prima che Lauma usi O Lips+Runo: Linnea 4→2; restare su Illuga assorbiva i 2 danni e lo switch a Linnea si poteva fare dopo la fine turno P1 (step 79). (3) step 89, chiudi con 1 dado Hydro e 2× A Blessing in mano: A Blessing sul Silver u1 F3 detonava 3 danni Physical e uccideva Lauma prima dell'End Phase. Bene R1 (Lair→MA→Capture→switch Furina→Salon→Silver) e R2 post-step 44 (Witch→MA2→Capture×2→Salon u3).",
+  "roundComments": {
+    "1": "R1 molto pulito: Lair (step 5)→MA + free Capture (step 6)→seconda Capture (step 12), due Silver; switch Furina (step 15), Seats (19), tuning di Lost per Hydro (20), Salon R1 (21), Silver DOPO Salon (24). A fine R1 Salon u2, Silver u2 F0; al roll R2 Silver u1 F3. P1 intanto imposta Frostgrove Sanctuary (2 danni End Phase) e Gravity Ripple con Columbina: sono i due DoT di fine turno che peseranno tra R2 e R3. I 4 danni a Furina all'inizio R2 arrivano da questi trigger di fine R1.",
+    "2": "Errore principale step 30: switch Furina→Linnea prima del turno P1. Linnea ha ancora l'aura Dendro di Runo (R1 step 10); la burst di P1 Furina (Hydro) fa reazione Bloom/Lunar-Bloom + Overgrow: Linnea 10→4 (6 danni). Restando su Furina, che ha aura Hydro, la burst fa solo 2 danni (7→5) e non attiva Overgrow. Dopo il turno P1 (step 44) avevi 8 dadi (non 6) e potevi fare tutto: switch→Linnea (1), Witch→MA2, Silver, Woven, Capture×2, switch→Furina (1), Salon (3) = 7 dadi, con 1 dado di margine. Avresti chiuso il R2 con le stesse cose (MA2, Silver, Salon u3) ma con Linnea a 10 HP invece di 4. Nota: P1 Furina cura 1 dopo ogni tua Capture (8→6→7→5→6), quindi i Capture su di lei senza kill alimentano solo Revelry e cure. La linea post-step 44 (Witch→MA2, Silver, Capture×2, switch Furina, Salon u1→3) è comunque buona.",
+    "3": "P1 fa Countdown+Legend+heals e con Eternal Tides porta Furina tua 3→1 (step 69). Step 72 switch Furina→Illuga è il tank difensivo giusto; al step 74 però torni subito su Linnea (4 HP) prima che Lauma giochi O Lips+Runo (step 76): Linnea 4→2. Restare su Illuga (8 HP) assorbiva i 2 danni; lo switch su Linnea si poteva fare dopo la fine turno P1 (step 79), poi burst. Al step 78 burst Memo cura tutti +1 e porta Lauma 9→6. Poi Capture (80), tuning Silver→Geo per Countermeasure (83-84) che trasforma Lumi in Super-duper, Moon and Homeland (87) e Lumi Super-duper 3 danni (88)→Lauma 1. Al 89 switchi su Illuga lasciando 1 dado Hydro e 2 A Blessing in mano: A Blessing sul Silver u1 F3 detonava 3 danni e uccideva Lauma prima dell'End Phase (non avrebbe fermato la bomba di Revelry, ma era valore gratis). L'End Phase di P1 è letale: Universal Revelry + Revelry 12 stack, Gravity Ripple, Frostgrove Sanctuary da 2 e Overgrow fanno fuori Furina 2→0 e Illuga 9→0 (Lauma muore per Silver/Lumi, Columbina 10→9). Resti solo Linnea 4; il log si ferma all'inizio del R4 (step 93) senza gameEnd."
+  },
+  "steps": {
+    "5": {
+      "kind": "good", "severity": 0,
+      "title": "Apertura Stormterror's Lair → MA + Seats",
+      "text": "Lair (2 Anemo) pesca Master Adventurer e crea Seats: apri il motore tutore con 1 dado di netto in meno grazie allo sconto di Lair.",
+      "tags": ["R1", "Lair", "MA"]
+    },
+    "6": {
+      "kind": "good", "severity": 0,
+      "title": "MA + Capture gratuita: primo Silver e Lauma 11→9",
+      "text": "Equipaggi MA e fai Capture Protocol gratis (sconto di MA/Lair): 2 danni a Lauma (11→9) e primo Silver Capybara. Lauma resta con aura Dendro: ricordatelo per la burst Hydro di P1 Furina in R2.",
+      "tags": ["R1", "MA", "Capture", "Silver"]
+    },
+    "12": {
+      "kind": "good", "severity": 0,
+      "title": "Seconda Capture: Lauma 9→7 e secondo Silver",
+      "text": "Seconda Capture a 1 Geo: 2 danni a Lauma (9→7) e secondo Silver. Ottimo uso del dado rimasto; uno dei due Silver sarà fodder/tuning.",
+      "tags": ["R1", "Capture", "Silver"]
+    },
+    "15": {
+      "kind": "good", "severity": 0,
+      "title": "Switch a Furina per preparare Salon",
+      "text": "Switch Linnea→Furina (1 Anemo): Furina diventa attiva e prepara Salon R1. Linnea resta a 10 HP in panchina.",
+      "tags": ["R1", "switch", "Furina"]
+    },
+    "19": {
+      "kind": "note", "severity": 0,
+      "title": "Seats Sacred and Secular: converte Geo in Hydro",
+      "text": "Giochi Seats per convertire un Geo in Hydro: servono 3 Hydro per Salon. Poi al 20 fai tuning di Lost per un altro Hydro.",
+      "tags": ["R1", "Seats", "dadi"]
+    },
+    "20": {
+      "kind": "good", "severity": 0,
+      "title": "Tuning di Lost Legacies → Hydro (non lo giochi)",
+      "text": "Qui Lost Legacies viene scartato per Elemental Tuning: -1 Geo +1 Hydro. Non è un Lost giocato/all-in: ottima conversione per pagare Salon senza bottomare carte utili.",
+      "tags": ["R1", "tuning", "Lost"]
+    },
+    "21": {
+      "kind": "good", "severity": 0,
+      "title": "Salon Solitaire in R1",
+      "text": "Casti Salon Solitaire con 3 Hydro. Ordine giusto: Salon prima di Silver.",
+      "tags": ["R1", "Salon"]
+    },
+    "24": {
+      "kind": "good", "severity": 0,
+      "title": "Silver Capybara DOPO Salon in R1",
+      "text": "Giochi Silver dopo Salon (0 cost): a fine R1 Salon triggera e Silver arriva a Ferocity 3, usage 1. Core R1 nell'ordine corretto.",
+      "tags": ["R1", "Silver", "Salon", "ordine"]
+    },
+    "27": {
+      "kind": "note", "severity": 0,
+      "title": "R2: Linnea 10, Furina 7, Illuga 9; Silver F3 u1, Salon u1",
+      "text": "I 4 danni a Furina (11→7) e 1 a Illuga vengono dall'End Phase di P1 (Frostgrove Sanctuary 2 + Gravity Ripple/Overgrow). P1 ha Furina 9, Lauma 7, Columbina 10; ha già Frostgrove Sanctuary e Gravity Ripple: sono DoT di fine turno da tenere d'occhio.",
+      "tags": ["R2", "stato", "DoT"]
+    },
+    "29": {
+      "kind": "good", "severity": 0,
+      "title": "Moonsign: Ascendant Gleam a costo 0",
+      "text": "Giocare Moonsign gratis prima di agire è sempre corretto: riduce i costi delle carte in mano.",
+      "tags": ["R2", "Moonsign"]
+    },
+    "30": {
+      "kind": "mistake", "severity": 3,
+      "title": "Switch a Linnea prima del turno P1: burst Hydro su aura Dendro = 6 danni (10→4)",
+      "text": "A inizio R2 Linnea ha ancora l'aura Dendro applicata da Runo in R1 (step 10). P1 ha in mano Calx's Arts + Countdown e carica Furina: al 36 la burst Let the People Rejoice (Hydro) su Linnea con aura Dendro innesca Bloom/Lunar-Bloom e Overgrow, facendo 6 danni (10→4). Se resti su Furina (aura Hydro), la burst fa solo 2 danni (7→5) e non attiva Overgrow. Dopo la fine turno P1 (step 44) hai 8 dadi (invece dei 6 della linea reale) e puoi fare tutto: switch→Linnea (1), Witch→MA2, Silver, Woven, Capture×2, switch→Furina (1), Salon (3) = 7 dadi. Chiudi il R2 con le stesse carte e Salon u3, ma con Linnea a 10 HP invece di 4. Questo evita anche la morte di Linnea al 74/76 e cambia tutto il R3.",
+      "tags": ["R2", "Linnea", "switch", "Furina", "burst", "Bloom", "Overgrow"]
+    },
+    "36": {
+      "kind": "note", "severity": 0,
+      "title": "Burst P1 Furina: Linnea 10→4, nasce Universal Revelry",
+      "text": "Let the People Rejoice fa 2 Hydro + reazione Bloom/Lunar-Bloom + Overgrow su Linnea con aura Dendro: 6 danni totali (10→4). P1 crea Universal Revelry: ogni volta che l'attiva P1 prende danno o viene curata guadagna 1 stack di Revelry; quando P1 infligge danno, Revelry aumenta il danno. Da qui in poi ogni tuo Capture su Furina e ogni cura di P1 accumula Revelry: a fine R3 arriverà a 12 stack.",
+      "tags": ["R2", "P1", "Furina", "Revelry", "burst"]
+    },
+    "37": {
+      "kind": "note", "severity": 0,
+      "title": "Capture su Furina attiva: 2 danni ma P1 cura e accumula Revelry",
+      "text": "Capture Protocol su P1 Furina (9→7): 2 danni, ma non è un kill e alimenta Revelry. P1 poi si cura ripetutamente (Send Off/Narzissenkreuz/Soothing Water/Macarons) e torna a 8 HP. Contro Universal Revelry, se non hai lethal sull'attiva, valuta se stai solo regalando stack.",
+      "tags": ["R2", "Capture", "Revelry"]
+    },
+    "45": {
+      "kind": "good", "severity": 0,
+      "title": "Witch's Homework → secondo Master Adventurer",
+      "text": "Witch trova MA2 (step 45): è la setup card giusta dopo la fine turno P1, con Linnea attiva.",
+      "tags": ["R2", "Witch", "MA2"]
+    },
+    "46": {
+      "kind": "good", "severity": 0,
+      "title": "Silver Capybara (u2) con Salon già in campo",
+      "text": "Giochi il nuovo Silver mentre Salon u1 è ancora sul campo; riceverà Ferocity e poi ricasterai Salon per portarla a u3. Ordine Salon→Silver rispettato anche qui.",
+      "tags": ["R2", "Silver", "Salon"]
+    },
+    "48": {
+      "kind": "good", "severity": 0,
+      "title": "MA2 + Capture gratuita: Furina 8→6",
+      "text": "MA2 su Linnea + Capture (1 Anemo con gli sconti): 2 danni a Furina (8→6) e Rare-Colored Capybara su P1. Ottimo uso del turno dopo la fine turno P1.",
+      "tags": ["R2", "MA2", "Capture"]
+    },
+    "51": {
+      "kind": "note", "severity": 0,
+      "title": "Seconda Capture su Furina: 7→5, poi P1 cura a 6",
+      "text": "La seconda Capture fa 2 danni (Furina 7→5) ma P1 cura subito 1 (5→6) e tu ottieni il secondo Silver. Va bene per il board, ma nota il pattern: ogni Capture su Furina attiva viene in parte riassorbita e aggiunge Revelry.",
+      "tags": ["R2", "Capture", "Revelry"]
+    },
+    "54": {
+      "kind": "good", "severity": 0,
+      "title": "Switch a Furina per ricastare Salon",
+      "text": "Switch Linnea→Furina (1 Anemo): Furina è attiva e pronta per Salon; Linnea resta a 4 HP.",
+      "tags": ["R2", "switch", "Furina"]
+    },
+    "56": {
+      "kind": "good", "severity": 0,
+      "title": "Salon Solitaire u1→u3: ricarica il motore",
+      "text": "Ricasti Salon (3 Hydro) portando l'usage da 1 a 3 e caricando Furina a energia 2. Scelta chiave per il R3: evita che Salon scada subito e mantiene Silver a F3.",
+      "tags": ["R2", "Salon", "motore"]
+    },
+    "60": {
+      "kind": "note", "severity": 0,
+      "title": "R3: Linnea 4, Furina 3, Illuga 8; P1 Furina 4",
+      "text": "A inizio R3: Linnea 4, Furina 3, Illuga 8; Silver F3 u1, Salon u3, Lair u1. P1: Columbina 10, Lauma 8, Furina 4; ha Universal Revelry (duration 1) con Revelry già accumulato, Gravity Ripple e Frostgrove Sanctuary. Occhio: l'End Phase del R3 è l'ultimo turno di Universal Revelry.",
+      "tags": ["R3", "stato", "Revelry"]
+    },
+    "62": {
+      "kind": "note", "severity": 0,
+      "title": "P1 Countdown to the Show: 3 → 7 Omni",
+      "text": "P1 converte quasi tutti i dadi in 7 Omni: Countdown to the Show è il motore di ramp che le permette di fare Countdown→Moonsign→Legend→Strategize→Leave It to Me→Soothing Water→switch Columbina→Eternal Tides nello stesso turno.",
+      "tags": ["R3", "P1", "Countdown"]
+    },
+    "69": {
+      "kind": "note", "severity": 0,
+      "title": "Columbina Eternal Tides: Furina tua 3→1",
+      "text": "P1 passa a Columbina e usa Eternal Tides: Furina scende 3→1. Columbina crea Gravity Ripple (1 Hydro End Phase): con Revelry alto è una fonte di danno enorme a fine turno.",
+      "tags": ["R3", "P1", "Columbina", "Furina"]
+    },
+    "71": {
+      "kind": "good", "severity": 0,
+      "title": "The Legend of Vennessa: ramp di dadi",
+      "text": "Legend converte 2 Cryo in 4 dadi diversi: +2 dadi netti e colori utili per burst/skill.",
+      "tags": ["R3", "Legend", "dadi"]
+    },
+    "72": {
+      "kind": "good", "severity": 0,
+      "title": "Switch difensivo Furina→Illuga",
+      "text": "Furina è a 1 HP: switch a Illuga (8 HP) per non lasciarla attiva in range di morte. Tank difensivo corretto.",
+      "tags": ["R3", "switch", "Illuga", "difesa"]
+    },
+    "74": {
+      "kind": "mistake", "severity": 2,
+      "title": "Switch Illuga→Linnea a 4 HP prima che Lauma agisca: Linnea 4→2",
+      "text": "Dopo che P1 passa a Lauma (step 73), torni subito su Linnea a 4 HP. P1 ha O Lips + Runo: al 76 Lauma fa 2 danni a Linnea (4→2). Restando su Illuga (8 HP), Runo avrebbe colpito Illuga (8→6); dopo la fine turno P1 (step 79) potevi switchare Illuga→Linnea e fare burst+Capture con Linnea a 4 invece di 2. Stesso numero di switch (2), ma distribuzione HP migliore: la carry non entra in range di morte e Illuga assorbe i 2 danni (poi il burst lo cura).",
+      "tags": ["R3", "Linnea", "Illuga", "switch", "Lauma", "Runo"]
+    },
+    "76": {
+      "kind": "note", "severity": 0,
+      "title": "P1 Lauma: O Lips + Runo, Linnea 4→2",
+      "text": "P1 gioca il talent O Lips e usa Runo: 2 danni a Linnea (4→2), Lauma energia 1. Il talent cura Lauma quando attiva Bloom/Lunar-Bloom, rendendola difficile da abbattere senza burst.",
+      "tags": ["R3", "P1", "Lauma", "Runo"]
+    },
+    "78": {
+      "kind": "good", "severity": 0,
+      "title": "Burst Memo: heal +1 a tutti e Lauma 9→6",
+      "text": "Memo (3 Geo + 2 energy) cura Linnea 2→3, Furina 1→2, Illuga 8→9 e fa 3 danni a Lauma (9→6), creando Lumi Impressive Strike. Ottimo swing difensivo/offensivo.",
+      "tags": ["R3", "burst", "Linnea", "Lauma"]
+    },
+    "80": {
+      "kind": "good", "severity": 0,
+      "title": "Capture Protocol: Lauma 6→4",
+      "text": "Dopo la fine turno P1, Capture Protocol scontata fa 2 danni a Lauma (6→4) e carica Linnea a energia 1.",
+      "tags": ["R3", "Capture", "Lauma"]
+    },
+    "83": {
+      "kind": "good", "severity": 0,
+      "title": "Tuning del secondo Silver → Geo per Countermeasure",
+      "text": "Scarti il Silver doppio per convertire Dendro in Geo: così hai i 2 Geo per Countermeasure. Buon uso del doppione come fodder.",
+      "tags": ["R3", "tuning", "Silver", "Geo"]
+    },
+    "84": {
+      "kind": "good", "severity": 0,
+      "title": "Countermeasure: Lumi Impressive → Super-duper",
+      "text": "Con Lumi Impressive già in mano, Countermeasure la trasforma in Lumi Unleashes a Super-duper Impressive Strike! (3 danni + Lumi Standard). Linnea energia 1→2.",
+      "tags": ["R3", "Countermeasure", "Lumi"]
+    },
+    "87": {
+      "kind": "good", "severity": 0,
+      "title": "Moon and Homeland prima della prossima carta",
+      "text": "Giochi Moon and Homeland prima di Lumi Super-duper: il prossimo round avresti creato una copia della carta giocata. Setup corretto, anche se la partita si chiude prima.",
+      "tags": ["R3", "Moon and Homeland"]
+    },
+    "88": {
+      "kind": "good", "severity": 0,
+      "title": "Lumi Super-duper: 3 danni, Lauma 4→1",
+      "text": "Lumi Unleashes a Super-duper Impressive Strike! fa 3 danni a Lauma (4→1) e summona Lumi Standard (1 danno End Phase). Lauma è a 1 HP, a un passo dal KO.",
+      "tags": ["R3", "Lumi", "Lauma"]
+    },
+    "89": {
+      "kind": "mistake", "severity": 1,
+      "title": "Chiudi il R3 con 1 dado Hydro e 2× A Blessing: Silver u1 F3 era detonabile su Lauma",
+      "text": "Dopo Lumi Super-duper hai 2 dadi (Hydro, Dendro), A Blessing×2 in mano, Silver u1 F3 e Lauma a 1 HP. Invece di switchare a Illuga (spendendo Dendro) e finire con Hydro inutilizzato, potevi usare A Blessing sul Silver: in official log scarta Silver a usage 1 e innesca l'esplosione da 3 Physical (Ferocity 3), uccidendo Lauma prima dell'End Phase, oltre a convertire l'usage in dado. Non avrebbe fermato la bomba di Revelry di P1 (Gravity Ripple/Frostgrove sono status di P1), ma era valore gratis e negava a P1 l'attiva Lauma.",
+      "tags": ["R3", "A Blessing", "Silver", "Lauma", "occasione"]
+    },
+    "92": {
+      "kind": "note", "severity": 0,
+      "title": "End Phase R3: Revelry 12 + Gravity Ripple/Frostgrove/Overgrow uccidono Furina e Illuga",
+      "text": "Nell'End Phase del R3 P1 ha Universal Revelry (duration 1), Revelry 12 stack, Gravity Ripple (1 Hydro), Frostgrove Sanctuary (damageValue 2), Gravity Interference (1) e Bloom Blessing: Overgrow. I trigger di fine turno amplificati da Revelry fanno fuori Furina (2→0) e Illuga (9→0); Lauma (1→0) muore per Silver/Lumi e Columbina scende 10→9. Resti solo con Linnea 4 HP.",
+      "tags": ["R3", "End Phase", "Revelry", "KO"]
+    },
+    "93": {
+      "kind": "note", "severity": 0,
+      "title": "Log troncato all'inizio del R4: Linnea 4 vs Columbina 9 + Furina 6",
+      "text": "Il log si ferma al roll/azione R4 (step 93), winner None: probabile timeout/troncamento. Hai 8 dadi e in mano A Blessing×2, Silver, Legend, Shadow of the Sand King, con Salon u1 e Lair u1, ma sei rimasto solo con Linnea 4 HP contro Columbina 9 e Furina 6. La posizione era già compromessa dalla Revelry bomb e dagli errori di posizionamento (step 30 e 74).",
+      "tags": ["R4", "fine", "timeout", "riepilogo"]
+    }
+  }
+}

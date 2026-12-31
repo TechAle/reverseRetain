@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-24T16:13:27.799Z",
+  "roomId": 3304,
+  "match": "#9莉叶玛v7final vs TechAle — gameLog (14)",
+  "summary": "Partita con il nuovo deck Fell Draw (Linnea + Furina + Illuga, 2× Fell, 2× Chang, 1× Countdown, senza To the Moon/Shadow/Moon) contro Linnea + Illuga + Mavuika (Fell ×2, Chang ×2, Seelie ×2). Durata 6m44, 3 round, log fermo all'inizio dell'End Phase R3 (step 95) senza winner. Al snapshot: P0 ha solo Mavuika 1 HP con Fell Dragon (effect 4, usage 4), Lumi Super (2 danni) e Silver u2; tu hai Linnea 3, Furina 4 (Illuga KO) e Silver Capybara u1 con Ferocity 2. Il tuo Silver F2 esplode su Mavuika: P0 Silver u2 cura al massimo Mavuika 1→2, poi l'esplosione da 2 la uccide comunque; P0 con Fell+Lumi fa al massimo 6 danni e non può uccidere sia Linnea sia Furina. Quindi l'End Phase vale la vittoria, ma il log si ferma prima della risoluzione (come in game6). Errori: nessuno grave. Il più chiaro è R1 step 15: Witch's Homework prima di Stormterror's Lair avendo Lair in mano; Lair avrebbe trovato e scontato MA, tenendo Witch per MA2 e risparmiando ~1 dado in R2. Nota minore: step 49 A Blessing su Silver u2 non detona (serve usage 0), dà solo 2 dadi; neutro perché avevi il secondo Silver in mano. Ottime giocate: Fell in coda R2 con usage 1 ma effect 4 (Lumi 2 + Fell 4 = 6 esatti su P0 Linnea 6→0), switch Furina→Illuga al 70 per assorbire 7 danni di End Phase preservando Furina a 12, e switch finale Furina→Linnea 3 come sacrificio calcolato per salvare Furina 4.",
+  "roundComments": {
+    "1": "R1 solido: Witch (step 15)→MA + Capture (16) su P0 Linnea 11→9, seconda Capture (19) su Mavuika 10→8, switch Furina (23), tuning di Seats per Hydro (25), Salon R1 (26), Silver dopo Salon (29). Unica sbavatura: in mano avevi Stormterror's Lair e hai giocato Witch prima; Lair avrebbe tuturato MA e scontato il Talent, lasciando Witch per MA2 in R2 e risparmiando ~1 dado. P0 intanto gioca Chang ×2, Treasure-Seeking Seelie e prepara Mavuika (Flamestrider). Fine R1: tu Linnea11, Furina11, Illuga10; P0 Linnea9, Illuga10, Mavuika8; Salon u2, Silver u2.",
+    "2": "R2 roll: P0 Mavuika 8→5, tu peschi Woven Stone + Fell Dragon. P0 Ultimate Surfing Buddy rimuove Salon e carica Silver a F6; tu switch Linnea, Capture Illuga 10→8. P0 Narration+Witch, poi secondo Ultimate Surfing Buddy: Furina torna 12, il tuo Silver F6 viene scartato e fa 6 danni a P0 Illuga (8→2? log: 8→1+). Tu A Blessing sul Toy Guard per 2 dadi (42), Lair→MA2 (43), MA2+Capture uccide P0 Illuga (1→0) e ottieni due Silver. P0 passa a Linnea, MA+Capture su di te, poi prepara Countdown/MA/Silver. Tu Silver u2 (48), A Blessing su Silver u2 (49) per 2 dadi (non esplode: serve usage 0), burst Memo su P0 Linnea 9→6 (50), P0 burst Memo e Capture portano la tua Linnea a 2; switch a Furina (59). P0 gioca Lumi/Silver/Fell (usage 5) e chiude. Tu giochi Silver u2, Lumi Super e Fell (usage 1 ma effect 4); a fine R2 Lumi 2 + Fell 4 = 6 danni esatti: P0 Linnea 6→0 KO! P0 Fell+Lumi fanno 7 danni: con lo switch Furina→Illuga (70) li assorbe Illuga 10→3, Furina resta a 12. Ottima gestione del tank e del Fell in coda.",
+    "3": "R3: P0 ha Mavuika 5 HP, tu Linnea 3, Furina 12, Illuga 3, Silver u1 F2. P0 gioca Scions/Gambler e A Blessing sul proprio Silver: Illuga 3→0 KO (entri con Furina); poi MA e Hour of Burning Skies: Furina 12→8. Tu Furina Normal Attack su Mavuika 5→3 (81), P0 Lumi/Silver e un trigger automatico portano Furina 8→4 (86); seconda Normal Attack: Mavuika 3→1 (87). P0 Countdown pesca Fell/Narration/Cleaning e dichiara fine turno. Al 93 switchi Furina→Linnea 3: sacrificio calcolato, perché P0 Fell4+Lumi2 ucciderebbero Furina4; così muore Linnea ma Furina4 resta. All'End Phase il tuo Silver F2 esplode su Mavuika (1→2 con P0 Silver heal, poi 2→0): vittoria, ma il log si ferma prima della risoluzione."
+  },
+  "steps": {
+    "15": {
+      "kind": "mistake",
+      "severity": 1,
+      "title": "Witch's Homework prima di Stormterror's Lair (Lair era in mano)",
+      "text": "Avevi in mano sia Witch's Homework sia Stormterror's Lair. Giochi Witch (1 Electro) per MA; Lair avrebbe fatto lo stesso (pesca un Talent) e in più avrebbe scontato MA di 1, lasciando Witch in mano per trovare MA2 in R2 (1 dado invece dei 2 di Lair). Non è un errore grave (la partita era vinta), ma è ~1 dado di tempo: quando hai Lair + Witch, play Lair first se vuoi il tutor e lo sconto.",
+      "tags": ["R1", "Lair", "Witch", "dadi", "ordine"]
+    },
+    "16": {
+      "kind": "good",
+      "severity": 0,
+      "title": "MA + Capture: P0 Linnea 11→9 e primo Silver",
+      "text": "Equipaggi Master Adventurer su Linnea e fai Capture Protocol: 2 danni a P0 Linnea (11→9), Rare-Colored Capybara su P0 e Silver in mano (step 17). Apertura corretta.",
+      "tags": ["R1", "MA", "Capture", "Silver"]
+    },
+    "19": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Seconda Capture: Mavuika 10→8",
+      "text": "Capture Protocol a costo ridotto su Mavuika (10→8), Linnea energia 1→2. P0 aveva switchato a Mavuika al 18; danno e carica per la burst.",
+      "tags": ["R1", "Capture", "Mavuika"]
+    },
+    "23": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Switch a Furina per Salon R1",
+      "text": "Switch Linnea→Furina (1 Anemo): prepari Salon in R1 e lasci Linnea a 11 HP in panchina.",
+      "tags": ["R1", "switch", "Furina"]
+    },
+    "25": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Tuning di Seats Sacred and Secular → Hydro",
+      "text": "Scarti Seats per convertire un Anemo in Hydro: servono 3 Hydro per Salon. Buon uso del token in eccesso.",
+      "tags": ["R1", "tuning", "Seats", "Hydro"]
+    },
+    "26": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Salon Solitaire in R1",
+      "text": "Casti Salon con 3 Hydro: Salon Members u2, Furina energia 1. Ordine corretto: Salon prima di Silver.",
+      "tags": ["R1", "Salon"]
+    },
+    "29": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Silver Capybara dopo Salon in R1",
+      "text": "Giochi Silver (u2) dopo Salon: a fine R1 prendere Ferocity dai trigger di Salon. R1 chiuso senza danni subiti (a parte Furina 11).",
+      "tags": ["R1", "Silver", "Salon", "ordine"]
+    },
+    "33": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P0 Ultimate Surfing Buddy: rimuove Salon, Silver sale a F6",
+      "text": "P0 gioca Ultimate Surfing Buddy: Mavuika 5→3, Furina 12→11, tu perdi Salon Members e Silver Capybara passa da F3 a F6. P0 sta alimentando il tuo Silver.",
+      "tags": ["R2", "P0", "Silver", "Salon"]
+    },
+    "41": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Secondo Ultimate di P0: il tuo Silver F6 esplode su P0 Illuga (8→1)",
+      "text": "P0 gioca il secondo Ultimate Surfing Buddy: Furina torna 12, il tuo Silver F6 viene scartato a usage 0 e l'esplosione da 6 colpisce P0 Illuga (8→1). P0 ha usato due Ultimate per rimuoverti i summon, ma il tuo Silver ha fatto 6 danni gratuiti.",
+      "tags": ["R2", "P0", "Silver", "danno"]
+    },
+    "42": {
+      "kind": "good",
+      "severity": 0,
+      "title": "A Blessing sul Toy Guard: +1 Electro, +1 Pyro",
+      "text": "Scarti il tuo Toy Guard (creato da Narration P0 al 38) con A Blessing: 2 dadi extra. Buona conversione di un summon a 1 danno.",
+      "tags": ["R2", "A Blessing", "Toy Guard", "dadi"]
+    },
+    "43": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Stormterror's Lair: pesca MA2",
+      "text": "Giochi Lair (2 Electro) e peschi il secondo Master Adventurer. Con MA2 pronto puoi chiudere Illuga a 1 HP.",
+      "tags": ["R2", "Lair", "MA2"]
+    },
+    "44": {
+      "kind": "good",
+      "severity": 0,
+      "title": "MA2 + Capture: P0 Illuga 1→0 KO",
+      "text": "MA2 + Capture Protocol uccide P0 Illuga (1→0), evoca Rare e genera due Silver in mano (45). Rimuovi il tank e lasci P0 senza Illuga.",
+      "tags": ["R2", "MA2", "Capture", "KO"]
+    },
+    "48": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Silver Capybara u2",
+      "text": "Giochi Silver (u2) per preparare il finale R2; hai ancora il secondo Silver in mano.",
+      "tags": ["R2", "Silver"]
+    },
+    "49": {
+      "kind": "note",
+      "severity": 0,
+      "title": "A Blessing su Silver u2: 2 dadi, nessuna esplosione",
+      "text": "A Blessing scarta Silver a usage 2 e converte l'usage in 2 dadi (Geo+Pyro). Silver esplode solo se scartato a usage 0, quindi qui non fa danno; è neutro perché avevi il secondo Silver in mano e l'hai rigiocato al 67. Potevi anche tenere il primo Silver e pagare la burst con gli Omni.",
+      "tags": ["R2", "A Blessing", "Silver", "dadi"]
+    },
+    "50": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Burst Memo: P0 Linnea 9→6, Linnea 8→9",
+      "text": "Memo fa 3 danni a P0 Linnea (9→6), cura Linnea 8→9 e crea Lumi Impressive Strike. Ottima pressione su Linnea.",
+      "tags": ["R2", "burst", "Linnea"]
+    },
+    "54": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Capture Protocol: P0 Linnea 7→6",
+      "text": "Capture Protocol scontata su P0 Linnea (7→6): carichi Linnea a energia 1 e ottieni il secondo Silver (step 55).",
+      "tags": ["R2", "Capture", "Silver"]
+    },
+    "59": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Switch Linnea→Furina con Linnea a 2 HP",
+      "text": "P0 ti ha portato Linnea a 2 HP; switch a Furina 12 HP. Tank difensivo corretto, Linnea resta in vita per il R3.",
+      "tags": ["R2", "switch", "Furina", "difesa"]
+    },
+    "64": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Woven + tuning di Silver/Lost → Hydro, poi Silver/Lumi/Fell",
+      "text": "Con 3 dadi (Omni, Geo, Electro) giochi Woven (+Geo), tuning di un Silver doppio e di Lost per due Hydro, poi schieri Silver u2 (67), Lumi Super (68) e Fell Dragon (69) a costo 2 Hydro. Usi ogni dado e riempi il board per l'End Phase.",
+      "tags": ["R2", "tuning", "Fell", "Lumi", "Silver"]
+    },
+    "69": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Fell Dragon in coda al R2: usage 1 ma effect 4",
+      "text": "Fell viene evocato con usage 1 (non hai scartato supporti: Chang/Countdown non sono passati) ma effect 4 grazie ai summon già scartati (Rare, Toy, Silver/Salon). Con Lumi Super (2) farà 6 danni: P0 Linnea 6→0 KO a fine R2. È esattamente il valore del Fell come finisher: non serve usage alto se l'effect chiude la carry.",
+      "tags": ["R2", "Fell", "effect", "KO"]
+    },
+    "70": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Switch Furina→Illuga: assorbe 7 danni di End Phase, Furina resta 12",
+      "text": "P0 a fine R2 ha Fell effect 4 + Lumi Super 2 (+altro): 7 danni sull'attivo. Switchi a Illuga 10: Illuga scende a 3, Furina resta a 12 e Linnea a 2. Se restavi su Furina, la burst di Mavuika in R3 + i trigger successivi l'avrebbero uccisa. Tank corretto.",
+      "tags": ["R2", "switch", "Illuga", "tank", "Furina"]
+    },
+    "73": {
+      "kind": "note",
+      "severity": 0,
+      "title": "R3: Linnea 3, Furina 12, Illuga 3; Silver u1 F2; P0 Mavuika 5",
+      "text": "A inizio R3 P0 Linnea è KO; resta Mavuika 5 con Fell effect 4 usage 4. Tu hai Linnea 3, Furina 12, Illuga 3, Silver u1 F2, Lair u2; in mano Lair e Chang (più Seats generato dopo). P0 ha Chang×2 già scartati che gli hanno dato Fell usage 4.",
+      "tags": ["R3", "stato"]
+    },
+    "77": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P0 A Blessing su Silver F2: Illuga 3→0 KO, entri con Furina",
+      "text": "P0 scarta il proprio Silver Capybara F2 con A Blessing: l'esplosione uccide Illuga a 3 HP. Entri con Furina (12). Non potevi evitarlo con Illuga attivo dal turno prima; il tank aveva già salvato Furina a fine R2.",
+      "tags": ["R3", "P0", "Illuga", "KO"]
+    },
+    "80": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Mavuika Hour of Burning Skies: Furina 12→8",
+      "text": "P0 usa Hour of Burning Skies: 4 danni a Furina (12→8). Mavuika resta a 5 HP.",
+      "tags": ["R3", "P0", "Mavuika", "Furina"]
+    },
+    "81": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Furina Normal Attack: Mavuika 5→3",
+      "text": "Soloist's Solicitation fa 2 danni a Mavuika (5→3) e crea Seats Sacred and Secular in mano (82). Inizia la corsa al lethal.",
+      "tags": ["R3", "Furina", "Mavuika"]
+    },
+    "86": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Trigger automatico P0: Furina 8→4",
+      "text": "Un effetto automatico di P0 (dado -1 Geo) porta Furina da 8 a 4. Resti comunque in vantaggio sul damage race.",
+      "tags": ["R3", "P0", "Furina"]
+    },
+    "87": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Seconda Normal Attack: Mavuika 3→1",
+      "text": "Furina fa altri 2 danni a Mavuika (3→1). Ti restano 2 Omni e Mavuika è a 1 HP; il tuo Silver F2 in End Phase può chiudere.",
+      "tags": ["R3", "Furina", "Mavuika"]
+    },
+    "93": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Switch Furina→Linnea 3: sacrificio calcolato per salvare Furina",
+      "text": "P0 a fine R3 ha Fell effect 4 + Lumi Super 2: 6 danni sull'attivo. Se resti su Furina 4, Furina muore e rischi; switchi a Linnea 3: P0 spenderà i suoi trigger su Linnea, lasciando Furina 4 in vita. Il tuo Silver F2 esplode su Mavuika (che al massimo sale 1→2 col Silver di P0) e la uccide: vittoria.",
+      "tags": ["R3", "switch", "Linnea", "sacrificio", "Furina"]
+    },
+    "95": {
+      "kind": "note",
+      "severity": 0,
+      "title": "End Phase R3: Silver F2 letale su Mavuika, log troncato prima della risoluzione",
+      "text": "Snapshot all'inizio dell'End Phase: P0 Mavuika 1 HP con Fell effect 4 usage 4, Lumi Super (2 Geo) e Silver u2 F0; tu Linnea 3, Furina 4, Silver u1 F2. Il tuo Silver F2 esplode su Mavuika (P0 Silver u2 la cura al massimo 1→2, poi 2 danni la uccidono); P0 Fell/Lumi fanno 6 danni e non possono uccidere sia Linnea sia Furina. Il log si ferma qui senza winner (probabile timeout/troncamento), ma la linea è vincente.",
+      "tags": ["R3", "End Phase", "vittoria", "truncation"]
+    }
+  }
+}

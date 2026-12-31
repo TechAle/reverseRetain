@@ -1,0 +1,26 @@
+# Build artifacts
+/target/
+**/target/
+node_modules/
+*.log
+*.tmp
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Copyrighted images / card art / PDFs (do not redistribute)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.tiff
+*.pdf
+simulator/images/
+
+# Generated / local outputs
+v9_tournament_out/pairs/
+*.jsonl.tmp

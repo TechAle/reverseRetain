@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-24T10:34:30.999Z",
+  "roomId": 462,
+  "match": "TechAle vs #5莉玛叶v7final — gameLog (9)",
+  "summary": "Partita col preset 8 (Linnea + Furina + Illuga tutor MA) contro Linnea + Mavuika + Illuga (Fell Dragon + Mavuika burst). Il log dura 3 round (6m53) e si ferma a step 89 (azione R3) senza gameEnd: Illuga 2 HP e 5 dadi in mano contro Mavuika 5 HP + Fell Dragon usage 3. R1 core quasi perfetto (MA→Capture→switch Furina→tuning Silver doppio→Salon→Silver in ordine giusto), ma al step5 hai giocato Lost Legacies subito bottomando Genius, 2× Moonsign e Narration senza usarli. In R2 il burst step52 elimina Linnea avversaria; poi Mavuika risponde con Hour of Burning Skies portando la tua Linnea a 1 HP (step61). Al step67 usi il secondo MA con Linnea a 1 HP per 2 danni a Mavuika (7→5), e allo step69 un singolo danno (A Blessing/Fell/Toy) la uccide: conveniva switchare a Furina/Illuga e preservarla. Restano errori di gestione mano (10 carte, Lost iniziale) e la rimozione di Salon/Silver da parte delle Capture con MA avversario.",
+  "roundComments": {
+    "1": "Errore principale: Lost Legacies al step5 con Genius, 2× Moonsign e Narration in mano: li bottomi tutti senza giocarli. Genius e Moonsign costano 0 e vanno giocati prima di Lost; Narration con MA avversario è anche rischiosa. Poi la linea è buona: Legend→Flowing→Witch→MA→free Capture→Capture scontata (due Silver, il doppio va a fodder)→switch Furina→tuning del Silver doppio per Hydro→Salon→Silver dopo Salon. Ordine Salon→Silver R1 corretto! R1 End: Silver F3 u1, Salon u1.",
+    "2": "P1 con MA rimuove il tuo Silver (step38: 3 danni a P1 Linnea) e Salon (step42), ma tu rispondi con Capture scontata (P1 Linnea 5→3) e burst Memo (step52) che elimina Linnea avversaria. Poi Mavuika usa Hour of Burning Skies (step61): Linnea tua 7→1. Con Linnea a 1 HP e Fell/Toy avversari, al step67 giochi il secondo MA per 2 danni a Mavuika (7→5) invece di switchare a Furina/Illuga: al step69 un danno la uccide. Bene i combo A Blessing su Toy (step62/66) per dadi extra e Fierce/Moondrift tenuti per il R2 End, che portano Illuga avversario 10→3.",
+    "3": "A inizio R3 Furina muore (8→0) e Illuga scende a 6; P1 Illuga a 3. P1 usa Flamestrider + Oathkeeper's Spear (Illuga 6→3), poi un danno residuo a 2. Al step88 Dawnbearing Songbird elimina Illuga avversaria (3→0) e genera Aedon + Moondrift, Illuga tua energia 1. P1 passa a Mavuika 5 HP con Fell Dragon u3. Log finisce step89: hai 5 dadi, Illuga 2 HP, Friendly/Moondrift/Aedon in mano, ma contro Mavuika 5 + Fell 3 la posizione è compromessa."
+  },
+  "steps": {
+    "5": {
+      "kind": "mistake",
+      "severity": 3,
+      "title": "Lost Legacies subito: bottomi Genius, 2× Moonsign e Narration",
+      "text": "Apri con Lost Legacies mentre in mano avevi Genius's Upgrade Technique (0 cost, crea Item + Empowerment), 2× Moonsign: Ascendant Gleam (0 cost, Cost Reduction) e Narration Footnotes. Lost rimette tutto in fondo al mazzo e pesca; perdi due engine gratuiti e Narration. Prima di Lost vanno giocati Genius e Moonsign (e Narration solo se utile); Lost va usato dopo, quando la mano contiene carte davvero morte. Il redraw ti dà Witch/Flowing/Legend, ma il costo è alto.",
+      "tags": [
+        "R1",
+        "Lost Legacies",
+        "Genius",
+        "Moonsign",
+        "mano"
+      ]
+    },
+    "6": {
+      "kind": "good",
+      "severity": 0,
+      "title": "The Legend of Vennessa: ramp dadi",
+      "text": "Legend crea 4 dadi diversi: +1 dado netto e colori utili per pagare Witch/MA/Capture.",
+      "tags": [
+        "Legend",
+        "dadi",
+        "R1"
+      ]
+    },
+    "7": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Flowing Rings gratis su Linnea",
+      "text": "Flowing Rings (0 cost) su Linnea: draw dopo il prossimo Normal Attack (Capture Protocol).",
+      "tags": [
+        "Flowing Rings",
+        "R1"
+      ]
+    },
+    "8": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Witch's Homework → Master Adventurer",
+      "text": "Witch trova MA: con Linnea attiva puoi equipaggiarlo subito.",
+      "tags": [
+        "Witch",
+        "MA"
+      ]
+    },
+    "9": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Master Adventurer + Capture gratuita",
+      "text": "MA su Linnea: free Capture 2 Physical a Mavuika (10→8) + Rare-Colored Capybara avversario; Flowing Rings pesca Strategize e la cattura del Rare dà Silver (step10).",
+      "tags": [
+        "MA",
+        "Capture",
+        "Silver"
+      ]
+    },
+    "15": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Capture scontata (1 Geo) e secondo Silver",
+      "text": "Con la discount di MA usi Capture Protocol (1 Geo): 2 danni a Mavuika (8→6) e cattura ancora il Rare (usage1→0) → secondo Silver Capybara (step16). Avendo già il primo Silver, il doppione è fodder di lusso.",
+      "tags": [
+        "Capture",
+        "Silver",
+        "R1"
+      ]
+    },
+    "18": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Switch a Furina per Salon",
+      "text": "Linnea→Furina costa 1 dado; serve per castare Salon con i dadi Hydro/Omni.",
+      "tags": [
+        "switch",
+        "Furina",
+        "R1"
+      ]
+    },
+    "21": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Elemental Tuning del Silver doppio → Hydro",
+      "text": "Scarti il secondo Silver Capybara (doppione) per convertire Dendro→Hydro: fodder perfetto, non sprechi carte del piano e prepari i 3 Hydro per Salon. Tieni l'altro Silver per giocarlo dopo Salon.",
+      "tags": [
+        "tuning",
+        "Silver",
+        "Hydro"
+      ]
+    },
+    "22": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Salon Solitaire in R1",
+      "text": "Casti Salon (3 Hydro) in R1: Ferocity e danno costante. Ordine corretto: Salon prima di Silver.",
+      "tags": [
+        "Salon",
+        "R1"
+      ]
+    },
+    "28": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Silver Capybara dopo Salon in R1",
+      "text": "Giochi il Silver tenuto da parte DOPO Salon (step28). A fine R1 Salon triggera e porta Silver a Ferocity 3, usage 1: il piano Silver parte nell'ordine giusto (a differenza di gameLog 8).",
+      "tags": [
+        "Silver",
+        "Salon",
+        "ordine",
+        "R1"
+      ]
+    },
+    "29": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Strategize chiude il R1",
+      "text": "Strategize pesca A Blessing e Woven; chiudi R1 con Silver F3 u1 e Salon u1.",
+      "tags": [
+        "Strategize",
+        "R1"
+      ]
+    },
+    "31": {
+      "kind": "note",
+      "severity": 0,
+      "title": "R2: Silver F3, Salon u1; P1 Mavuika/Linnea/Illuga",
+      "text": "A inizio R2 hai Linnea11, Furina10, Illuga9; Silver F3 u1, Salon u1. Avversario: Linnea8, Mavuika7, Illuga10, con Silver P1 u1 F0.",
+      "tags": [
+        "R2",
+        "stato"
+      ]
+    },
+    "38": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P1 rimuove il tuo Silver (esplode per 3 su P1 Linnea)",
+      "text": "La Capture di P1 (MA) colpisce il tuo Silver u1→0: esplode per Ferocity 3 e danneggia P1 Linnea (8→5), ma perdi il tuo motore Silver prima dell'End R2. Poi al step42 la stessa cosa rimuove Salon u1. Le Capture con MA avversario sono un counterspecifico forte contro summon a usage basso: se puoi, tieni più summon (es. Narration/Toy) o evita di esporre Silver/Salon a usage1 prima del tuo turno.",
+      "tags": [
+        "R2",
+        "Silver",
+        "Salon",
+        "controffensiva"
+      ]
+    },
+    "39": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Switch a Linnea per la discount",
+      "text": "Torni su Linnea per usare Capture Protocol/Capture scontata e burst; Furina ha già fatto Salon.",
+      "tags": [
+        "switch",
+        "Linnea",
+        "R2"
+      ]
+    },
+    "43": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Capture Protocol scontata su Linnea avversaria",
+      "text": "Capture scontata (1 Geo) porta P1 Linnea da 5 a 3 e cattura un summon P1 (Fierce Companion in mano, step44; P1 perde Silver/Chang). Preparara il lethal con la burst.",
+      "tags": [
+        "Capture",
+        "Linnea",
+        "R2"
+      ]
+    },
+    "52": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Burst Memo: elimina Linnea avversaria",
+      "text": "Burst Memo (3 Geo + 2 energy): 3 danni a Linnea avversaria (3→0 KO), cura tutto (Linnea 6→7, Furina 7→8, Illuga 9→10) e genera Moondrift Harmony. Ottima conversione: elimini il personaggio chiave P1.",
+      "tags": [
+        "burst",
+        "Linnea",
+        "KO"
+      ]
+    },
+    "53": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P1 si prepara: Fell Dragon + Silver + Fierce",
+      "text": "P1 usa A Blessing/Moonsign/Fell Dragon (usage 5!)/Silver/Fierce/To the Moon/Gambler e Narration: sta costruendo il board Fell + summon. Il tuo Illuga resta a 9, Furina 8, Linnea 7.",
+      "tags": [
+        "P1",
+        "Fell Dragon",
+        "R2"
+      ]
+    },
+    "61": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Mavuika Hour of Burning Skies: Linnea 7→1",
+      "text": "Mavuika usa Hour of Burning Skies e porta Linnea da 7 a 1 HP. P1 ha Toy Guard, Fell Dragon u5, Silver e Fierce; la tua Linnea a 1 HP è in pericolo mortale da qualsiasi fonte di danno.",
+      "tags": [
+        "Mavuika",
+        "burst",
+        "Linnea",
+        "R2"
+      ]
+    },
+    "62": {
+      "kind": "good",
+      "severity": 0,
+      "title": "A Blessing su Toy Guard per 2 dadi",
+      "text": "Scarti il Toy Guard (creato da Narration P1) con A Blessing: +1 Dendro +1 Geo. Ottimo uso di un summon a 1 danno per pagare le azioni.",
+      "tags": [
+        "A Blessing",
+        "Toy Guard",
+        "dadi"
+      ]
+    },
+    "64": {
+      "kind": "note",
+      "severity": 0,
+      "title": "To the Moon → Stormterror's Lair → MA",
+      "text": "To the Moon trova Lair, Lair pesca MA2 e si gioca come supporto (sconto talenti). Preparazione corretta, ma con Linnea a 1 HP.",
+      "tags": [
+        "To the Moon",
+        "Lair",
+        "MA2"
+      ]
+    },
+    "66": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Secondo Narration + A Blessing = 2 dadi",
+      "text": "Giochi Narration (Toy Guard) e lo scarti subito con A Blessing: +1 Cryo +1 Geo. Buon ciclo di dadi gratuiti; ricorda che il Toy Guard nemico resta sul campo.",
+      "tags": [
+        "Narration",
+        "A Blessing",
+        "dadi"
+      ]
+    },
+    "67": {
+      "kind": "mistake",
+      "severity": 2,
+      "title": "Secondo MA con Linnea a 1 HP invece di switchare",
+      "text": "Linnea è a 1 HP, P1 ha Fell Dragon/Toy/A Blessing e può infliggere 1 danno in qualsiasi momento. Giochi MA2 su Linnea (free Capture 2 danni a Mavuika 7→5) invece di switchare a Furina (8 HP) o Illuga (10 HP): al step69 un singolo danno (A Blessing/Fell/Toy) uccide Linnea. Quei 2 danni non erano letali su Mavuika (7→5); preservare Linnea o almeno non regalarla a 1 danno era più importante. Se decidi di sacrificarla, fallo per un lethal/valore decisivo, non per 2 danni.",
+      "tags": [
+        "R2",
+        "Linnea",
+        "MA2",
+        "switch",
+        "rischio"
+      ]
+    },
+    "69": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Linnea KO a 1 HP; entri con Furina",
+      "text": "Linnea muore a 1 HP per un danno residuo (A Blessing/Fell/Toy); P1 gioca A Blessing From 'M' e perde Silver. Restano Furina 8, Illuga 10; P1 Mavuika5, Illuga10.",
+      "tags": [
+        "Linnea",
+        "KO",
+        "R2"
+      ]
+    },
+    "76": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Moondrift Harmony + Cleaning + Salon in R2",
+      "text": "Giochi Moondrift Harmony, Cleaning Time e poi Salon Solitaire (3 Hydro) con Furina: ricostruisci il motore summon dopo che P1 aveva rimosso il primo Salon.",
+      "tags": [
+        "Moondrift",
+        "Salon",
+        "R2"
+      ]
+    },
+    "81": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Fierce Companion dopo la fine turno P1",
+      "text": "P1 dichiara fine turno (step80) e tu giochi Fierce Companion: 2 Physical + retrigger di tutti i summon in End Phase (Salon, Toy, Moondrift, ecc.). È il valore che avevi in mano dal step44; il timing qui è buono perché P1 ha già passato.",
+      "tags": [
+        "Fierce",
+        "End Phase",
+        "R2"
+      ]
+    },
+    "83": {
+      "kind": "note",
+      "severity": 0,
+      "title": "R3: Furina KO, Illuga 6; P1 Illuga 3",
+      "text": "A fine R2 Furina scende 8→0 KO e Illuga 10→6; P1 Linnea KO, Mavuika5, Illuga 10→3 (Fierce/Salon/Toy hanno fatto 7 danni a Illuga P1). P1 perde Toy/Fierce; entra in R3 con Illuga6 e 8 dadi (anche Woven×2, Friendly, Flowing, Legend).",
+      "tags": [
+        "R3",
+        "stato"
+      ]
+    },
+    "86": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P1 Illuga: Flamestrider + Oathkeeper's Spear",
+      "text": "P1 Illuga usa Flamestrider Soaring Ascent e Oathkeeper's Spear: 3 danni a Illuga tua (6→3), poi un danno residuo a 2. P1 Illuga è a 3 HP.",
+      "tags": [
+        "R3",
+        "Illuga",
+        "danno"
+      ]
+    },
+    "88": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Dawnbearing Songbird elimina Illuga avversario",
+      "text": "Illuga tua usa Dawnbearing Songbird (2 Geo+Omni): 3 danni a P1 Illuga (3→0 KO), genera Aedon e Moondrift Harmony, Illuga energia1. Resti Illuga2 contro Mavuika5.",
+      "tags": [
+        "Illuga",
+        "Dawnbearing",
+        "KO"
+      ]
+    },
+    "89": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Fine log: Illuga 2 HP vs Mavuika 5 + Fell Dragon 3",
+      "text": "P1 passa a Mavuika (5 HP). Il log si ferma a step89 senza gameEnd: hai 5 dadi (Omni2, Cryo, Hydro, Anemo) e in mano Woven×2, Friendly, Flowing, Legend, Moondrift, Aedon. Puoi giocare Moondrift/Aedon/Friendly (pochi danni) ma Mavuika5 + Fell Dragon3 + Fierce in mano P1 rendono la posizione persa; il log probabilmente si è chiuso per timeout. La partita era compromessa da Lost del step5 e dalla morte evitabile di Linnea al step69.",
+      "tags": [
+        "R3",
+        "fine",
+        "timeout"
+      ]
+    }
+  }
+}

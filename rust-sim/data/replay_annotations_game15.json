@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-24T20:56:52.429Z",
+  "roomId": 5159,
+  "match": "TechAle vs #10🔥1鹿芙少v7final — gameLog (15)",
+  "summary": "Partita con il deck Fell Draw (Linnea + Furina + Illuga, 2× Fell, 2× Chang, 1× Countdown) contro Lauma + Furina + Columbina (Bloom Blessing: Amrita, Hall of a Thousand Pillars, Zeitlind ×2). Durata 7m12, 4 round, gameEnd winner P1 al step 99: resti con Furina 3 HP contro Columbina 9 (Linnea e Illuga KO; P1 Lauma e Furina KO). Errori principali: (1) R1 step 27 switch Furina→Illuga a fine round senza motivo (il passivo di Illuga funziona in panchina): costringe a due switch in più (step 35 Illuga→Furina, step 41 Furina→Linnea), fa assorbire a Illuga i 5 danni di fine R1 (9→4) e prepara il sacrificio del R2. (2) R2 step 56 switch Furina 10 HP→Illuga 5 HP prima dell'End Phase: i 5 danni di fine R2 uccidono Illuga (5→0 KO al roll R3), mentre restando su Furina 10 saresti sceso a 5 e Illuga 5 sarebbe rimasto in vita: perdi un personaggio gratis. Buone cose: Lair prima di Witch (step 6), MA+Capture, R1 Salon+Silver, Friendly su Salon, burst Memo R2, Fell+Salon in R3 che uccidono Lauma e portano Columbina da 8 a 3. P1 però aveva doppio Zeitlind (cura 1 quando giochi carte generate, 2 volte per round per copia) + Bloom Amrita + Hall: ogni token (Silver, Toy, Lumi, Chang, A Blessing, Cleaning) lo cura, annullando buona parte dei danni. Dopo il R3 resti con Furina 6 contro Columbina 3, ma in R4 P1 si cura a 9 e Moondew Cascade porta Furina a 3; il gameEnd arriva con Furina ancora viva (probabile resa/timeout) e vincitore P1.",
+  "roundComments": {
+    "1": "R1 molto buono: Flowing Rings (5), Lair prima di Witch (6) che pesca MA, Narration (7), MA+Capture (8) su P0 Lauma 11→9, seconda Capture (14) su Lauma 9→7; switch Furina (17), Salon R1 (20), Silver dopo Salon (24), Woven (25), Friendly Companion su Salon (26): Illuga 10→9, Silver F0→3, P0 Columbina 10→7. Poi l'errore: step 27 switch Furina→Illuga a fine R1. Illuga non serve attivo (passivo in panchina), costa 1 dado e fa sì che i 5 danni di fine R1 colpiscano Illuga 9→4 invece di Furina (11). P0 intanto ha Lauma 8, Furina 12, Columbina 7, Tideseal distrutto, Hall/Zeitlind? (Hall step22).",
+    "2": "R2 roll: Linnea 10→9, Illuga 9→4 (5 danni di fine R1 su Illuga), Silver F3→7; P1 Columbina 7→4 (+maxHP? no) e Bloom: Amrita. P1 gioca Zeitlind (33), switch Furina (34), Calx's Arts (36: Furina energia 2, Columbina 4→6), Seats/Leave It/Fungus, burst Let the People Rejoice (40): Furina tua 11→9. Tu passo step 35 Illuga→Furina (secondo switch rimediabile) e step 41 Furina→Linnea (ti serve per Capture/MA/burst): tre switch tra fine R1 e inizio R2. Poi Capture P1 Furina 12→10 (43), MA2+Capture Furina 10→8 (46) e secondo Silver; Genius→Seelie (49-50), tuning Silver/Witch→Geo, burst Memo (53) Furina 8→5 e heal +1 a tutti (Linnea10, Furina10, Illuga5), Lumi Super (55). Qui l'errore grave: step 56 switch Furina 10→Illuga 5. A fine R2 i 5 danni di P1 uccidono Illuga (5→0); restando su Furina 10 sarebbe scesa a 5 e Illuga 5 sarebbe sopravvissuto. Il tuo Silver F7 esplode e uccide P1 Furina (5→0), ma perdi Illuga senza motivo. P1 Lauma 8→6.",
+    "3": "R3: tu Linnea 8, Furina 10, Illuga KO; Silver gone; P1 Lauma 6, Furina KO, Columbina 8. P1 gioca Moonsign, Fruit of Fulfillment (Lauma 6→8, maxHP 13), Amethyst, Woven Waters, Strategize, switch Columbina. Tu Moonsign (67), Fell Dragon (68, usage 1 ma effect alto), Salon (69). P1 Eternal Tides (71): Furina 10→7; P1 switch Lauma (75). Tu burst Let the People Rejoice (74): Furina energia 0, Columbina 8→6, peschi Chang/Cleaning/Strategize (e perdi Lair/Seelie). Switch Linnea (77); P1 secondo Zeitlind (78) e Runo (79): Linnea 8→6. Tu Chang (81), Strategize (82), Cleaning (83), Capture (84) Lauma 10→7; poi tuning Lair→Geo (87), seconda Capture (88) Lauma 7→5. A fine R3 Fell+Salon uccidono Lauma (5→0) e portano Columbina 8→3; ma gli effetti di fine turno di P1 uccidono Linnea (6→0) e lasciano Furina 7→6. P1 con doppio Zeitlind cura Lauma ogni volta che giochi carte generate (Silver/Toy/Lumi/Chang/A Blessing/Cleaning): è il vero motore che annulla i tuoi danni.",
+    "4": "R4: tu solo Furina 6, P1 solo Columbina 3. P1 gioca Narzissenkreuz (Columbina 3→4 + Soothing Water), Soothing Water (4→8, maxHP14), Rainbow Macarons (8→9), Moondew Cascade (Furina 6→3). TechAle ha 8 dadi e mano Lost/Seats/A Blessing×2/Genius con Salon u1 e Chang, ma nessuna fonte di danno immediata: al 98 nessun cambiamento, al 99 il gameEnd dichiara vincitore P1 con Furina ancora a 3 HP (probabile resa/timeout, non KO). La partita era ormai persa per il doppio Zeitlind + Bloom/Hall e per aver regalato Illuga al R2."
+  },
+  "steps": {
+    "5": {
+      "kind": "good", "severity": 0,
+      "title": "Flowing Rings su Linnea",
+      "text": "Flowing Rings (0 cost) su Linnea: draw dopo il prossimo Normal Attack (Capture Protocol). Apertura corretta.",
+      "tags": ["R1", "Flowing Rings"]
+    },
+    "6": {
+      "kind": "good", "severity": 0,
+      "title": "Stormterror's Lair prima di Witch: pesca MA e sconta",
+      "text": "Qui giochi Lair (2 Cryo) e peschi Master Adventurer, con lo sconto Talent attivo. Ottimo: a differenza di game14, Lair viene prima di Witch e ti fa risparmiare un dado sull'equipaggiamento.",
+      "tags": ["R1", "Lair", "MA", "dadi"]
+    },
+    "8": {
+      "kind": "good", "severity": 0,
+      "title": "MA + Capture: P0 Lauma 11→9 e primo Silver",
+      "text": "Equipaggi MA e fai Capture Protocol scontata: 2 danni a Lauma (11→9), Rare su P0 e Silver in mano (9). Apertura corretta.",
+      "tags": ["R1", "MA", "Capture", "Silver"]
+    },
+    "14": {
+      "kind": "good", "severity": 0,
+      "title": "Seconda Capture: Lauma 9→7",
+      "text": "Capture Protocol a costo ridotto su Lauma (9→7) e Linnea energia 2. P1 Runo aveva colpito Linnea 11→10; Lauma scende a 7.",
+      "tags": ["R1", "Capture", "Lauma"]
+    },
+    "17": {
+      "kind": "good", "severity": 0,
+      "title": "Switch a Furina per Salon R1",
+      "text": "Switch Linnea→Furina (1 Hydro): prepari Salon R1; Linnea resta a 10 in panchina con energia 2.",
+      "tags": ["R1", "switch", "Furina"]
+    },
+    "20": {
+      "kind": "good", "severity": 0,
+      "title": "Salon Solitaire in R1",
+      "text": "Casti Salon con 3 Omni: Salon Members u2, Furina energia 1. Ordine corretto: Salon prima di Silver.",
+      "tags": ["R1", "Salon"]
+    },
+    "24": {
+      "kind": "good", "severity": 0,
+      "title": "Silver Capybara dopo Salon",
+      "text": "Giochi Silver (u2) dopo Salon: a fine R1 prende Ferocity. P1 però ha Tideseal Stone: al 25 lo distruggi con Woven prima che ti tolga valore.",
+      "tags": ["R1", "Silver", "Salon"]
+    },
+    "26": {
+      "kind": "good", "severity": 0,
+      "title": "Friendly Companion su Salon: Illuga 10→9, Silver F3, Columbina 10→7",
+      "text": "Friendly Companion su Salon triggera subito l'End Phase: 3 danni a P1 Columbina (10→7), 1 self-piercing a Illuga (10→9), Silver F0→3. Ottimo valore.",
+      "tags": ["R1", "Friendly", "Salon", "Silver"]
+    },
+    "27": {
+      "kind": "mistake",
+      "severity": 2,
+      "title": "Switch Furina→Illuga a fine R1: inutile e ti costa 2 switch in R2",
+      "text": "Illuga non deve essere attivo (il passivo funziona in panchina) e non ha skill da usare. Questo switch a fine R1 (1 Geo) fa assorbire a Illuga i 5 danni di fine R1 (9→4) invece che a Furina (che avrebbe 11), e ti obbliga a due switch in più in R2: step 35 Illuga→Furina e step 41 Furina→Linnea. Se restavi su Furina: R1 finiva con Furina a 6 e Illuga a 9; in R2 P1 burst ti colpiva per 2 (Furina 6→4), poi Burst Memo teneva Furina 5 e Illuga 10; a fine R2 con 5 danni sul attivo potevi mettere Illuga 10→5 e mantenere tutti e tre in vita. Il tuo switch a Illuga al 27 è la radice della catena di 4 switch e della morte di Illuga.",
+      "tags": ["R1", "switch", "Furina", "Illuga", "dadi", "catena"]
+    },
+    "30": {
+      "kind": "note", "severity": 0,
+      "title": "R2: Illuga 9→4 (5 danni di fine R1), Silver F3→7",
+      "text": "A inizio R2: Linnea 10→9, Illuga 9→4 (i 5 danni di fine R1 su Illuga), Toy Guard u2→1, Salon u2→1, Silver u2→1 F3→7. P1 Columbina 7→4 (+max?), Lauma 8, Furina 12; P1 perde Toy/Rare/Bloom. Il tuo Silver F7 è una bomba pronta.",
+      "tags": ["R2", "stato", "Silver"]
+    },
+    "35": {
+      "kind": "note", "severity": 0,
+      "title": "Switch Illuga→Furina: secondo anello della catena",
+      "text": "Torni su Furina (1 Pyro) per non lasciare Illuga a 4 attivo contro P1. Se non avessi switchato a Illuga al 27, questo switch non serviva: sono 2 dadi (27+35) buttati.",
+      "tags": ["R2", "switch", "Furina", "Illuga"]
+    },
+    "40": {
+      "kind": "note", "severity": 0,
+      "title": "P1 Let the People Rejoice: Furina 11→9 e Universal Revelry",
+      "text": "P1 Furina usa la burst: 2 Hydro a Furina tua (11→9) e crea Universal Revelry. P1 aveva Calx's Arts per caricare Furina e Strane bagliori; non è letale ma aggiunge sustain/danno.",
+      "tags": ["R2", "P1", "Furina", "burst"]
+    },
+    "41": {
+      "kind": "note", "severity": 0,
+      "title": "Switch Furina→Linnea: serve per Capture/MA/burst ma è il terzo switch",
+      "text": "Switch Furina→Linnea (1 Anemo): è necessario per usare Capture Protocol e MA2 con Linnea, ma arriva dopo i due switch inutili (27 e 35). Con una linea senza lo switch al 27 avresti risparmiato 2 dadi.",
+      "tags": ["R2", "switch", "Linnea"]
+    },
+    "43": {
+      "kind": "good", "severity": 0,
+      "title": "Capture Protocol: P1 Furina 12→10",
+      "text": "Dopo la fine turno P1, Capture Protocol scontata su P1 Furina (12→10) e Linnea energia 0→1. Ottimo uso del turno.",
+      "tags": ["R2", "Capture", "Furina"]
+    },
+    "46": {
+      "kind": "good", "severity": 0,
+      "title": "MA2 + Capture: P1 Furina 10→8, secondo Silver",
+      "text": "Equipaggi MA2 e usi Capture Protocol (1 Electro con Lair): P1 Furina 10→8, Rare su P1, ottieni il secondo Silver (47). Pressione corretta.",
+      "tags": ["R2", "MA2", "Capture", "Silver"]
+    },
+    "49": {
+      "kind": "good", "severity": 0,
+      "title": "Genius → Treasure-Seeking Seelie",
+      "text": "Genius crea Treasure-Seeking Seelie come Item; al 50 la giochi come supporto (1 die? 0?): dopo 3 skill pesca 3 carte. Buon motore di pesca per trovare Fell/Lair.",
+      "tags": ["R2", "Genius", "Seelie", "pesca"]
+    },
+    "53": {
+      "kind": "good", "severity": 0,
+      "title": "Burst Memo: P1 Furina 8→5 e heal +1 a tutti",
+      "text": "Memo fa 3 danni a P1 Furina (8→5), cura Linnea 9→10, Furina 9→10, Illuga 4→5 e crea Lumi Impressive Strike. Swing importante.",
+      "tags": ["R2", "burst", "Furina"]
+    },
+    "56": {
+      "kind": "mistake",
+      "severity": 3,
+      "title": "Switch Furina 10→Illuga 5 prima dell'End Phase: regali Illuga",
+      "text": "Prima dell'End Phase R2 hai Furina 10, Illuga 5, Linnea 10; P1 ha 5 danni di fine turno sull'attivo (Illuga 5→0 al roll R3). Se resti su Furina 10, scende a 5 ma sopravvive e Illuga 5 resta in panchina: in R3 avresti avuto tutti e tre i personaggi. Invece switchi a Illuga 5 (spendendo 1 Hydro) e lo fai uccidere: perdi un personaggio gratis. È l'errore più grave della partita: la tua linea R3 con 3 personaggi invece di 2 avrebbe cambiato la partita.",
+      "tags": ["R2", "switch", "Illuga", "Furina", "KO", "End Phase"]
+    },
+    "59": {
+      "kind": "note", "severity": 0,
+      "title": "R3: Illuga KO, P1 Furina KO (Silver F7), Lauma 6",
+      "text": "Il tuo Silver F7 esplode a fine R2 e uccide P1 Furina (5→0). Ma P1 Lauma 8→6; tu perdi Illuga 5→0 e Linnea 10→8; salon/silver/toy/lumi tutti gone. Resti Linnea 8, Furina 10 contro Lauma 6, Columbina 8.",
+      "tags": ["R3", "stato", "Silver"]
+    },
+    "68": {
+      "kind": "good", "severity": 0,
+      "title": "Fell Dragon in R3: usage 1 ma effect alto",
+      "text": "Giochi Fell Dragon (usage 1) con i summon già scartati (Salon/Silver/Toy/Lumi) e effect alto; insieme a Salon R3 (69) a fine R3 ucciderà Lauma 5→0 e porterà Columbina 8→3. Fell funziona anche con usage 1: il valore è nell'effect.",
+      "tags": ["R3", "Fell", "Salon"]
+    },
+    "74": {
+      "kind": "good", "severity": 0,
+      "title": "Burst Furina: Columbina 8→6 e pesca 3 (Chang/Cleaning/Strategize)",
+      "text": "Let the People Rejoice fa 2 a Columbina (8→6), consuma l'energia di Furina e pesca Chang, Cleaning Time, Strategize (Seelie + Lair expiration). Ottimo rifornimento per il rush finale.",
+      "tags": ["R3", "Furina", "burst", "pesca"]
+    },
+    "77": {
+      "kind": "note", "severity": 0,
+      "title": "Switch Furina→Linnea; P1 Lauma Runo: Linnea 8→6",
+      "text": "Torni su Linnea per usare le Capture e caricare l'energia; P1 Lauma usa Runo (2 danni) e Linnea scende 8→6. Attenzione: a fine R3 gli effetti di P1 fanno 6 danni all'attivo: Linnea a 6 muore esatta.",
+      "tags": ["R3", "switch", "Linnea", "Lauma"]
+    },
+    "78": {
+      "kind": "note", "severity": 0,
+      "title": "P1 gioca il secondo Zeitlind: ogni carta generata heals P1",
+      "text": "P1 ha ora Zeitlind ×2: ogni volta che giochi una carta non presente nel tuo mazzo iniziale (Silver, Toy, Lumi, Chang, A Blessing, Cleaning, ecc.) P1 cura di 1 il suo personaggio più ferito, fino a 2 volte per round per copia. È il motivo per cui Lauma continua a tornare al massimo (9→10) e la partita si allunga: contro questo engine servono burst/lethal concentrati, non tanti token.",
+      "tags": ["R3", "P1", "Zeitlind", "heal", "matchup"]
+    },
+    "81": {
+      "kind": "good", "severity": 0,
+      "title": "Chang the Ninth",
+      "text": "Giochi Chang (0 costi): con le tue azioni fisiche/reazioni accumula Ispirazione e pesca 2. Finalmente in campo; prima era rimasto in mano.",
+      "tags": ["R3", "Chang", "pesca"]
+    },
+    "82": {
+      "kind": "good", "severity": 0,
+      "title": "Strategize: pesca 2",
+      "text": "Strategize pesca Cleaning Time e Stormterror's Lair: trovi le carte per continuare la pressione su Lauma.",
+      "tags": ["R3", "Strategize", "pesca"]
+    },
+    "83": {
+      "kind": "good", "severity": 0,
+      "title": "Cleaning Time: +1 Anemo, +1 Electro",
+      "text": "Cleaning Time genera 2 dadi (Anemo+Electro) per pagare le Capture. Nota: essendo carta non iniziale, P1 Zeitlind cura Lauma 9→10.",
+      "tags": ["R3", "Cleaning", "dadi"]
+    },
+    "84": {
+      "kind": "good", "severity": 0,
+      "title": "Capture Protocol: Lauma 10→7",
+      "text": "Capture Protocol scontata su Lauma (10→7), Linnea energia 0→1; genera A Blessing in mano (85).",
+      "tags": ["R3", "Capture", "Lauma"]
+    },
+    "87": {
+      "kind": "good", "severity": 0,
+      "title": "Tuning di Lair → Geo per la seconda Capture",
+      "text": "Scarti Lair con tuning per convertire Anemo in Geo: hai i 3 dadi (2 Electro+Geo) per la seconda Capture Protocol a costo pieno.",
+      "tags": ["R3", "tuning", "Lair", "Geo"]
+    },
+    "88": {
+      "kind": "good", "severity": 0,
+      "title": "Seconda Capture: Lauma 7→5, Linnea energia 2",
+      "text": "Seconda Capture Protocol porta Lauma a 5 e Linnea a energia 2. A fine R3 Fell+Salon fanno il resto: Lauma 5→0 KO e Columbina 8→3.",
+      "tags": ["R3", "Capture", "Lauma"]
+    },
+    "92": {
+      "kind": "note", "severity": 0,
+      "title": "R4: Linnea KO, Furina 6 vs Columbina 3 (+ Lauma KO)",
+      "text": "A fine R3: Fell+Salon uccidono Lauma (5→0) e portano Columbina 8→3; ma gli effetti di fine turno di P1 uccidono Linnea (6→0) e lasciano Furina 7→6. Resti solo Furina 6 contro Columbina 3: sembra recuperabile, ma P1 ha Hall/Bloom/Zeitlind×2 e heal enorme.",
+      "tags": ["R4", "stato", "Linnea KO"]
+    },
+    "94": {
+      "kind": "note", "severity": 0,
+      "title": "R4 P1 si cura: Narzissenkreuz + Soothing Water + Macarons",
+      "text": "P1 gioca Narzissenkreuz (Columbina 3→4, ottiene Soothing Water), Soothing Water (4→8, maxHP 14) e Rainbow Macarons (8→9). Columbina torna a 9 HP; la tua posizione con solo Furina 6 e mano senza danno (Lost/Seats/A Blessing×2/Genius) è compromessa.",
+      "tags": ["R4", "P1", "heal", "Columbina"]
+    },
+    "97": {
+      "kind": "note", "severity": 0,
+      "title": "Columbina Moondew Cascade: Furina 6→3",
+      "text": "Moondew Cascade fa 3 danni a Furina (6→3) e porta Columbina a energia 2. Hai 8 dadi ma colori poco utili (3 Anemo, 3 Dendro, Hydro, Cryo) e Salon u1: non hai burst/danno immediato per ribaltarla.",
+      "tags": ["R4", "P1", "Columbina", "Furina"]
+    },
+    "99": {
+      "kind": "note", "severity": 0,
+      "title": "GameEnd winner P1 con Furina ancora a 3 HP: probabile resa/timeout",
+      "text": "Il log termina con gameEnd winner P1 mentre TechAle ha ancora Furina 3 HP, 8 dadi e 5 carte in mano (Lost, Seats, A Blessing×2, Genius). Non è un KO: è probabile resa/timeout dopo che P1 Columbina è tornata a 9 HP con Hall/Bloom/Zeitlind×2. La sconfitta nasce dagli switch regalati (27 e 56) e dal matchup contro il doppio Zeitlind che cura ogni tuo token.",
+      "tags": ["R4", "gameEnd", "sconfitta", "timeout", "riepilogo"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[package]
+name = "gi-tcg-dummy"
+version = "0.1.0"
+edition = "2021"
+description = "Genius Invokation TCG 7.3.50 sandbox vs a 100 HP dummy, headless + desktop, Rust"
+
+[features]
+default = ["desktop"]
+desktop = ["eframe", "image"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rand = "0.8"
+eframe = { version = "0.29", optional = true, default-features = false, features = ["glow", "default_fonts"] }
+image = { version = "0.25", optional = true, default-features = false, features = ["png"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

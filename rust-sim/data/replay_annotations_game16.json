@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-24T21:11:03.533Z",
+  "roomId": 7283,
+  "match": "#3心莫爱v7final vs TechAle — gameLog (16)",
+  "summary": "Partita con il deck Fell Draw contro Kokomi + Mona + Escoffier (freeze/heal/control). Durata 4m05, 3 round, log interrotto al step 67 (azione, winner None) senza gameEnd. Posizione completamente vinta: P0 ha solo Kokomi 1 HP, mano vuota e 4 dadi; TechAle ha tutti e tre i personaggi (Linnea 7, Furina 8, Illuga 7), 8 dadi (Geo×2, Electro×2, Anemo×2, Omni×2) e Linnea attiva: Capture Protocol (2 danni) è letale su Kokomi 1. Nessun errore grave: partita molto pulita. Ottimo l'avvio con Furina iniziale → Salon R1 senza pagare lo switch, poi un solo switch a Linnea per MA+Capture. R1: burst Memo su Kokomi (7→4), Lumi Super; R2: Kokomi KO all'inizio (ma P0 la rianima con Teyvat Fried Egg), 4 Capture Protocol su Escoffier, Lair→MA2, Friendly su Salon (Escoffier 4→1, Silver F4→7); a fine R2 Silver F7 e i trigger eliminano Escoffier e Mona, lasciando solo Kokomi 1. Il log si ferma prima che TechAle giochi il Capture letale: probabile timeout/troncamento, come in game6/14.",
+  "roundComments": {
+    "1": "R1 molto efficiente: parte direttamente con Furina attiva (nessuno switch), Salon Solitaire (step 10) e poi un solo switch a Linnea (13) per Master Adventurer + Capture Protocol (15) su Kokomi 12→10 e Silver. Scarta Silver u2 con A Blessing (19) per 2 dadi (non esplode, serve usage 0), fa seconda Capture (20) Kokomi 9→7 e gioca il secondo Silver (23); Woven + tuning Seats→Geo (24-25), burst Memo (26) Kokomi 7→4 + Lumi Super (28), switch Furina (29). R1 chiuso con Kokomi a 4, Furina 11, Linnea 11, Illuga 10, Salon u2, Silver F0 u2.",
+    "2": "R2 roll: Kokomi 4→0 KO (Lumi/trigger), P0 passa a Escoffier; tu peschi Moondrift/Lair/Legend, Silver F0→4. Legend (36), switch Linnea (37). P0 rianima Kokomi con Teyvat Fried Egg (38: 0→1) e usa Kitchen Skills (Linnea 11→8). Tu fai 4 Capture Protocol su Escoffier: 44 (10→8), 49 (10→8), 53 (MA2+Capture 8→6), 56 (6→4), ottenendo Friendly, Fierce e due Silver; Lair (52) pesca MA2. Al 59 Friendly su Salon: Escoffier 4→1, Illuga 9→8, Silver F4→7. A fine R2 il Silver F7 e i trigger eliminano Escoffier (1→0) e Mona (11→0); P0 resta solo con Kokomi 1, rianimata. Tu perdi Salon/Silver/Lumi ma resti con tutti e tre i personaggi.",
+    "3": "R3: P0 Kokomi 1 HP, mano vuota dopo Calx/Vanarana? in realtà pesca Song of Days Past, Calx's Arts, Vanarana e gioca Shape of Water (Linnea 8→7). Tu hai Linnea 7, Furina 8, Illuga 7, 8 dadi e mano Lost/Woven/Moondrift/Fierce/Silver×2/Fell/Cleaning, Lair u2. Linnea attiva: Capture Protocol costa 3 dadi e fa 2 danni, letale su Kokomi 1; in più hai Fell Dragon, Fierce e due Silver in mano. Il log si ferma al 67 senza gameEnd: probabile timeout/troncamento prima del lethal."
+  },
+  "steps": {
+    "10": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Furina iniziale → Salon R1 senza switch",
+      "text": "Parti direttamente con Furina attiva e casti Salon Solitaire in R1 (1 Hydro+2 Omni), risparmiando lo switch Linnea→Furina rispetto all'apertura standard. Ottima ottimizzazione.",
+      "tags": ["R1", "Furina", "Salon", "switch"]
+    },
+    "13": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Unico switch: Linnea per MA + Capture",
+      "text": "Dopo che P0 dichiara fine turno, fai un solo switch Furina→Linnea (1 Pyro) e usi Master Adventurer. Con l'apertura Furina iniziale risparmi un dado di switch.",
+      "tags": ["R1", "switch", "Linnea"]
+    },
+    "15": {
+      "kind": "good",
+      "severity": 0,
+      "title": "MA + Capture: Kokomi 12→10 e Silver",
+      "text": "Equipaggi MA e usi Capture Protocol scontata: 2 danni a Kokomi (12→10), Rare su P0 e Silver in mano (16).",
+      "tags": ["R1", "MA", "Capture", "Silver"]
+    },
+    "19": {
+      "kind": "good",
+      "severity": 0,
+      "title": "A Blessing su Silver u2: 2 dadi per la burst",
+      "text": "A Blessing su Silver usage 2 non esplode (serve usage 0) ma dà 2 dadi (Cryo+Hydro). Insieme a Woven e al tuning di Seats→Geo ti permettono di pagare Memo al 26; avevi il secondo Silver in mano (23).",
+      "tags": ["R1", "A Blessing", "Silver", "dadi"]
+    },
+    "20": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Seconda Capture: Kokomi 9→7",
+      "text": "Capture Protocol a 1 Geo: Kokomi 9→7, Linnea energia 1→2. Poi ottieni il secondo Silver (21).",
+      "tags": ["R1", "Capture", "Kokomi"]
+    },
+    "26": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Burst Memo: Kokomi 7→4 e Lumi Super",
+      "text": "Memo (3 Geo + 2 energy) fa 3 danni a Kokomi (7→4), cura Furina 10→11 e crea Lumi Impressive; al 28 evochi Lumi Super. Pressione massima su Kokomi.",
+      "tags": ["R1", "burst", "Kokomi", "Lumi"]
+    },
+    "29": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Switch a Furina per chiudere il R1",
+      "text": "Torni su Furina con l'ultimo Hydro: chiudi R1 con Furina attiva e Linnea salva a 11.",
+      "tags": ["R1", "switch", "Furina"]
+    },
+    "32": {
+      "kind": "note",
+      "severity": 0,
+      "title": "R2: Kokomi 4→0 KO; P0 passa a Escoffier",
+      "text": "A inizio R2 i trigger di fine R1 (Lumi Super) portano Kokomi 4→0 KO; P0 cambia attivo in Escoffier. Tu peschi Lair, Legend, Moondrift; Silver F0→4; Furina 12, Illuga 9.",
+      "tags": ["R2", "stato", "Kokomi KO"]
+    },
+    "36": {
+      "kind": "good",
+      "severity": 0,
+      "title": "The Legend of Vennessa: ramp di dadi",
+      "text": "Legend converte 2 Cryo+1 Omni in 4 dadi diversi: +1 dado netto e colori utili per le Capture.",
+      "tags": ["R2", "Legend", "dadi"]
+    },
+    "38": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P0 rianima Kokomi con Teyvat Fried Egg (0→1)",
+      "text": "P0 usa Teyvat Fried Egg e riporta in vita Kokomi 0→1. Attenzione: Kokomi può tornare con 1 HP e va finita con un attacco.",
+      "tags": ["R2", "P0", "Kokomi", "revive"]
+    },
+    "42": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Escoffier Kitchen Skills: Linnea 11→8",
+      "text": "P0 usa Kitchen Skills: 3 danni a Linnea (11→8). ESCIFFIER resta a 10 dopo Autumn Frost.",
+      "tags": ["R2", "P0", "Escoffier", "Linnea"]
+    },
+    "44": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Capture Protocol: Escoffier 10→8",
+      "text": "Dopo la fine turno P0, Capture Protocol scontata su Escoffier (10→8) e Linnea energia 0→1.",
+      "tags": ["R2", "Capture", "Escoffier"]
+    },
+    "49": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Seconda Capture (full cost): Escoffier 10→8, ottieni Fierce",
+      "text": "Capture Protocol a costo pieno (Anemo+Dendro+Geo) su Escoffier (10→8) e ottieni Fierce Companion (50), rimuovendo Cooking Mek. Pressione continuata.",
+      "tags": ["R2", "Capture", "Escoffier", "Fierce"]
+    },
+    "52": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Lair → MA2",
+      "text": "Giochi Lair (2 Geo) e peschi il secondo Master Adventurer; al 53 MA2+Capture porta Escoffier 8→6 e genera Silver (54).",
+      "tags": ["R2", "Lair", "MA2"]
+    },
+    "56": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Quarta Capture: Escoffier 6→4 e altro Silver",
+      "text": "Capture Protocol (Omni) su Escoffier (6→4), ottieni il secondo Silver (57). Escoffier è a 4 in vista dell'End Phase.",
+      "tags": ["R2", "Capture", "Silver"]
+    },
+    "59": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Friendly Companion su Salon: Escoffier 4→1, Illuga 9→8, Silver F4→7",
+      "text": "Friendly Companion triggera Salon: Escoffier 4→1, self-piercing a Illuga 9→8, Silver Capybara F4→7. Preparazione perfetta per l'End Phase.",
+      "tags": ["R2", "Friendly", "Salon", "Silver"]
+    },
+    "61": {
+      "kind": "note",
+      "severity": 0,
+      "title": "R3: Escoffier KO, Mona KO, resta solo Kokomi 1",
+      "text": "A fine R2 il Silver F7 e i trigger eliminano Escoffier (1→0) e Mona (11→0); P0 resta con solo Kokomi 1 HP (quella rianimata). Tu perdi Salon e Silver, ma hai ancora Linnea 8, Furina 10, Illuga 7 e peschi Cleaning Time + Fell Dragon.",
+      "tags": ["R3", "stato", "Silver", "KO"]
+    },
+    "63": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P0 prova a ripartire con Song of Days Past / Calx / Vanarana",
+      "text": "P0 gioca Song of Days Past, Calx's Arts e Vanarana per cercare di stabilizzare; Kokomi è a 1 HP e senza mano.",
+      "tags": ["R3", "P0", "Kokomi"]
+    },
+    "66": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Shape of Water: Linnea 8→7",
+      "text": "Kokomi usa Shape of Water: 1 danno a Linnea (8→7), Kokomi energia 1. Non cambia la posizione: Kokomi resta a 1 HP.",
+      "tags": ["R3", "P0", "Linnea"]
+    },
+    "67": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Log interrotto prima del lethal: Capture Protocol su Kokomi 1",
+      "text": "Il log si ferma al 67 senza gameEnd (winner None), probabile timeout/troncamento. Hai Linnea attiva a 7 con 8 dadi (2 Geo, 2 Electro, 2 Anemo, 2 Omni) e Capture Protocol fa 2 Physical: Kokomi 1 HP muore subito. In mano hai anche Fell, Fierce e due Silver. Posizione completamente vinta, nessun errore grave in tutta la partita.",
+      "tags": ["R3", "fine", "lethal", "timeout"]
+    }
+  }
+}

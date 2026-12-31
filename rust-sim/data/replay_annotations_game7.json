@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-24T00:28:24.542Z",
+  "roomId": 8713,
+  "match": "TechAle vs #3少芙鹿v7final — gameLog (7)",
+  "summary": "Partita col preset 8 (Linnea + Furina + Illuga tutor MA) contro Columbina/Furina/Lauma. Il log dura 4 round (7m30) e si ferma a step 99, azione R4, senza gameEnd: Columbina è a 1 HP, TechAle ha Linnea 3 HP, Illuga 1 HP, Furina KO e 5 dadi in mano. Il piano Silver/Lumi ha funzionato (Furina avversaria KO a fine R2, Lauma KO a fine R3), ma il R1 è stato sprecato: Witch's Homework ×2 e Moon and Homeland erano in mano dall'inizio e non sono stati usati per trovare/equipaggiare MA e giocare Silver in R1; hai invece speso 2 dadi su Countermeasure e uno switch a Illuga. In R2 hai finalmente fatto MA+Capture+Silver ma hai tenuto Lumi Impressive Strike (gratis) e Moondrift Harmony in mano fino a R3. Al step 99 avevi Capture Protocol letale su Columbina (1 HP) con 5 dadi: il log si ferma prima.",
+  "roundComments": {
+    "1": "Salon R1 corretto, ma mano sprecata: avevi Witch's Homework ×2, Moon and Homeland, Cleaning e Lost Legacies e non hai fatto Witch → Moon → MA → Silver. Hai speso 2 dadi su Countermeasure (step14) e poi switch Linnea→Illuga (step17) lasciando Linnea in panchina e MA/Silver assenti. Con la linea giusta entravi in R2 con Silver già in campo e MA2 copiato da Moon.",
+    "2": "Witch→MA→Capture→Silver finalmente (step32-42), poi burst (step45) e Friendly su Salon (step47). Bene! Ma Lumi Impressive Strike generata dal burst è rimasta in mano fino a R3 (step70) e Moondrift fino a R3 (step72): 2 danni + Ferocity persi per un round. Lo switch a Furina (step48) è un tank difensivo sensato: assorbe i danni di fine R2/R3 e muore al posto di Linnea.",
+    "3": "Linea token corretta: Narration (step56) prima delle due Capture (step61→Friendly, step66→Fierce), poi Lumi R2 giocata in ritardo (step70), Moondrift (step72) e burst (step73). Switch su Furina per tankare (step75). A fine R3 Silver esplode e uccide Lauma (7→0); a inizio R4 Furina è KO e resta solo Columbina.",
+    "4": "Columbina a 1 HP, Linnea 3 HP, Illuga 1 HP. Alterni Lumi (step83), switch a Linnea (step84), Capture scontata (step88), secondo MA con free Capture (step94), Fierce (step97), Silver (step98) e Friendly (step99) che porta Columbina da 7 a 1. Restano 5 dadi e Capture Protocol sarebbe letale: il log finisce qui (probabile timeout/truncation)."
+  },
+  "steps": {
+    "8": {
+      "kind": "good", "severity": 0,
+      "title": "Salon Solitaire in R1",
+      "text": "Salon Members u2 in R1: motore di danno e Ferocity. Qui Furina è attiva e ha appena creato Salon, giusto.",
+      "tags": ["Salon", "R1"]
+    },
+    "14": {
+      "kind": "mistake", "severity": 3,
+      "title": "Countermeasure sprecato invece di cercare MA",
+      "text": "Avevi in mano Witch's Homework ×2, Moon and Homeland, Cleaning e Lost Legacies. Dopo Salon e lo switch a Linnea ti restavano ~4 dadi: la linea era Witch's Homework (trova MA) → Moon and Homeland → MA → Silver. Hai invece speso 2 dadi (Geo+Omni) per Countermeasure, creando una Lumi Impressive Strike che è rimasta in mano fino al R2 (step41). MA e Silver sono arrivati solo in R2.",
+      "tags": ["R1", "Countermeasure", "tutor", "dado sprecato"]
+    },
+    "17": {
+      "kind": "mistake", "severity": 3,
+      "title": "Switch a Illuga fine R1: dado e turno sprecati",
+      "text": "Come nella partita precedente, chiudi R1 cambiando su Illuga usando un dado Dendro. Illuga non serve attivo (il passivo funziona in panchina) e a inizio R2 paghi un altro dado per tornare a Linnea (step27). Meglio restare su Linnea (o Furina) e usare il dado per il setup.",
+      "tags": ["R1", "switch", "Illuga", "dado sprecato"]
+    },
+    "20": {
+      "kind": "note", "severity": 0,
+      "title": "R2 parte con mano intasata e MA/Silver ancora assenti",
+      "text": "A inizio R2 hai 9 carte in mano (Lost Legacies, Witch's Homework ×2, Moon and Homeland, Cleaning, Seats, Lumi, Shadow ×2) e devi ancora trovare/equipaggiare MA. Il ritardo viene dal R1 mancato: con Witch→Moon→MA→Silver ora avresti già Silver in campo e un MA copiato per R2.",
+      "tags": ["R2", "mano", "ritardo"]
+    },
+    "32": {
+      "kind": "good", "severity": 0,
+      "title": "Witch's Homework → Master Adventurer",
+      "text": "Prima ricerca MA con Witch's Homework: ora hai il pezzo che serviva dal R1.",
+      "tags": ["tutor", "MA"]
+    },
+    "33": {
+      "kind": "good", "severity": 0,
+      "title": "MA + Capture gratuita",
+      "text": "Equipaggi MA su Linnea: free Capture 2 danni a Furina e Rare-Colored Capybara nemico. Poi la Capture scontata (step38) colpisce il Rare e ti dà Silver (step39).",
+      "tags": ["MA", "Capture"]
+    },
+    "38": {
+      "kind": "good", "severity": 0,
+      "title": "Capture scontata (1 Geo)",
+      "text": "Spendi 1 dado Geo per la Capture scontata da MA: 2 danni a Furina e Silver Capybara in mano (step39).",
+      "tags": ["Capture", "MA"]
+    },
+    "42": {
+      "kind": "good", "severity": 0,
+      "title": "Silver Capybara in campo (con un round di ritardo)",
+      "text": "Giochi Silver dopo Salon: giusto, ma rispetto alla linea ottimale di R1 questo arriva nel R2. A fine R2 Silver accumula Ferocity e usage 2→1; esploderà a fine R3.",
+      "tags": ["Silver", "R2"]
+    },
+    "45": {
+      "kind": "note", "severity": 0,
+      "title": "Burst R2: 3 danni e generi Lumi + Moondrift",
+      "text": "Burst Memo su Furina: 3 danni (5→8? no: 8→5) + heal + Lumi Impressive Strike in mano, e Linnea genera anche Moondrift Harmony. Da qui Lumi era gratis (0 cost) e Moondrift giocabile con 2 Geo: entrambe restano invece in mano fino a R3 (step70/72).",
+      "tags": ["burst", "Lumi", "Moondrift"]
+    },
+    "47": {
+      "kind": "good", "severity": 0,
+      "title": "Friendly Companion su Salon",
+      "text": "Friendly triggera Salon: 3 danni a Furina (5→3) e Silver Ferocity 0→3, inoltre estende Salon. Ottimo bersaglio.",
+      "tags": ["Friendly", "Salon", "Ferocity"]
+    },
+    "48": {
+      "kind": "mistake", "severity": 2,
+      "title": "Lumi (0 cost) e Moondrift ancora in mano a fine R2",
+      "text": "Dopo il burst e Friendly, prima di chiudere il R2, avevi Lumi Impressive Strike (costo 0) e Moondrift Harmony in mano: Lumi andava giocata subito (2 danni End Phase + 1 Ferocity su Silver), Moondrift se avevi 2 Geo. Lo switch a Furina è un tank difensivo sensato, ma le due carte generate sono rimaste in mano fino al R3/R4.",
+      "tags": ["R2", "Lumi", "Moondrift", "ordine"]
+    },
+    "51": {
+      "kind": "note", "severity": 0,
+      "title": "R3: Furina avversaria KO, Silver u1 F7",
+      "text": "A fine R2 Furina avversaria muore (3→0); a inizio R3 hai Silver a usage 1 e Ferocity 7, pronta a esplodere a fine R3. Tu hai Furina a 4 HP dopo aver tankato.",
+      "tags": ["R3", "Silver"]
+    },
+    "56": {
+      "kind": "good", "severity": 0,
+      "title": "Narration prima delle Capture",
+      "text": "Giochi Narration Footnotes prima delle Capture: Toy Guard nemico usage 2 diventa bersaglio per Friendly (prima Capture u2→1) e poi Fierce (seconda Capture u1→0). È la sequenza corretta che nella partita precedente era arrivata tardi.",
+      "tags": ["Narration", "Toy Guard", "token"]
+    },
+    "57": {
+      "kind": "note", "severity": 0,
+      "title": "Switch Furina→Linnea",
+      "text": "Torni su Linnea per usare Capture/burst: costa 1 dado ma è necessario perché le skill di Linnea richiedono Linnea attiva.",
+      "tags": ["switch", "R3"]
+    },
+    "61": {
+      "kind": "good", "severity": 0,
+      "title": "Capture scontata → Friendly Companion",
+      "text": "Capture scontata su Lauma (2 danni) e cattura del Toy Guard nemico a usage 2→1: genera Friendly Companion (step62).",
+      "tags": ["Capture", "Friendly"]
+    },
+    "66": {
+      "kind": "good", "severity": 0,
+      "title": "Seconda Capture → Fierce Companion",
+      "text": "Cattura il Toy Guard nemico rimasto a usage 1: genera Fierce Companion (step67) e rimuove il Toy. Ottima doppia Capture con Narration.",
+      "tags": ["Capture", "Fierce"]
+    },
+    "70": {
+      "kind": "mistake", "severity": 1,
+      "title": "Lumi generata dal burst R2 giocata solo ora",
+      "text": "Questa Lumi Impressive Strike era in mano dal burst R2 (step45): potevi giocarla gratis già nel R2 per 2 danni End Phase e +1 Ferocity su Silver. Giocarla nel R3 è un round di ritardo.",
+      "tags": ["Lumi", "ritardo", "Ferocity"]
+    },
+    "72": {
+      "kind": "note", "severity": 0,
+      "title": "Moondrift Harmony in ritardo",
+      "text": "Moondrift Harmony era in mano dal burst R2 (step45). La giochi ora con 2 Geo: va bene per aggiungere un summon, ma nel R2 sarebbe stata spesa meglio se avevi 2 Geo spare.",
+      "tags": ["Moondrift", "ritardo"]
+    },
+    "73": {
+      "kind": "good", "severity": 0,
+      "title": "Burst R3 su Lauma: 3 danni",
+      "text": "Memo Survival Guide fa 3 danni a Lauma (10→7), cura tutto e genera un'altra Lumi Impressive Strike.",
+      "tags": ["burst", "Lauma"]
+    },
+    "75": {
+      "kind": "note", "severity": 0,
+      "title": "Switch su Furina per tankare",
+      "text": "Linnea è a 3 HP: la switchi su Furina (4 HP) per farla assorbire i danni di fine R3/inizio R4. Furina muore al posto di Linnea: tanking sensato.",
+      "tags": ["switch", "Furina", "tank"]
+    },
+    "78": {
+      "kind": "note", "severity": 0,
+      "title": "R4: Lauma e Furina KO, resta Columbina a 7 HP",
+      "text": "A fine R3 Silver esplode e uccide Lauma (7→0); a inizio R4 Furina tua è KO per il tanking. Restano Columbina 7 HP (poi 9 con Blubberbeast) contro Linnea 5, Illuga 7 e le tue carte.",
+      "tags": ["R4", "Silver", "stato"]
+    },
+    "83": {
+      "kind": "mistake", "severity": 1,
+      "title": "Lumi generata dal burst R3 giocata solo a R4",
+      "text": "Anche questa Lumi (dal burst step73) poteva essere giocata gratis già nel R3: un altro round di ritardo (2 danni + Ferocity).",
+      "tags": ["Lumi", "ritardo"]
+    },
+    "88": {
+      "kind": "good", "severity": 0,
+      "title": "Capture scontata su Columbina (9→7)",
+      "text": "Dopo Flowing Rings, Capture Protocol scontata da MA: 2 danni a Columbina (9→7) e +1 energia a Linnea. Poi l'avversario cura con Soothing Water (7→9).",
+      "tags": ["Capture", "R4"]
+    },
+    "94": {
+      "kind": "good", "severity": 0,
+      "title": "Secondo MA: free Capture + refresh discount",
+      "text": "Giochi il secondo Master Adventurer dopo aver già usato la discount del primo: free Capture 2 danni a Columbina (9→7) + Rare nemico → Silver in mano (step95), e refresh della discount per un'altra Capture a 1 dado. Ordine giusto.",
+      "tags": ["MA2", "Capture", "Silver"]
+    },
+    "97": {
+      "kind": "good", "severity": 0,
+      "title": "Fierce Companion in campo",
+      "text": "Giochi Fierce Companion: summon u1 che farà 2 Physical e ritriggererà gli altri summon in End Phase.",
+      "tags": ["Fierce", "R4"]
+    },
+    "98": {
+      "kind": "good", "severity": 0,
+      "title": "Silver Capybara in campo",
+      "text": "Giochi Silver dopo Fierce: in End Phase Fierce la ritriggerà e accumulerà Ferocity dai danni di Toy/Lumi/Fierce.",
+      "tags": ["Silver", "Fierce", "R4"]
+    },
+    "99": {
+      "kind": "mistake", "severity": 3,
+      "title": "Columbina a 1 HP: Capture Protocol era letale (5 dadi in mano)",
+      "text": "Friendly porta Columbina da 7 a 1 HP; ti restano 5 dadi (Geo, Dendro ×3, Anemo) e Linnea attiva con MA: Capture Protocol fa 2 danni e chiude subito, anche a costo pieno (Geo + 2 Void) o scontata se la discount è disponibile. Il log finisce qui (probabile timeout/truncation) prima di giocarla: se il tempo è scaduto, è il costo di aver tirato la partita fino al R4.",
+      "tags": ["R4", "lethal", "Capture", "timeout"]
+    }
+  }
+}

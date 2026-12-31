@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "match": "TechAle vs #3水爱林v7final — gameLog (6)",
+  "summary": "Partita col preset 8 (Linnea + Furina + Illuga tutor MA) contro Hydro Tulpa / Escoffier / Lyney. Il log si ferma a phase=end del R2 prima della risoluzione dell'End Phase: sulla board l'End Phase potenzialmente faceva 10 danni (Toy 1, Lumi 2, Fierce 2, retrigger Toy 1, esplosione Silver F4) contro i 7 HP rimasti di Escoffier+Lyney. Il piano funzionava, ma ci sei arrivato al limite: R1 hai sprecato il dado Woven per lo switch a Illuga invece di giocare Friendly su Salon; R2 il burst su Lyney fa 4 danni (Lyney 6→2) ma non è lethal: Linnea ha una sola Combat Action per turno, quindi MA2/Capture + burst non si possono concatenare (l'avversario non aveva ancora passato); poi hai fatto 3 switch inutili (3 dadi), giocato Narration troppo tardi e la seconda Silver a Ferocity 0. Ottima invece la detonazione di Silver con A Blessing From 'M' a usage 1 (6 danni, Hydro Tulpa ucciso).",
+  "roundComments": {
+    "1": "Apertura tutor perfetta (Legend → To the Moon → Stormterror's Lair → MA → Capture scontata) e ordine Salon → Silver corretto. Errore chiave: con il dado di Woven Stone dovevi giocare Friendly Companion su Salon (già in mano) o chiudere su Linnea, non cambiare su Illuga. Genius e Seats sono rimasti in mano inutilizzati.",
+    "2": "Friendly su Salon, A Blessing detona Silver F6 e uccide Hydro Tulpa: bene. Il burst su Lyney fa 4 danni (Lyney 6→2): non è lethal, perché Linnea ha una sola Combat Action per turno e MA2 + burst non sono concatenabili. Poi 3 switch inutili (Linnea→Furina→Illuga→Linnea) bruciano 3 dadi, Narration arriva dopo tutte le Capture (doppio Silver invece di Friendly/Fierce) e la seconda Silver entra a Ferocity 0. L'End Phase potenziale era comunque letale, ma solo grazie al retrigger di Fierce."
+  },
+  "steps": {
+    "5": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Apertura corretta: Legend → tutor MA",
+      "text": "The Legend of Vennessa dà dadi (8→9), To the Moon → Stormterror's Lair → Master Adventurer sfruttando lo sconto di Lair. Linea giusta per trovare MA in R1.",
+      "tags": [
+        "apertura",
+        "tutor"
+      ]
+    },
+    "8": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Master Adventurer + Capture gratuita",
+      "text": "MA su Linnea: summon Rare-Colored Capybara nemico, 2 danni Physical a Escoffier e cattura del Rare → Silver Capybara in mano. Con Stormterror's Lair il talento costa 1 in meno.",
+      "tags": [
+        "MA",
+        "danno"
+      ]
+    },
+    "16": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Capture scontata e cattura del Cooking Mek",
+      "text": "Capture Protocol scontata da MA (1 dado Geo): 2 danni a Escoffier e cattura del Low-Temperature Cooking Mek (usage 2→1) → Friendly Companion in mano. Ottimo valore per 1 dado.",
+      "tags": [
+        "Capture",
+        "token"
+      ]
+    },
+    "22": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Salon Solitaire in R1",
+      "text": "Salon Members u2 piazzato in R1: è il motore di Ferocity per Silver (già nell'End Phase di R1) e danno costante. Switch Linnea→Furina corretto.",
+      "tags": [
+        "Salon",
+        "setup"
+      ]
+    },
+    "25": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Silver giocata dopo Salon",
+      "text": "Ordine corretto: Salon prima, poi Silver (usage 2, Ferocity accumulabile). A fine R1 Silver arriva a Ferocity 3 e usage 1.",
+      "tags": [
+        "Silver",
+        "ordine"
+      ]
+    },
+    "27": {
+      "kind": "mistake",
+      "severity": 3,
+      "title": "Dado Woven sprecato: switch a Illuga invece di Friendly su Salon",
+      "text": "Avevi già Friendly Companion in mano dal log 17 e Woven Stone ti dà 1 dado Geo. Potevi giocare Friendly su Salon (+3 danni immediati, +3 Ferocity a Silver, +1 usage a Salon) oppure switchare a Linnea per preparare il R2. Hai invece cambiato Furina → Illuga spendendo l'unico dado: in R2 sei dovuto tornare a Linnea con un altro switch. Con Friendly in R1 Silver entrava in R2 con Ferocity 6 invece di 3.",
+      "tags": [
+        "switch",
+        "dado sprecato",
+        "Friendly",
+        "R1"
+      ]
+    },
+    "31": {
+      "kind": "note",
+      "severity": 0,
+      "title": "R2: Silver u1 F3, Salon u1, 8 dadi",
+      "text": "Stato di partenza R2: attivo Illuga (non Linnea), Silver già a Ferocity 3. Il primo switch utile è Illuga→Linnea: costa 1 dado che in R1 potevi risparmiare.",
+      "tags": [
+        "R2",
+        "stato"
+      ]
+    },
+    "34": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Friendly Companion su Salon in R2",
+      "text": "Trigger di Salon: +3 danni a Hydro Tulpa (8→6) e Ferocity Silver 3→6. Ottimo effetto, ma arriva un turno tardi: in R1 era già possibile con lo stesso Friendly.",
+      "tags": [
+        "Friendly",
+        "Salon",
+        "Ferocity"
+      ]
+    },
+    "36": {
+      "kind": "mistake",
+      "severity": 2,
+      "title": "Lost Legacies scarta 2 Genius e Seats senza usarli",
+      "text": "In mano avevi 2× Genius's Upgrade Technique (costo 0) e il token Seats Sacred and Secular: potevi giocare/consumare queste carte free prima di Lost Legacies. Le hai fatte scartare tutte per pescare 4 carte. Il redraw trova MA2, Woven e Moonsign, ma il costo in carte potenzialmente utili è alto: gioca sempre Genius prima di un redraw completo.",
+      "tags": [
+        "Lost Legacies",
+        "Genius",
+        "gestione mano"
+      ]
+    },
+    "39": {
+      "kind": "good",
+      "severity": 0,
+      "title": "A Blessing su Silver a usage 1 = 6 danni, Hydro Tulpa ucciso",
+      "text": "Mossa migliore della partita: A Blessing From 'M' scarta Silver (usage 1) e ne fa scattare l'esplosione con Ferocity 6 → 6 Physical su Hydro Tulpa attivo (6→0) + 1 dado Geo generato. Nel gioco reale questa è una tech centrale del mazzo. Nota: il nostro simulatore Rust attuale non fa esplodere Silver con A Blessing (implementazione da allineare).",
+      "tags": [
+        "A Blessing",
+        "Silver",
+        "detonazione",
+        "tech"
+      ]
+    },
+    "43": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Burst su Lyney: 4 danni, ma non è lethal",
+      "text": "Lyney era l'attivo a 6 HP. La burst di Linnea fa 3 Geo +1 Crystallize =4 danni (Lyney 6→2), il massimo da questa azione: Capture Protocol fa 2 danni, e MA2 + burst sono due Combat Action separate (l'avversario non aveva ancora dichiarato fine turno al log 43), quindi non puoi concatenarle nello stesso turno. Non c'era un lethal disponibile su Lyney qui.",
+      "tags": [
+        "burst",
+        "danno",
+        "turni"
+      ]
+    },
+    "45": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Lyney risponde: 7 danni su Linnea (9→2)",
+      "text": "Dopo la burst di Linnea il turno passa all'avversario: Lyney usa la sua skill/burst e porta Linnea da 9 a 2 HP. Non è la conseguenza di un lethal mancato (non era possibile uccidere Lyney in quell'azione); è il normale alternarsi delle Combat Action. Il problema è che Linnea resta a 2 HP.",
+      "tags": [
+        "Lyney",
+        "conseguenza",
+        "turni"
+      ]
+    },
+    "48": {
+      "kind": "mistake",
+      "severity": 2,
+      "title": "Inizia la catena di 3 switch inutili: Linnea→Furina",
+      "text": "Dopo il burst di Lyney, l'avversario aveva solo 2 dadi Cryo e non poteva più minacciare seriamente Linnea. Questo switch apre una catena di 3 cambi (48 Linnea→Furina, 50 Furina→Illuga, 52 Illuga→Linnea) = 3 dadi bruciati per tornare esattamente su Linnea. Quei dadi valevano MA2/Capture, Narration o Countermeasure.",
+      "tags": [
+        "switch",
+        "dadi",
+        "R2"
+      ]
+    },
+    "50": {
+      "kind": "mistake",
+      "severity": 1,
+      "title": "Secondo switch inutile: Furina→Illuga",
+      "text": "Altro dado sprecato: Illuga in panchina non offre vantaggi da attivo qui (il passivo funziona anche fuori campo).",
+      "tags": [
+        "switch",
+        "dado sprecato"
+      ]
+    },
+    "52": {
+      "kind": "mistake",
+      "severity": 2,
+      "title": "Terzo switch: Illuga→Linnea",
+      "text": "Torni su Linnea spendendo il terzo dado, esattamente dove eri al log 48. Con quei 3 dadi potevi fare Capture/MA2, giocare Narration prima delle Capture e Countermeasure/Lumi.",
+      "tags": [
+        "switch",
+        "dado sprecato",
+        "R2"
+      ]
+    },
+    "57": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Capture su Half-Tulpa usage 1 → Fierce Companion",
+      "text": "La Capture scontata colpisce il Half-Tulpa nemico a usage 1 e genera Fierce (usage<2). Buono; se Narration fosse stata giocata prima, con un Toy Guard nemico usage 2 avevi anche la linea Friendly (prima cattura su Toy u2 → Friendly, seconda su Toy u1 → Fierce).",
+      "tags": [
+        "Capture",
+        "Fierce",
+        "Narration"
+      ]
+    },
+    "59": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Secondo MA a fine R2 (linea corretta)",
+      "text": "Dopo che l'avversario ha dichiarato fine turno (log 55), puoi fare più Combat Action di seguito: MA2 → free Capture 2 danni + refresh della discount → Capture scontata (log 62). Buona linea per chiudere; non era concatenabile al burst del log 43 perché MA2 e burst sono entrambe Combat Action separate.",
+      "tags": [
+        "MA2",
+        "ordine",
+        "R2"
+      ]
+    },
+    "62": {
+      "kind": "mistake",
+      "severity": 1,
+      "title": "Seconda cattura su Rare: doppio Silver in mano",
+      "text": "Sia la Capture gratuita di MA2 sia questa Capture scontata colpiscono Rare-Colored Capybara: entrambe danno Silver Capybara (is_rare ha priorità sul resto), quindi ti ritrovi 2 Silver in mano e uno resta inutile. Narration prima delle Capture creava un Toy Guard nemico usage 2 come bersaglio utile per Friendly/Fierce.",
+      "tags": [
+        "Capture",
+        "Silver",
+        "token"
+      ]
+    },
+    "65": {
+      "kind": "mistake",
+      "severity": 2,
+      "title": "Narration Footnotes giocata dopo tutte le Capture",
+      "text": "Era in mano dal log 40. Giocata adesso crea Toy Guard su entrambi i lati: troppo tardi per usarlo come bersaglio delle Capture (per Friendly/Fierce). Il Toy tuo aggiunge danno/Ferocity via Fierce retrigger, ma il valore principale (token generation) è perso del tutto.",
+      "tags": [
+        "Narration",
+        "ordine",
+        "token"
+      ]
+    },
+    "66": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Lumi Super giocata gratis dal burst",
+      "text": "Lumi Unleashes an Impressive Strike! creata dal burst viene giocata a costo 0: Lumi Super u1 farà 2 Geo danno nell'End Phase. Con 2 Geo extra potevi usare Countermeasure su Lumi per trasformarla in Super-duper (+2 danno netto).",
+      "tags": [
+        "Lumi",
+        "burst"
+      ]
+    },
+    "68": {
+      "kind": "mistake",
+      "severity": 2,
+      "title": "Silver giocata a fine R2 con Ferocity 0 e usage 2",
+      "text": "La seconda Silver entra solo ora, dopo Toy/Lumi/Fierce: da sola non esploderebbe in R2 (usage 2→1). Si salva solo perché Fierce la ritriggerà e la manderà a usage 0 nello stesso End Phase, accumulando Ferocity 4. Meglio giocarla prima, dopo Salon e prima dei summon che le danno Ferocity, oppure detonarla con A Blessing a usage 1 come fatto al log 39.",
+      "tags": [
+        "Silver",
+        "ordine",
+        "End Phase"
+      ]
+    },
+    "69": {
+      "kind": "note",
+      "severity": 0,
+      "title": "End Phase: potenziale letale 10 danni",
+      "text": "Il log si ferma a phase=end del R2 (nessun gameEnd registrato). Sulla board: Toy Guard u2, Lumi Super u1, Fierce u1, Silver u2 F0. End Phase: Toy 1 → Lumi 2 → Fierce 2 + retrigger Toy 1 e Silver (u2→u1) → loop normale Silver u1→u0 esplode con Ferocity 4 → 4 Physical. Totale 10 danni contro i 7 HP rimasti (Escoffier 3 + Lyney 4): se l'End Phase è stata risolta, il piano era letale. Il problema è arrivarci con 3 switch, ordine sbagliato e Silver all'ultimo.",
+      "tags": [
+        "End Phase",
+        "lethal",
+        "riepilogo"
+      ]
+    }
+  },
+  "startedAt": "2026-12-23T23:24:59.862Z",
+  "roomId": 32
+}

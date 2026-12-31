@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-24T10:41:56.770Z",
+  "roomId": 5067,
+  "match": "#5🔥1莉玛叶v7final vs TechAle — gameLog (10)",
+  "summary": "Partita col preset 8 (Linnea + Furina + Illuga tutor MA) contro Linnea + Mavuika + Illuga (Fell Dragon / Mavuika). Durata 4m59, 2 round, gameEnd winner avversario al step75: Linnea KO, Furina 2 HP, Illuga 5 HP contro P0 Linnea7, Mavuika8, Illuga10. Il R1 ha il core giusto (Lair→MA→Capture→Salon R1→Silver dopo Salon) ma NON è stato giocato bene sulla gestione HP: al step21, con Linnea a 7 HP e la burst di P0 già carica (energia2 + 3 dadi), hai fatto la seconda Capture restando su Linnea invece di switchare a Furina. P0 al step25 A Blessing sul Silver e al step26 burst Memo portano Linnea a 3 HP: danno evitabile. Switchando a Furina al 21 (costava l'Electro) avevi ancora Omni+Hydro+Hydro+Geo per castare Salon R1, e la burst di P0 l'avrebbe presa Furina: Linnea sarebbe arrivata a R2 a 8 HP invece di 4. In R2 hai usato bene Genius+Cleaning, Lost Legacies (cicla 5 carte e trova MA2), A Blessing sul Toy Guard, ma 5 switch in 5 Combat Action (47 F→I, 56 I→F, 63 F→I, 68 I→F, 71 F→L) e MA2 mai equipaggiato; Salon rimosso (53) e Silver rimosso (62) senza ricastare Salon. Al step71 switchi Linnea (4 HP) e al 72-73 Fierce+Friendly la uccidono (con Linnea a 8 HP per la linea corretta del 21 sarebbe sopravvissuta a 4 HP); poi burst Memo su Furina (5→2) e gameEnd.",
+  "roundComments": {
+    "1": "R1 a metà: core e ordine giusti (Flowing Rings, Lair→MA step14-15, Capture gratuita/scontata, switch Furina, Salon R1 step33, Silver DOPO Salon step37 → Silver F3 u1 e Salon u1 a fine R1), MA la gestione degli HP è sbagliata. Al step19 P0 Linnea ha energia2 e 3 dadi (Omni×2+Geo): la burst Memo è già online. Tu hai Linnea a 7 HP e in mano 5 dadi (Omni, Hydro×2, Geo, Electro). Al step21 usi la seconda Capture (1 Geo) per 2 danni a P0 Linnea e il secondo Silver, ma resti su Linnea a 7: P0 gioca Silver, A Blessing sul proprio Silver (fino a 1 danno) e burst Memo (3 danni) → Linnea 7→3. Linea migliore: al 21 switchare Linnea→Furina (costa l'Electro), lasciando Omni+Hydro×2+Geo = esattamente il costo di Salon (3 dadi), e poi giocare Silver dopo Salon (costa 0). Perdi 2 danni su P0 Linnea e un secondo Silver (fodder), ma la burst di P0 colpisce Furina e Linnea arriva a R2 a 8 HP invece che a 4. Non è un dettaglio: nel R2 il KO di Linnea al 73 (4 danni di Fierce+Friendly) con 8 HP non sarebbe avvenuto. Quindi R1: combo sì, gestione del rischio no.",
+    "2": "Genius→Cleaning (42-43) e Lost Legacies (45) sono ottimi: +2 dadi e redraw di 5 che trova MA2, A Blessing, Cleaning, Flowing, Genius; poi Genius→Kusava (46). Da lì però il turno si consuma in 5 switch: F→Illuga (47), I→F (56), F→Illuga (63), I→F (68), F→Linnea (71). P0 ne approfitta: ti rimuove Salon (53) e Silver (62, esplode su P0 Linnea 9→5), gioca Narration/Toy, MA2 e alla fine Fierce+Friendly. Al 63 con Furina attiva e 9+ dadi potevi ricastare Salon; al 71 switchi Linnea a 4 HP: P0 gioca Fierce (72)+Friendly (73) e la elimina. GameEnd al 75 dopo burst P0 su Furina (5→2)."
+  },
+  "steps": {
+    "13": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Flowing Rings gratis su Linnea",
+      "text": "Equipaggi Flowing Rings (0 cost) su Linnea: draw dopo il prossimo Normal Attack (Capture Protocol).",
+      "tags": [
+        "Flowing Rings",
+        "R1"
+      ]
+    },
+    "14": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Stormterror's Lair → Master Adventurer",
+      "text": "Giochi Lair (2 dadi) e peschi MA; con Lair in campo il talento costa 1 in meno.",
+      "tags": [
+        "Lair",
+        "MA",
+        "R1"
+      ]
+    },
+    "15": {
+      "kind": "good",
+      "severity": 0,
+      "title": "MA + Capture gratuita",
+      "text": "MA su Linnea: free Capture 2 Physical a Linnea avversaria (11→9) + Rare-Colored Capybara avversario. Flowing Rings pesca Cleaning Time e la cattura del Rare dà Silver (step16).",
+      "tags": [
+        "MA",
+        "Capture",
+        "Silver"
+      ]
+    },
+    "21": {
+      "kind": "mistake",
+      "severity": 2,
+      "title": "Seconda Capture con Linnea a 7 HP e burst di P0 già pronta: dovevi switchare a Furina",
+      "text": "Dopo la Capture di P0 al 19, P0 Linnea ha energia2 e 3 dadi (Omni×2+Geo): la burst Memo è già utilizzabile. Tu hai Linnea a 7 HP e 5 dadi (Omni, Hydro×2, Geo, Electro). La seconda Capture scontata (1 Geo) dà 2 danni a P0 Linnea (9→7) e un secondo Silver, ma ti lascia con Linnea attiva a 7 HP. P0 risponde con Silver, A Blessing sul proprio Silver (1 danno) e burst Memo (3 danni): Linnea 7→3. Alternativa migliore: switch Linnea→Furina (costa l'Electro), restano Omni+Hydro+Hydro+Geo; poi Salon Solitaire R1 (Omni+Hydro+Hydro) e Silver dopo Salon (0 cost). La burst di P0 colpisce Furina, Linnea resta a 7 (8 a inizio R2) invece di 3 (4 a inizio R2). Il secondo Silver e i 2 danni su P0 Linnea non valgono 4 HP della carry; con Linnea a 8 il combo Fierce+Friendly del R2 (4 danni) non l'avrebbe uccisa.",
+      "tags": [
+        "R1",
+        "Linnea",
+        "Furina",
+        "switch",
+        "burst",
+        "rischio",
+        "Capture"
+      ]
+    },
+    "25": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P0 A Blessing su Silver e burst: Linnea 7→3",
+      "text": "P0 gioca Silver (24), A Blessing scarta Silver e ti danneggia Linnea (7→6), poi burst Memo (26) porta Linnea a 3 HP. Da qui sei costretto a passare a Furina (27).",
+      "tags": [
+        "R1",
+        "P0",
+        "danno"
+      ]
+    },
+    "27": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Switch a Furina troppo tardi (dopo la burst): Linnea già a 3 HP",
+      "text": "Lo switch Linnea→Furina è giusto come idea, ma arriva dopo che la burst Memo di P0 ha già portato Linnea da 6 a 3 (step26). I 3 dadi rimasti (Omni+Hydro×2) bastano per Salon R1, quindi da qui la linea Salon→Silver è corretta. Il momento per switchare era il step21, dopo la seconda Capture di P0 e prima della burst, rinunciando alla seconda Capture.",
+      "tags": [
+        "switch",
+        "Furina",
+        "Salon",
+        "R1",
+        "tempismo"
+      ]
+    },
+    "33": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Salon Solitaire in R1",
+      "text": "Casti Salon Solitaire (3 Hydro) in R1: Ferocity e danno costante. Ordine giusto: Salon prima di Silver.",
+      "tags": [
+        "Salon",
+        "R1"
+      ]
+    },
+    "37": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Silver Capybara DOPO Salon in R1",
+      "text": "Giochi Silver dopo Salon (step37): a fine R1 Salon triggera e Silver arriva a Ferocity 3, usage 1. Il core R1 è nell'ordine corretto.",
+      "tags": [
+        "Silver",
+        "Salon",
+        "ordine",
+        "R1"
+      ]
+    },
+    "39": {
+      "kind": "note",
+      "severity": 0,
+      "title": "R2: Linnea 4 HP (8 con lo switch corretto al 21), Furina 10, Illuga 9",
+      "text": "A inizio R2: Linnea 4, Furina 10, Illuga 9; Silver F3 u1, Salon u1. P0: Linnea 9, Mavuika 7, Illuga 10, Silver P1 u1 F1, Lava Blessing/Seelie. I 4 HP di Linnea vengono direttamente dal R1: burst + A Blessing subiti al 25-26 perché non hai switchato a Furina al 21. Con la linea corretta Linnea sarebbe a 8.",
+      "tags": [
+        "R2",
+        "stato",
+        "Linnea"
+      ]
+    },
+    "42": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Genius + Cleaning (step42-43): +2 dadi",
+      "text": "Giochi Genius's Upgrade Technique con Cleaning Time in mano: Genera Treasure-Seeking Seelie (step42) e Empowerment; Cleaning Time (step43) crea +1 Cryo +1 Electro perché in mano ci sono CR+Emp. Ottima sinergia.",
+      "tags": [
+        "Genius",
+        "Cleaning",
+        "dadi",
+        "R2"
+      ]
+    },
+    "44": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Treasure-Seeking Seelie",
+      "text": "Giochi Seelie (0 cost) come supporto: dopo le tue azioni ti dà una carta generata; utile per rifornire la mano.",
+      "tags": [
+        "Seelie",
+        "supporto",
+        "R2"
+      ]
+    },
+    "45": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Lost Legacies R2: cicla 5 e trova MA2",
+      "text": "Giochi Lost Legacies scartando Lost, Seats, Shadow of the Sand King, Silver doppio e To the Moon: pesca A Blessing, Cleaning, Flowing Rings, Genius e Master Adventurer (MA2). Buon redraw (ora Silver è già in campo, quindi non lo bottomi). MA2 andava però poi giocato: resta in mano fino alla fine.",
+      "tags": [
+        "Lost Legacies",
+        "MA2",
+        "R2",
+        "ciclo"
+      ]
+    },
+    "46": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Secondo Genius → Kusava",
+      "text": "Giochi il secondo Genius con Cleaning ancora in mano e crei Kusava (item). Anche Kusava resterà in mano: valuta se giocarla o usarla come fodder.",
+      "tags": [
+        "Genius",
+        "Kusava",
+        "R2"
+      ]
+    },
+    "47": {
+      "kind": "mistake",
+      "severity": 2,
+      "title": "Switch Furina→Illuga: inizia il ping-pong di 5 switch",
+      "text": "In R2 fai 5 switch in 5 Combat Action: Furina→Illuga (47), Illuga→Furina (56), Furina→Illuga (63), Illuga→Furina (68), Furina→Linnea (71). Ogni switch costa 1 dado e soprattutto regala il turno a P0, che sviluppa Narration/Toy Guard, MA2, Fierce/Friendly. In mano avevi MA2 (dal 45): lo switch utile era verso Linnea per equipaggiarlo, non verso Illuga (che non usa skill e non tanka più di Furina 10 HP). Se volevi tankare, restare su Furina e spendere i dadi in Salon/Capture/MA2 era meglio.",
+      "tags": [
+        "R2",
+        "switch",
+        "Illuga",
+        "Furina",
+        "dadi"
+      ]
+    },
+    "52": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P0 Capture: Illuga 9→7 e rimuove Salon (step53)",
+      "text": "P0 gioca Narration (50), A Blessing sul proprio Toy Guard e Capture Protocol (52) su Illuga (9→7); la Capture con MA rimuove il tuo Salon u1 (step53). Perdi il trigger di Salon a fine R2.",
+      "tags": [
+        "P0",
+        "Capture",
+        "Salon"
+      ]
+    },
+    "54": {
+      "kind": "good",
+      "severity": 0,
+      "title": "A Blessing sul tuo Toy Guard: +2 dadi",
+      "text": "Scarti il tuo Toy Guard (creato da Narration P0 al 50) con A Blessing: +1 Anemo +1 Geo. Buona conversione di un summon a 1 danno in 2 dadi.",
+      "tags": [
+        "A Blessing",
+        "Toy Guard",
+        "dadi"
+      ]
+    },
+    "55": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Cleaning Time: +1 Electro",
+      "text": "Giochi Cleaning Time e crei 1 dado Electro (status CR in mano).",
+      "tags": [
+        "Cleaning",
+        "dado"
+      ]
+    },
+    "56": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Ritorno su Furina",
+      "text": "Switch Illuga→Furina (costa Anemo). P0 risponde con Moonsign/Cleaning/Humanity e Capture Protocol su Furina (10→8) al step61.",
+      "tags": [
+        "switch",
+        "Furina",
+        "R2"
+      ]
+    },
+    "62": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P0 rimuove Silver: esplode 4 su P0 Linnea (9→5)",
+      "text": "P0 ottiene Fierce/Narration/Witch×2 e la sua Capture con MA rimuove il tuo Silver u1: esplode per Ferocity 3 (P0 Linnea 9→5? 4 danni). Perdi Silver prima del trigger di fine R2; P0 prepara il secondo MA.",
+      "tags": [
+        "Silver",
+        "P0",
+        "esplosione"
+      ]
+    },
+    "63": {
+      "kind": "mistake",
+      "severity": 2,
+      "title": "Furina→Illuga invece di ricastare Salon o giocare MA2/utilità",
+      "text": "Sei di nuovo su Furina con 10 dadi (Omni3, Hydro, Geo, Electro6), Salon rimosso da P0 e Silver appena perso. Invece di switchare ancora a Illuga (che non ha skill usate e costa 1 dado/Combat Action), potevi ricastare Salon Solitaire (3 Hydro) per ripristinare danno/summon e pressure, oppure preparare Linnea+MA2. Lo switch a Illuga regala solo un altro turno a P0 che gioca Witch→MA (64-66) e Narration (65).",
+      "tags": [
+        "R2",
+        "switch",
+        "Salon",
+        "Illuga",
+        "occasione"
+      ]
+    },
+    "66": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P0 MA2 + Capture su Illuga (7→5) e Friendly",
+      "text": "P0 gioca Witch→MA2, Narration e Capture: Illuga scende 7→5, P0 ottiene Friendly (67). P0 ha ora MA2, Narration/Toy, Silver/Fierce in canna.",
+      "tags": [
+        "P0",
+        "MA2",
+        "Friendly"
+      ]
+    },
+    "68": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Illuga→Furina",
+      "text": "Altro switch (Illuga→Furina). P0 risponde con Capture Protocol su Furina (8→6) e ottiene Fierce (70); rimuove il tuo Toy Guard.",
+      "tags": [
+        "switch",
+        "Furina",
+        "R2"
+      ]
+    },
+    "71": {
+      "kind": "mistake",
+      "severity": 3,
+      "title": "Switch a Linnea a 4 HP con Fierce+Friendly pronti in P0",
+      "text": "Switchi Furina→Linnea (costa Electro) con Linnea a 4 HP. P0 ha Fierce Companion in campo/mano e Friendly (ottenuto al 67): al 72 gioca Fierce (2 Physical + retrigger del Toy), al 73 Friendly su Fierce (altro trigger) e Linnea prende 4 danni: 4→0 KO. Con Furina a 6 HP attiva avrebbe assorbito il combo (sarebbe scesa a ~2) e avresti mantenuto Linnea per il turno dopo. MA2 in mano non giustifica entrare in range letale senza agire: lo switch è una Combat Action e passi subito la mano a P0. Nota: con lo switch a Furina al step21 (R1) Linnea sarebbe arrivata qui a 8 HP e i 4 danni del combo non l'avrebbero uccisa, ma la linea del 71 resta sbagliata: non si entra a 4 HP contro Fierce+Friendly.",
+      "tags": [
+        "R2",
+        "Linnea",
+        "switch",
+        "Fierce",
+        "Friendly",
+        "KO"
+      ]
+    },
+    "73": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Linnea uccisa da Fierce+Friendly; Furina 6→5",
+      "text": "P0 gioca Friendly (73) su Fierce: Fierce triggera e ritriggera i summon; Linnea a 4 HP muore (4→0). Entra Furina (6→5). P0 ha ancora Mavuika con energy/FS per la burst.",
+      "tags": [
+        "Linnea",
+        "KO",
+        "Fierce",
+        "Friendly"
+      ]
+    },
+    "74": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P0 burst Memo su Furina: 5→2",
+      "text": "P0 usa Memo: Survival Guide in Extreme Conditions (3 Geo + heal + Lumi): Furina scende 5→2. P0 Linnea torna 6→7, Mavuika 7→8.",
+      "tags": [
+        "P0",
+        "burst",
+        "Furina"
+      ]
+    },
+    "75": {
+      "kind": "note",
+      "severity": 0,
+      "title": "GameEnd: winner P0 (Furina 2, Illuga 5 ancora vivi)",
+      "text": "Il log termina con gameEnd winner #5🔥1莉玛叶v7final. Tu hai ancora Furina 2 HP e Illuga 5 HP, P0 tutti e tre vivi (Linnea7, Mavuika8, Illuga10). Probabile resa/timeout dopo il KO di Linnea; in mano restano MA2, seconda Flowing Rings e Kusava mai usati. La posizione era già persa per i 5 switch R2, Salon non ricastato e Linnea regalata al combo Fierce+Friendly.",
+      "tags": [
+        "R2",
+        "gameEnd",
+        "sconfitta",
+        "riepilogo"
+      ]
+    }
+  }
+}

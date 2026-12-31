@@ -1,0 +1,19 @@
+{
+  "deck": "Linnea + Furina + Jahoda — Pot of Greed",
+  "exported_unix": 1797779709,
+  "file": "linnea_furina_jahoda_pot_of_greed.policy",
+  "history": [
+    {
+      "action": "Nota manuale sullo stato attuale",
+      "after": "R2 | Dummy 89/100 | Attivo Linnea | Dadi [Pyro, Omni, Electro] | Mano [Gambler's Earrings, Genius's Upgrade Technique, Fierce Companion, Purr-loined Treasure Flask, Silver Capybara] | Summon [Silver Capybara(u1)] | Supporti []",
+      "before": "R2 | Dummy 89/100 | Attivo Linnea | Dadi [Pyro, Omni, Electro] | Mano [Gambler's Earrings, Genius's Upgrade Technique, Fierce Companion, Purr-loined Treasure Flask, Silver Capybara] | Summon [Silver Capybara(u1)] | Supporti []",
+      "feedback": null,
+      "n": 1,
+      "note": "Bug trovato: non posso scegliere il summon sulla quale distruggere con a blessing M",
+      "result": "",
+      "round": 2,
+      "stage": "r1_search"
+    }
+  ],
+  "policy": "Linnea + Furina + Jahoda — Pot of Greed"
+}

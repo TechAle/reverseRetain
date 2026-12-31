@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "startedAt": "2026-12-24T21:16:15.035Z",
+  "roomId": 2238,
+  "match": "TechAle vs #5灵龙芭v7final — gameLog (17)",
+  "summary": "Partita con il deck Fell Draw contro Wayward Hermetic Spiritspeaker + Neuvillette + Barbara (freeze/heal/control). Durata 7m29, 3 round, log fermo all'inizio dell'End Phase R3 (step 100) senza winner. Dopo la fase di azione R3 TechAle ha tutti e tre i personaggi (Linnea 10, Furina 9, Illuga 6), supporto Lair u2 e board Salon u2 + Toy Guard u2 + Fierce Companion u1 + Fell Dragon effect 4 usage 2; P1 ha Wayward 3 HP attivo, Neuvillette 10, Barbara 4, Toy Guard u2, Frozen Blessing e vari supporti. L'End Phase è fortemente a favore di TechAle (Toy+Salon+Royal + Fierce che ritriggera + Fell 4; Wayward a 3 cade e i successivi prendono danno), ma il log si ferma prima della risoluzione: probabile timeout/troncamento. In R3 fai una catena di switch Furina↔Illuga (step 62→65→68→70→72) prima di passare a Linnea solo dopo la fine turno P1 (step 79): la ragione è difensiva e valida (evitare che Linnea attiva prenda 1 Cryo e venga Freezata, perdendo burst/Capture). Il costo però è alto: 4 switch extra tra Furina/Illuga (4 dadi); se bastava proteggere Linnea, restare su Illuga (senza aura, non Freezabile) per tutto il turno P1 avrebbe evitato quei 4 switch. Buone cose: R1 Lair→MA, Capture, Salon R1, Silver dopo Salon; R2 burst Memo su Neuvillette (11→7), Lumi, ricast Salon u1→3, Moondrift; R3 Chang (draw 4), doppia Capture su Wayward (10→6), Genius/Cleaning×2 per dadi, burst Memo (Wayward 6→3), Narration+Fierce+Fell in coda con effect 4. Il nuovo Fell funziona quando lo giochi tardi con summon già scartati.",
+  "roundComments": {
+    "1": "R1 solido: Flowing Rings (5), Legend (6) ramp, Lair (7) che pesca MA, MA+Capture (8) Neuvillette 11→9, seconda Capture (16) Neuvillette 10→8; switch Furina (19), Salon R1 (21), Silver dopo Salon (24). Poi switch Furina→Linnea a fine R1 (25): ti serve per avere Linnea attiva in R2 e usare la burst; tornerai Furina al 41, quindi 2 switch necessari, non un ping-pong. P1 gioca Frozen Blessing, Vanarana, Macarons e scambia carte con In the Name of the Extreme: TechAle riceve A Blessing, Chang, Woven×2, Fell, Flowing, Strategize; P1 prende Genius/Lost/MA/Seats/Silver/Witch×2.",
+    "2": "R2: P1 guarisce Neuvillette (Scions×2: 8→11). Tu giochi Chang (33), Strategize (34), Narration (35) e burst Memo (36): Neuvillette 11→7, heal +1 a Linnea/Furina, Lumi+Moondrift in mano. P1 usa Witch/Genius/Flow of Forms/Red Feather/Radiance e switcha a Wayward (40) e Barbara (56). Tu switch Furina (41), Lumi Super (45), Moondrift (46), ricasti Salon u1→3 (47); P1 usa Radiance in Flux (Furina 12→11) e Silver. Dichiari fine turno (55); R2 end con Barbara attiva. A fine R2 il tuo Silver (u1 F? esplode) porta Barbara 12→4: P1 è in pericolo.",
+    "3": "R3: Barbara 4 HP attiva, tu Linnea 10, Furina 11, Illuga 9, Lair u2. Qui fai una catena di switch Furina↔Illuga (62 F→I, 65 I→F, 68 F→I, 70 I→F, 72 F→I) e passi a Linnea solo dopo la fine turno P1 (79): la ragione è valida (tenere Linnea in panchina per non farla Freezare da 1 Cryo e perdere burst/Capture), ma 4 switch extra tra Furina/Illuga costano 4 dadi; se l'unico obiettivo era proteggere Linnea, restare su Illuga (senza aura, non Freezabile) per tutto il turno P1 avrebbe risparmiato quegli switch. P1 intanto gioca Veteran's Visage, switcha Neuvillette (64), usa As Water Seeks Equilibrium (Furina 11→8) e Equitable Judgment (Illuga 9→5), poi passa a Wayward (71) e gioca Liben/Frozen/Flow, chiudendo al 76. Tu Woven×2 (77-78), switch Linnea (79), Capture Wayward 10→8 (81); Chang si scarta e pesca 4 (Fell/Fierce/Genius/Legend, 82), Genius→Seed (84), doppia Cleaning (85-86: +4 dadi), seconda Capture Wayward 8→6 (87), Fierce in mano (88). Poi Flowing (90), Legend (91), burst Memo (93): Wayward 6→3, heal +1 a tutti, Lumi; Narration (95), Fierce (96), Fell (97, usage 2 effect 4) e switch Furina (98). All'End Phase il board (Salon u2, Toy u2, Fierce, Fell effect4) è enorme contro Wayward 3, ma il log si ferma prima della risoluzione."
+  },
+  "steps": {
+    "6": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Legend: ramp di dadi",
+      "text": "Legend converte 3 Electro in 4 dadi diversi (Cryo/Dendro/Geo/Hydro): +1 dado netto e colori utili per Lair e MA.",
+      "tags": [
+        "R1",
+        "Legend",
+        "dadi"
+      ]
+    },
+    "7": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Stormterror's Lair → MA",
+      "text": "Giochi Lair (2 dadi) e peschi Master Adventurer, con lo sconto Talent; al 8 equipaggi MA e fai Capture Protocol su Neuvillette (11→9). Avvio corretto.",
+      "tags": [
+        "R1",
+        "Lair",
+        "MA"
+      ]
+    },
+    "16": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Seconda Capture: Neuvillette 9→7? (10→8)",
+      "text": "Dopo il recupero di Neuvillette a 10, Capture Protocol lo riporta a 8; Linnea energia 2. Poi Silver in mano (17).",
+      "tags": [
+        "R1",
+        "Capture",
+        "Neuvillette"
+      ]
+    },
+    "19": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Switch a Furina per Salon R1",
+      "text": "Switch Linnea→Furina (1 Geo): prepari Salon R1; Linnea resta a 9 HP con energia 2.",
+      "tags": [
+        "R1",
+        "switch",
+        "Furina"
+      ]
+    },
+    "21": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Salon Solitaire in R1",
+      "text": "Casti Salon con 3 Hydro (2 Hydro+Omni?): Salon Members u2, Furina energia 1. Ordine corretto: Salon prima di Silver (24).",
+      "tags": [
+        "R1",
+        "Salon"
+      ]
+    },
+    "25": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Switch Furina→Linnea a fine R1 (preparazione burst R2)",
+      "text": "Torni su Linnea a fine R1: ti serve attiva in R2 per la burst Memo (36) e Capture; poi tornerai su Furina al 41 per Salon. Sono 2 switch funzionali, non un ping-pong.",
+      "tags": [
+        "R1",
+        "switch",
+        "Linnea"
+      ]
+    },
+    "30": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P1 Scions ×2: Neuvillette 8→11",
+      "text": "P1 gioca due Scions of the Canopy e guarisce Neuvillette da 8 a 11. P1 ha anche Vanarana e Frozen Blessing.",
+      "tags": [
+        "R2",
+        "P1",
+        "Neuvillette",
+        "heal"
+      ]
+    },
+    "32": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P1 In the Name of the Extreme: scambio di mani",
+      "text": "P1 usa In the Name of the Extreme e scambia le mani: tu ricevi A Blessing, Chang, Woven×2, Fell, Flowing Rings, Strategize; P1 prende il tuo Genius, Lost, MA, Seats, Silver, Witch×2. Curiosamente ti dà una mano molto più utile per il tuo piano.",
+      "tags": [
+        "R2",
+        "P1",
+        "scambio mano"
+      ]
+    },
+    "33": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Chang the Ninth in campo",
+      "text": "Giochi Chang (0 costi): con le tue skill/Physical accumulerà Ispirazione e pescherà 2 carte.",
+      "tags": [
+        "R2",
+        "Chang",
+        "pesca"
+      ]
+    },
+    "36": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Burst Memo: Neuvillette 11→7, heal a Linnea/Furina",
+      "text": "Memo fa 3 danni a Neuvillette (11→7), cura Linnea 10→11 e Furina 11→12, crea Lumi Impressive e Moondrift Harmony. Ottimo swing.",
+      "tags": [
+        "R2",
+        "burst",
+        "Neuvillette",
+        "Lumi"
+      ]
+    },
+    "41": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Switch Linnea→Furina per il secondo Salon",
+      "text": "Torni su Furina (1 Electro) per ricastare Salon e usare Lumi/Moondrift. Switch funzionale.",
+      "tags": [
+        "R2",
+        "switch",
+        "Furina"
+      ]
+    },
+    "47": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Salon u1→u3: ricarica il motore",
+      "text": "Ricasti Salon Solitaire portando l'usage da 1 a 3 e Furina a energia 2. Mantiene il board vivo per il R3 e carica Silver di Ferocity.",
+      "tags": [
+        "R2",
+        "Salon",
+        "Silver"
+      ]
+    },
+    "56": {
+      "kind": "note",
+      "severity": 0,
+      "title": "P1 switcha a Barbara a fine R2",
+      "text": "P1 passa a Barbara; a fine R2 il tuo Silver u1 esplode e porta Barbara da 12 a 4 HP. P1 si presenta al R3 con l'attiva a 4.",
+      "tags": [
+        "R2",
+        "P1",
+        "Barbara",
+        "Silver"
+      ]
+    },
+    "59": {
+      "kind": "note",
+      "severity": 0,
+      "title": "R3: Barbara 4 HP attiva, tu tutti e tre i personaggi",
+      "text": "R3 roll: tu Linnea 10, Furina 11, Illuga 9, Lair u2; P1 Barbara 4 attiva, Neuvillette 7? (poi 10 con A Blessing/Scions), Wayward 10.",
+      "tags": [
+        "R3",
+        "stato",
+        "Barbara"
+      ]
+    },
+    "62": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Switch difensivi contro Freeze: Linnea resta in panchina fino al 79",
+      "text": "R3: P1 può usare 2 dadi per una carta che fa 1 danno Cryo e, sull'aura giusta, Freezare Linnea, bloccandone burst/Capture. Per questo tieni Linnea in panchina e fai alternare Furina/Illuga (62 F→I, 65 I→F, 68 F→I, 70 I→F, 72 F→I), riportando Linnea solo dopo la fine turno P1 (76→79). La ragione strategica è valida: non è un ping-pong senza senso. Il costo però è 4 switch extra (4 dadi): se l'obiettivo era solo non esporre Linnea, restare su Illuga (senza aura, quindi non Freezabile) per tutto il turno P1 evitava 4 switch; se invece servivano a evitare Freeze su Furina o skill di Neuvillette, allora hanno senso ma restano costosi.",
+      "tags": [
+        "R3",
+        "Freeze",
+        "switch",
+        "Furina",
+        "Illuga",
+        "Linnea"
+      ]
+    },
+    "65": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Switch Illuga→Furina (evita Freeze su Linnea? Furina però ha aura Hydro)",
+      "text": "P1 ha appena switchato Neuvillette; torni su Furina (1 Cryo) e Neuvillette usa As Water Seeks Equilibrium (Furina 11→8). Furina con aura Hydro è però esposta a Freeze da 1 Cryo.",
+      "tags": [
+        "R3",
+        "switch",
+        "Furina"
+      ]
+    },
+    "68": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Switch Furina→Illuga: Equitable Judgment su Illuga (9→5)",
+      "text": "Torni su Illuga e P1 usa Equitable Judgment: Illuga 9→5. Se restavi su Furina 8, avrebbe preso 4 arrivando a 4 ma senza switch; qui lo switch è costoso (1 dado) e Illuga perde comunque 4 HP.",
+      "tags": [
+        "R3",
+        "switch",
+        "Illuga",
+        "Neuvillette"
+      ]
+    },
+    "70": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Switch Illuga→Furina; P1 passa a Wayward",
+      "text": "Torni su Furina (1 Pyro) e P1 cambia attivo a Wayward. Con Wayward attivo il rischio Freeze su Furina (aura Hydro) torna alto; infatti al 72 torni su Illuga.",
+      "tags": [
+        "R3",
+        "switch",
+        "Furina"
+      ]
+    },
+    "72": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Switch Furina→Illuga: protezione da Freeze contro Wayward Cryo",
+      "text": "Torni su Illuga (1 Hydro) mentre P1 active Wayward gioca Liben/Frozen Blessing/Flow of Forms. Questo switch ha senso: Illuga senza aura non è Freezabile dal Cryo di Wayward, mentre Furina con aura Hydro sì.",
+      "tags": [
+        "R3",
+        "switch",
+        "Illuga"
+      ]
+    },
+    "79": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Switch a Linnea dopo la fine turno P1",
+      "text": "Dopo Woven×2 e la fine turno di P1 (76), switchi a Linnea (1 Geo): ora P1 non può più agire, quindi il Freeze non è un rischio e puoi usare Capture Protocol e burst in sicurezza. Timing corretto.",
+      "tags": [
+        "R3",
+        "switch",
+        "Linnea"
+      ]
+    },
+    "81": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Capture Protocol: Wayward 10→8",
+      "text": "Prima Capture Protocol su Wayward (10→8), Linnea energia 0→1. Poi Chang si scarta e peschi Fell, Fierce, Genius, Legend (82).",
+      "tags": [
+        "R3",
+        "Capture",
+        "Wayward",
+        "Chang"
+      ]
+    },
+    "84": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Genius→Seed Dispensary e doppia Cleaning Time: +4 dadi",
+      "text": "Genius crea Seed Dispensary; giochi due Cleaning Time (85-86) generando 4 dadi (Cryo, Electro, Cryo, Hydro). Ottimo rifornimento per le azioni finali.",
+      "tags": [
+        "R3",
+        "Genius",
+        "Cleaning",
+        "dadi"
+      ]
+    },
+    "87": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Seconda Capture: Wayward 8→6; Fierce in mano",
+      "text": "Seconda Capture Protocol a costo pieno (Cryo+Electro+Geo) su Wayward (8→6), Linnea energia 2; ottieni Fierce Companion (88) e rimuovi il Toy Guard di P1. Poi Flowing Rings (90), Legend (91), Seed Dispensary (92).",
+      "tags": [
+        "R3",
+        "Capture",
+        "Wayward",
+        "Fierce"
+      ]
+    },
+    "93": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Burst Memo: Wayward 6→3, heal +1 a tutti",
+      "text": "Memo fa 3 danni a Wayward (6→3), cura Linnea 9→10, Furina 8→9, Illuga 5→6 e crea Lumi Impressive. P1 è sotto pressione.",
+      "tags": [
+        "R3",
+        "burst",
+        "Wayward"
+      ]
+    },
+    "95": {
+      "kind": "good",
+      "severity": 0,
+      "title": "Narration + Fierce + Fell Dragon in coda: board enorme",
+      "text": "Giochi Narration (95) creando Toy Guard su entrambi i lati, Fierce Companion (96) e Fell Dragon (97) con usage 2 ed effect 4. Board finale: Salon u2, Toy u2, Fierce u1, Fell effect4 u2. Nell'End Phase Toy+Salon+Fierce (che ritriggera Salon/Toy/Fell) + Fell 4 sono letali per Wayward a 3 e colpiscono i successivi.",
+      "tags": [
+        "R3",
+        "Fell",
+        "Fierce",
+        "Narration",
+        "board"
+      ]
+    },
+    "100": {
+      "kind": "note",
+      "severity": 0,
+      "title": "Log fermo all'End Phase R3: board TechAle enorme, vittoria non registrata",
+      "text": "Il log termina al 100 con phase=end, winner None: probabile timeout/troncamento. Tu hai Linnea 10, Furina 9, Illuga 6; P1 Wayward 3, Neuvillette 10, Barbara 4. Con Salon u2, Toy u2, Fierce u1 e Fell effect 4 usage 2, l'End Phase è fortemente a favore di TechAle (Wayward 3 cade sui primi trigger; Fierce ritriggera e Fell colpisce duro). La posizione era vinta; l'unico vero errore è stato il ping-pong di switch in R3.",
+      "tags": [
+        "R3",
+        "End Phase",
+        "vittoria",
+        "timeout"
+      ]
+    }
+  }
+}
