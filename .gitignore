@@ -19,7 +19,6 @@ node_modules/
 *.bmp
 *.tiff
 *.pdf
-simulator/images/
 
 # Generated / local outputs
 v9_tournament_out/pairs/

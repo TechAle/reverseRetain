@@ -9,8 +9,7 @@ This repository collects the simulator, datasets, policy experiments, traces, an
 It is a research workbench, not an official game client or a redistribution of game assets. It contains:
 
 - **`rust-sim/`** — a from-scratch Rust rules engine and headless simulator for Genius Invokation TCG, with a policy DSL, replay/duel tooling, unit tests, and benchmark scripts.
-- **`simulator/`** — a lightweight JavaScript/browser + Node sandbox for quickly inspecting game states, cards, and decks.
-- **`data/`** — card datasets and resolved card metadata used by the simulator and analysis scripts.
+- **`data/`** — card datasets and resolved card metadata used by the Rust simulator and analysis scripts.
 - **`scripts/`** — tooling to refresh card data, resolve card text, and regenerate the Markdown card reference.
 - **`docs/`** — game rules, card reference, tournament notes, policy development notes, replay annotations, and research findings.
 - **`rust-sim/policies/`** — historical candidate policies and the current from-zero policy (`linnea_furina_jahoda_livemeta096_v0.policy`).
@@ -44,7 +43,6 @@ reverseRetain/
 │   ├── strategy.md            # strategy notes
 │   ├── card-reference/        # generated English card knowledge base
 │   └── research/              # policy research, tournaments, replay analysis
-├── simulator/                 # JS/Node sandbox (no copyrighted card images)
 └── rust-sim/                  # Rust engine + policy DSL + policies + tests
 ```
 
@@ -59,14 +57,6 @@ cargo build --release
 ./target/release/gi-tcg-dummy --policy-tests
 ```
 
-### JavaScript sandbox
-
-```bash
-cd simulator
-node server.mjs        # local web UI
-node headless.mjs      # interactive CLI
-```
-
 ### Refresh card data (optional)
 
 ```bash
@@ -77,7 +67,7 @@ node scripts/organize-cards.mjs
 
 ## Copyright and assets
 
-**Card images, card art, and PDFs are intentionally not included in this repository.** They are copyrighted material and are excluded by `.gitignore`. Some scripts can download card art locally for personal testing, storing it in an ignored `simulator/images/` folder; do not commit or redistribute those files.
+**Card images, card art, and PDFs are intentionally not included in this repository.** They are copyrighted material and are excluded by `.gitignore`. Do not commit or redistribute them.
 
 The repository contains third-party card metadata/datasets used for interoperability and research; see `docs/card-reference/` and the scripts for data sources and attribution.
 
