@@ -12,7 +12,7 @@ It is a research workbench, not an official game client or a redistribution of g
 - **`data/`** — card datasets and resolved card metadata used by the Rust simulator and analysis scripts.
 - **`scripts/`** — tooling to refresh card data, resolve card text, and regenerate the Markdown card reference.
 - **`docs/`** — game rules, card reference, tournament notes, policy development notes, replay annotations, and research findings.
-- **`rust-sim/policies/`** — historical candidate policies and the current from-zero policy (`linnea_furina_jahoda_livemeta096_v0.policy`).
+- **`rust-sim/policies/`** — the current from-zero policy under development (`linnea_furina_jahoda_livemeta096_v0.policy`).
 
 ## Research objectives
 
