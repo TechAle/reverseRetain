@@ -12,6 +12,7 @@ pub enum Metric {
     SummonCount, EnemySummonCount, SupportCount, EnemySupportCount,
     SummonUsage(String),
     HandCount(String),
+    LinneaTalentsFound,
     ActiveEnergy, ActiveHp, EnemyHp, FightingSpirit, BoarOmni, ActiveDice, CharHp(String), CharEnergy(String),
     AllyTotalHp, AllyLowestHp, AllyAlive, EnemyTotalHp, EnemyLowestHp, EnemyAlive,
 }
@@ -53,6 +54,7 @@ pub enum Pred {
     LyresongDiscount,
     EnemyAura(String),
     FellSummonLethal,
+    FellDamageGe4,
     FellFriendlyLethal,
     FierceSummonLethal,
     FierceFriendlyLethal,

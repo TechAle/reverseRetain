@@ -810,8 +810,11 @@ impl Game {
                     replaced_equip = true;
                 }
                 ch.equipment.talent.push(card.id.clone());
+                if card.name.contains("Master Adventurer") {
+                    self.state.ma_equip_events += 1;
+                    if duplicate { self.state.ma_discount_used = false; }
+                }
                 if duplicate {
-                    if card.name.contains("Master Adventurer") { self.state.ma_discount_used = false; }
                     if card.name.contains("For None May Take") { self.state.flags.varka_talent_round = false; }
                 }
             }

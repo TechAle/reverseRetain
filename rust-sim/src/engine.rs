@@ -223,6 +223,8 @@ pub struct State {
     #[serde(default)]
     pub played_card_ids: Vec<String>,
     pub ma_discount_used: bool,
+    #[serde(default)]
+    pub ma_equip_events: i32,
     pub gravity_interference_ready: bool,
     pub gravity_interference_used: bool,
     pub summon_inc_triggered: bool,
@@ -268,7 +270,7 @@ impl Game {
                 player_supports: vec![], enemy_supports: vec![], arcane_used: false,
                 free_switch: 0, agile_switch: 0, efficient_switch: 0, pending_feast: 0, next_na_bonus: 0, player_shield: 0,
                 starting_talent_count: 0, starting_talent_distinct: 0, starting_deck_names: HashSet::new(), played_card_ids: vec![],
-                ma_discount_used: false, gravity_interference_ready: false, gravity_interference_used: false,
+                ma_discount_used: false, ma_equip_events: 0, gravity_interference_ready: false, gravity_interference_used: false,
                 summon_inc_triggered: false, summon_inc_stacks: 0, moon_homeland_pending: false,
                 moon_homeland_copy: None, charged_attack: true, next_uid: 1, flags: Flags::default(), total_damage: 0,
             },

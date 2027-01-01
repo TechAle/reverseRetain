@@ -826,6 +826,7 @@ fn simple_metric(lower: &str) -> Option<Metric> {
         "enemy_total_hp" => Some(Metric::EnemyTotalHp),
         "enemy_lowest_hp" => Some(Metric::EnemyLowestHp),
         "enemy_alive" => Some(Metric::EnemyAlive),
+        "linnea_talents_found" => Some(Metric::LinneaTalentsFound),
         _ => None,
     }
 }
@@ -935,7 +936,7 @@ fn parse_primary_cond(toks: &[Tok], pos: &mut usize, data: &Data, flags: &mut Ve
     let arg_str = |i: usize| -> Option<String> { args.get(i).and_then(token_str) };
     // Comparison? If not a call/boolean predicate, or even if call returns metric (dice) check next token.
     let is_cmp_next = matches!(toks.get(*pos), Some(Tok::Sym(s)) if [">", "<", ">=", "<=", "==", "!="].contains(&s.as_str()));
-    if is_cmp_next || matches!(lower.as_str(), "round"|"hand_size"|"deck_size"|"discard_size"|"total_dice"|"summon_count"|"enemy_summon_count"|"support_count"|"enemy_support_count"|"active_energy"|"active_hp"|"enemy_hp"|"fighting_spirit"|"boar_omni"|"active_dice"|"char_hp"|"char_energy"|"ally_total_hp"|"ally_lowest_hp"|"ally_alive"|"enemy_total_hp"|"enemy_lowest_hp"|"enemy_alive"|"summon_usage"|"hand_count") {
+    if is_cmp_next || matches!(lower.as_str(), "round"|"hand_size"|"deck_size"|"discard_size"|"total_dice"|"summon_count"|"enemy_summon_count"|"support_count"|"enemy_support_count"|"active_energy"|"active_hp"|"enemy_hp"|"fighting_spirit"|"boar_omni"|"active_dice"|"char_hp"|"char_energy"|"ally_total_hp"|"ally_lowest_hp"|"ally_alive"|"enemy_total_hp"|"enemy_lowest_hp"|"enemy_alive"|"summon_usage"|"hand_count"|"linnea_talents_found") {
         let metric = match lower.as_str() {
             "round" => Metric::Round, "hand_size" => Metric::HandSize, "deck_size" => Metric::DeckSize,
             "discard_size" => Metric::DiscardSize, "total_dice" => Metric::TotalDice,
@@ -946,6 +947,7 @@ fn parse_primary_cond(toks: &[Tok], pos: &mut usize, data: &Data, flags: &mut Ve
             "char_energy" => Metric::CharEnergy(arg_str(0).unwrap_or_default()),
             "ally_total_hp" => Metric::AllyTotalHp, "ally_lowest_hp" => Metric::AllyLowestHp, "ally_alive" => Metric::AllyAlive, "enemy_total_hp" => Metric::EnemyTotalHp, "enemy_lowest_hp" => Metric::EnemyLowestHp, "enemy_alive" => Metric::EnemyAlive,
             "summon_usage" => Metric::SummonUsage(arg_str(0).unwrap_or_default()),
+            "linnea_talents_found" => Metric::LinneaTalentsFound,
             "hand_count" => {
                 let q = arg_str(0).unwrap_or_default();
                 let c = resolve_card(data, &q).map_err(|e| format!("line {lineno}: {e}"))?;
@@ -1020,6 +1022,7 @@ fn parse_primary_cond(toks: &[Tok], pos: &mut usize, data: &Data, flags: &mut Ve
         "lyresong_discount" => Pred::LyresongDiscount,
         "enemy_aura_is" | "enemy_aura" => Pred::EnemyAura(arg_str(0).unwrap_or_default()),
         "fell_summon_lethal" => Pred::FellSummonLethal,
+        "fell_damage_ge_4" => Pred::FellDamageGe4,
         "fell_friendly_lethal" => Pred::FellFriendlyLethal,
         "fierce_summon_lethal" => Pred::FierceSummonLethal,
         "fierce_friendly_lethal" => Pred::FierceFriendlyLethal,
