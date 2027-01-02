@@ -1,4 +1,4 @@
-# Policy from zero — LiveMeta-096 v0 (mulligan muilang)
+# LiveMeta-096 v0 — policy costruita da zero, con regole e priorità riviste rispetto alla vecchia F1.
 policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
   deck "LiveMeta-096"
   rounds 15
@@ -31,7 +31,7 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
     }
   }
 
-  # doTune: ordine di tuning preso dalla vecchia policy
+  # doTune: tuning di fodder protetto
   func doTune() {
     try tune "fodder" worst
   }
@@ -46,7 +46,8 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
 
   # can_skill: prova la Elemental Skill dell'attivo; se non è utilizzabile,
   # chiama canTune con i dadi ancora mancanti (costo skill - active_dice).
-  # Se il tuning riesce, il chiamante rivaluta la skill dall'inizio.
+  # Furina: Soloist ha priorità su Salon (come F1); se manca Salon e non
+  # può usare Soloist, prova Salon/tuning.
   func can_skill() {
     if active_is("Linnea") {
       if can_skill("Countermeasure: Lumi's Battle Cry!") {
@@ -57,21 +58,17 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
     }
 
     if active_is("Furina") {
-      if not has_summon("Salon") && not has_summon("Singer") {
-        if can_skill("Salon Solitaire") {
-          try skill "Salon Solitaire"
-        } else {
-          if can_tune_useful && hand_size > 3 - active_dice {
-            call canTune(3 - active_dice)
+      if can_skill("Soloist's Solicitation") {
+        try skill "Soloist's Solicitation"
+      } else {
+        if not has_summon("Salon") && not has_summon("Singer") {
+          if can_skill("Salon Solitaire") {
+            try skill "Salon Solitaire"
           } else {
-            if can_skill("Soloist's Solicitation") {
-              try skill "Soloist's Solicitation"
+            if can_tune_useful && hand_size > 3 - active_dice {
+              call canTune(3 - active_dice)
             }
           }
-        }
-      } else {
-        if can_skill("Soloist's Solicitation") {
-          try skill "Soloist's Solicitation"
         }
       }
     }
@@ -86,7 +83,7 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
   }
 
   # can_burst: prova la Elemental Burst dell'attivo; se i dadi non bastano,
-  # prova il tuning (solo con energia sufficiente)
+  # prova il tuning (Furina solo con almeno 4 dadi: il burst costa 4)
   func can_burst() {
     if active_is("Linnea") && active_energy >= 2 {
       if can_skill("Memo: Survival Guide in Extreme Conditions") {
@@ -99,7 +96,9 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
       if can_skill("Let the People Rejoice") {
         try skill "Let the People Rejoice"
       } else {
-        call canTune(4 - active_dice)
+        if total_dice >= 4 {
+          call canTune(4 - active_dice)
+        }
       }
     }
     if active_is("Jahoda") && active_energy >= 2 {
@@ -113,7 +112,7 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
 
   # Funzioni riutilizzabili per le carte Lumi
   func use_lumi_normale() {
-    if hand_has("Lumi Unleashes a Super-duper Impressive Strike!") && can_play("Lumi Unleashes a Super-duper Impressive Strike!") && not (hand_has("Lumi Unleashes an Impressive Strike!") && can_play("Lumi Unleashes an Impressive Strike!") && summon_count < 4) {
+    if hand_has("Lumi Unleashes a Super-duper Impressive Strike!") && can_play("Lumi Unleashes a Super-duper Impressive Strike!") {
       try play "Lumi Unleashes a Super-duper Impressive Strike!"
     }
   }
@@ -159,16 +158,17 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
     }
   }
 
-  # playCardMA: regole carta aggiuntive (Toy Guard / Narration Footnotes)
+  # playCardMA: Narration Footnotes crea Toy Guard su entrambi i lati
   func playCardMA() {
     if hand_has("Narration Footnotes") && can_play("Narration Footnotes") && not has_summon("Toy Guard") && not enemy_has_summon("Toy Guard") {
       playCardTune "Narration Footnotes"
     }
   }
 
-  # playCard: gioco carte e sinergie (usa playCardTune per giocare/tunnare)
+  # playCard: ordine delle carte (playCardTune gioca o tunna per pagare il costo same)
   func playCard() {
-    # lethal con attacco normale di Furina/Jahoda
+    # ===== lethal immediati =====
+    # attacco normale letale di Furina/Jahoda
     if active_is("Furina") && normal_attack_lethal {
       try skill "Soloist's Solicitation"
     }
@@ -192,7 +192,7 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
     if enemy_hp <= 2 && active_is("Linnea") && can_skill("Capture Protocol") {
       try skill "Capture Protocol"
     }
-    if enemy_hp <= 3 && hand_has("Purr-loined Treasure Flask") && can_play("Purr-loined Treasure Flask") {
+    if enemy_hp == 3 && hand_has("Purr-loined Treasure Flask") && can_play("Purr-loined Treasure Flask") {
       try play "Purr-loined Treasure Flask"
     }
     if enemy_hp <= 2 && active_is("Jahoda") && can_skill("Strike While the Arrow's Hot") {
@@ -205,24 +205,83 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
       try skill "Soloist's Solicitation"
     }
 
+    # ===== tank d'emergenza =====
+    # se resta 1 dado e Linnea è in pericolo senza azioni utili, segna il flag
+    # e passa a Furina prima di giocare carte
+    if not flag firstRound && active_is("Linnea") && total_dice <= 1 && can_switch && char_hp("Furina") > 0 && char_hp("Linnea") <= 6 && hp_ge("Furina", "Linnea") && not can_skill("Memo: Survival Guide in Extreme Conditions") && not can_play("Master Adventurer") && not can_skill("Capture Protocol") && not flag r2_linnea_done {
+      set flag r2_linnea_done
+    }
+    if not flag firstRound && active_is("Linnea") && total_dice <= 1 && can_switch && char_hp("Furina") > 0 && char_hp("Linnea") <= 6 && hp_ge("Furina", "Linnea") && not can_skill("Memo: Survival Guide in Extreme Conditions") && not can_play("Master Adventurer") && not can_skill("Capture Protocol") && flag r2_linnea_done {
+      try switch "Furina"
+    }
+
+    # ===== setup gratuito =====
+    if hand_has("Genius's Upgrade Technique") && can_play("Genius's Upgrade Technique") && hand_size <= 9 {
+      playCardTune "Genius's Upgrade Technique"
+    }
+    if hand_has("Moonsign: Ascendant Gleam") && can_play("Moonsign: Ascendant Gleam") && hand_size <= 10 {
+      playCardTune "Moonsign: Ascendant Gleam"
+    }
+    if hand_has("Chang the Ninth") && can_play("Chang the Ninth") && hand_size <= 10 {
+      playCardTune "Chang the Ninth"
+    }
+    if hand_has("Cleaning Time") && can_play("Cleaning Time") && hand_size <= 10 && (hand_has_cr || hand_has_emp) {
+      playCardTune "Cleaning Time"
+    }
+
     call playCardMA()
 
-    # primo MA in mano: equipaggialo subito (o tunna per Geo) prima di spendere dadi in draw/Countdown/Seelie
+    # ===== Vennessa + Countdown =====
+    # combo: Vennessa prima, poi Countdown (can_play evita tuning forzato)
+    if hand_has("The Legend of Vennessa") && hand_has("Countdown to the Show: 3") && can_play("The Legend of Vennessa") && total_dice >= 5 && hand_size <= 8 {
+      playCardTune "The Legend of Vennessa"
+    }
+    if hand_has("Countdown to the Show: 3") && can_play("Countdown to the Show: 3") && hand_size <= 7 {
+      playCardTune "Countdown to the Show: 3" avoid "Countdown to the Show: 3"
+    }
+    if hand_has("The Legend of Vennessa") && can_play("The Legend of Vennessa") && hand_size <= 9 {
+      playCardTune "The Legend of Vennessa"
+    }
+
+
+    # ===== A Blessing: Toy Guard -> Rare -> Silver =====
+    # Toy ha priorità (usage 2 = 2 dadi); Silver viene evocato solo se serve
+    # per A Blessing, il summon generico resta più in basso.
+    if hand_has("A Blessing From") && can_play("A Blessing From") && has_summon("Toy Guard") && summon_usage("Toy Guard") >= 1 {
+      playCardTune "A Blessing From" on "Toy Guard"
+    }
+    if hand_has("A Blessing From") && can_play("A Blessing From") && has_summon("Rare-Colored Capybara") && char_hp("Furina") > 0 {
+      playCardTune "A Blessing From" on "Rare-Colored Capybara"
+    }
+    if hand_has("A Blessing From") && can_play("A Blessing From") && hand_count("Silver Capybara") >= 2 && not has_summon("Silver Capybara") && can_play("Silver Capybara") && summon_count < 4 {
+      playCardTune "Silver Capybara"
+    }
+    if hand_has("A Blessing From") && can_play("A Blessing From") && has_summon("Silver Capybara") && char_hp("Furina") > 0 {
+      playCardTune "A Blessing From" on "Silver Capybara"
+    }
+
+    # ===== Treasure-Seeking Seelie =====
+    if hand_has("Treasure-Seeking Seelie") && can_play("Treasure-Seeking Seelie") && hand_size <= 9 && not has_support("Treasure-Seeking Seelie") {
+      playCardTune "Treasure-Seeking Seelie"
+    }
+
+    # ===== Master Adventurer e motore di pesca =====
+    # primo MA: equipaggialo subito (o tunna per Geo)
     if active_is("Linnea") && not ma_equipped && hand_has("Master Adventurer") && total_dice >= 2 {
       call use_attack()
     }
 
-    # secondo Master Adventurer: refresha sconto + Capture gratuita
-    if active_is("Linnea") && ma_equipped && not ma_discount_available && hand_has("Master Adventurer") && can_play("Master Adventurer") {
-      playCardTune "Master Adventurer" on active
+    # secondo Master Adventurer: refresha sconto + Capture gratuita (tuning come il primo)
+    if active_is("Linnea") && ma_equipped && not ma_discount_available && hand_has("Master Adventurer") && total_dice >= 2 {
+      call use_attack()
     }
 
-    # Lost Legacies: motore di pesca una volta per partita (come vecchia F1)
+    # Lost Legacies: una volta per partita, solo senza Toy/Narration in corso
     if hand_has("Lost Legacies in the Sand") && can_play("Lost Legacies in the Sand") && not arcane_used && hand_size <= 9 && not has_summon("Toy Guard") && not hand_has("Narration Footnotes") {
       playCardTune "Lost Legacies in the Sand"
     }
 
-    # Collectibles generati da Hall of a Thousand Pillars (come vecchia F1)
+    # Collectibles generati da Hall of a Thousand Pillars
     if hand_has("Collectible: Ruin Grader") && can_play("Collectible: Ruin Grader") && total_dice <= 1 && hand_size <= 9 {
       playCardTune "Collectible: Ruin Grader"
     }
@@ -233,13 +292,14 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
       playCardTune "Collectible: Blubberbeast"
     }
 
-    # Witch's Homework: usata finché non abbiamo già trovato 2 talenti di Linnea
-    if hand_has("Witch's Homework") && can_play("Witch's Homework") && total_dice >= 2 && hand_size <= 9 && linnea_talents_found < 2 {
+    # Witch's Homework: pesca talenti finché non ne abbiamo già trovati 2
+    if hand_has("Witch's Homework") && can_play("Witch's Homework") && hand_size <= 9 && linnea_talents_found < 2 {
       playCardTune "Witch's Homework"
     }
 
-    # lethal: Fell Dragon + Friendly
-    if hand_has("Fell Dragon's Awakening") && hand_has("Friendly Companion") && fell_summon_lethal && summon_count < 4 {
+    # ===== linee letali con i summon =====
+    # Fell Dragon + Friendly
+    if hand_has("Fell Dragon's Awakening") && hand_has("Friendly Companion") && fell_summon_lethal && summon_count < 4 && not has_summon("Fell") {
       playCardTune "Fell Dragon's Awakening"
     }
     if hand_has("Friendly Companion") && has_summon("Fell") && fell_friendly_lethal && can_play("Friendly Companion") {
@@ -254,100 +314,73 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
       playCardTune "Friendly Companion" on "Fierce"
     }
 
-    # Ultimate Surfing Buddy nei primi round se non siamo su Linnea
-    if hand_has("Ultimate Surfing Buddy!") && can_play("Ultimate Surfing Buddy!") && not active_is("Linnea") && round <= 3 {
-      playCardTune "Ultimate Surfing Buddy!"
-    }
-
-    # setup gratuito
-    if hand_has("Genius's Upgrade Technique") && can_play("Genius's Upgrade Technique") && hand_size <= 9 {
-      playCardTune "Genius's Upgrade Technique"
-    }
-    if hand_has("Moonsign: Ascendant Gleam") && can_play("Moonsign: Ascendant Gleam") && hand_size <= 10 {
-      playCardTune "Moonsign: Ascendant Gleam"
-    }
-    if hand_has("Chang the Ninth") && can_play("Chang the Ninth") && hand_size <= 10 {
-      playCardTune "Chang the Ninth"
-    }
-    if hand_has("Cleaning Time") && can_play("Cleaning Time") && hand_size <= 10 && (hand_has_cr || hand_has_emp) {
-      playCardTune "Cleaning Time"
-    }
-
-    # Memo burst appena disponibile (priorità alta come vecchia F1)
+    # ===== burst e attacchi di Linnea =====
+    # Memo burst appena disponibile
     if active_is("Linnea") && active_energy >= 2 && total_dice >= 3 {
       call can_burst()
     }
 
-    # Treasure-Seeking Seelie: solo con almeno 6 dadi
-    if hand_has("Treasure-Seeking Seelie") && can_play("Treasure-Seeking Seelie") && hand_size <= 9 && not has_support("Treasure-Seeking Seelie") {
-      playCardTune "Treasure-Seeking Seelie"
+    # Capture con sconto MA, poi Capture a costo pieno
+    if active_is("Linnea") && ma_equipped && ma_discount_available && total_dice >= 1 {
+      call use_attack()
+    }
+    if active_is("Linnea") && ma_equipped && total_dice >= 3 && not can_skill("Capture Protocol") && can_tune_useful && hand_size >= 2 {
+      call canTune(1)
+    }
+    if active_is("Linnea") && ma_equipped && total_dice >= 3 && can_skill("Capture Protocol") {
+      try skill "Capture Protocol"
     }
 
-    # Strategize
-    if hand_has("Strategize") && total_dice >= 2 && hand_size <= 9 {
-      playCardTune "Strategize"
+    # ===== Lumi =====
+    # Super-duper giocabile subito; Impressive resta solo nel cleanup di fine turno
+    if hand_has("Lumi Unleashes a Super-duper Impressive Strike!") && can_play("Lumi Unleashes a Super-duper Impressive Strike!") {
+      try play "Lumi Unleashes a Super-duper Impressive Strike!"
     }
 
-    # Vennessa + Countdown: combo Vennessa prima, poi Countdown
-    if hand_has("The Legend of Vennessa") && hand_has("Countdown to the Show: 3") && can_play("The Legend of Vennessa") && total_dice >= 5 && hand_size <= 8 {
-      playCardTune "The Legend of Vennessa"
-    }
-    if hand_has("Countdown to the Show: 3") && total_dice >= 3 && hand_size <= 7 {
-      playCardTune "Countdown to the Show: 3"
-    }
-    if hand_has("The Legend of Vennessa") && total_dice >= 3 && hand_size <= 9 {
-      playCardTune "The Legend of Vennessa"
+    # ===== Fell, Narzissenkreuz, Companion =====
+    # Fell Dragon non-letale: giocabile senza soglia danni (come F1)
+    if hand_has("Fell Dragon's Awakening") && can_play("Fell Dragon's Awakening") && not has_summon("Fell") && summon_count < 4 {
+      playCardTune "Fell Dragon's Awakening"
     }
 
     # Narzissenkreuz
-    if hand_has("The Narzissenkreuz Adventure") && total_dice >= 1 && hand_size <= 9 {
+    if hand_has("The Narzissenkreuz Adventure") && (total_dice >= 1 || can_play("The Narzissenkreuz Adventure")) && hand_size <= 9 {
       playCardTune "The Narzissenkreuz Adventure"
     }
 
-    # A Blessing / Rare / Toy Guard / Silver Capybara
-    if hand_has("A Blessing From") && can_play("A Blessing From") && has_summon("Rare-Colored Capybara") && char_hp("Furina") > 0 {
-      playCardTune "A Blessing From" on "Rare-Colored Capybara"
-    }
-    if hand_has("A Blessing From") && can_play("A Blessing From") && has_summon("Toy Guard") && summon_usage("Toy Guard") >= 1 {
-      playCardTune "A Blessing From" on "Toy Guard"
-    }
-    if hand_has("A Blessing From") && can_play("A Blessing From") && hand_count("Silver Capybara") >= 2 && not has_summon("Silver Capybara") && can_play("Silver Capybara") && summon_count < 4 {
-      playCardTune "Silver Capybara"
-    }
-    if hand_has("A Blessing From") && can_play("A Blessing From") && has_summon("Silver Capybara") && char_hp("Furina") > 0 {
-      playCardTune "A Blessing From" on "Silver Capybara"
+    # Companion: Fierce prima, poi Silver (summon generico) e Friendly
+    if hand_has("Fierce Companion") && can_play("Fierce Companion") && not has_summon("Fierce") && summon_count < 4 {
+      playCardTune "Fierce Companion"
     }
     if hand_has("Silver Capybara") && can_play("Silver Capybara") && summon_count < 4 && not has_summon("Silver Capybara") {
       playCardTune "Silver Capybara"
-    }
-
-    # Companion
-    if hand_has("Fierce Companion") && can_play("Fierce Companion") && not has_summon("Fierce") && summon_count < 4 {
-      playCardTune "Fierce Companion"
     }
     if hand_has("Friendly Companion") && can_play("Friendly Companion") && (has_summon("Fierce") || has_summon("Lumi") || has_summon("Fell")) {
       playCardTune "Friendly Companion"
     }
 
-    # Fell Dragon non-letale (old policy fallback), solo post-MA e solo se fa almeno 4 danni
-    if hand_has("Fell Dragon's Awakening") && can_play("Fell Dragon's Awakening") && not has_summon("Fell") && summon_count < 4 && total_dice >= 3 && fell_damage_ge_4 {
-      playCardTune "Fell Dragon's Awakening"
+    # ===== draw e utility =====
+    # Strategize (la condizione can_play copre anche i casi a costo 0 dopo Moonsign)
+    if hand_has("Strategize") && (total_dice >= 1 || can_play("Strategize")) && hand_size <= 9 {
+      playCardTune "Strategize"
     }
 
-    # A Blessing su qualsiasi summon quando la mano è quasi piena (solo post-MA)
+    # Ultimate Surfing Buddy: dal R2, anche con Linnea attiva (come F1)
+    if hand_has("Ultimate Surfing Buddy!") && can_play("Ultimate Surfing Buddy!") && round >= 2 {
+      playCardTune "Ultimate Surfing Buddy!"
+    }
+
+    # ===== overflow mano =====
+    # A Blessing su qualsiasi summon quando la mano è quasi piena
     if hand_has("A Blessing From") && can_play("A Blessing From") && ma_equipped && hand_size >= 9 && (has_summon("Lumi") || has_summon("Silver Capybara") || has_summon("Salon") || has_summon("Singer") || has_summon("Toy Guard") || has_summon("Rare-Colored Capybara") || has_summon("Half-Tulpa")) {
       playCardTune "A Blessing From"
     }
 
-    # Purr-loined Treasure Flask: R1 solo post-MA con >=5 dadi o senza switch; R2+ sempre
-    if hand_has("Purr-loined Treasure Flask") && can_play("Purr-loined Treasure Flask") && (not flag firstRound || (ma_equipped && (total_dice >= 5 || not can_switch))) {
-      playCardTune "Purr-loined Treasure Flask"
-    }
 
   }
 
-  # smartSwitch: dai round 2+ ruota Jahoda -> Furina -> Linnea,
-  # e su Linnea si ferma per attaccare
+  # smartSwitch: dal R2 tanka Linnea su Furina, fa agire Jahoda (Hidden/Strike)
+  # prima di ruotare, e riporta Furina su Linnea se può agire
   func smartSwitch() {
     if not flag firstRound && char_hp("Linnea") > 0 {
         # tank switch: se Linnea e' bassa o Furina ha piu' HP, passa a Furina a fine turno
@@ -363,6 +396,16 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
           }
         }
         if active_is("Jahoda") {
+          # prima le skill di Jahoda, poi l'eventuale switch
+          if active_energy >= 2 && can_skill("Hidden Aces: Seven Tools of the Hunter") {
+            try skill "Hidden Aces: Seven Tools of the Hunter"
+          }
+          if can_skill("Strike While the Arrow's Hot") {
+            try skill "Strike While the Arrow's Hot"
+          }
+          if char_hp("Linnea") <= 0 && can_skill("Savvy Strategy: Splitting the Spoils") {
+            try skill "Savvy Strategy: Splitting the Spoils"
+          }
           if total_dice >= 1 && can_switch && char_hp("Furina") > 0 {
             try switch "Furina"
           }
@@ -485,7 +528,7 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
       }
     }
 
-    # se Salon non è attivo, vai su Furina per farlo (con 5 dadi: switch F, Salon, switch J)
+    # se Salon non è attivo, vai su Furina per Salon/Soloist
     if not has_summon("Salon") {
       if active_is("Linnea") {
         if flag firstRound && total_dice >= 4 && can_switch && char_hp("Furina") > 0 {
@@ -535,12 +578,7 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
           call can_skill()
         }
       }
-      if flag firstRound && active_is("Furina") && total_dice >= 1 && total_dice <= 2 && can_switch && char_hp("Jahoda") > 0 {
-        try switch "Jahoda"
-      }
-      if flag firstRound && active_is("Jahoda") && total_dice >= 1 && total_dice <= 2 && can_switch && char_hp("Furina") > 0 {
-        try switch "Furina"
-      }
+
     }
 
     if not flag firstRound {
@@ -602,13 +640,6 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
           call can_skill()
         }
       }
-      # dado rimasto dopo Salon su Furina: tank switch
-      if flag firstRound && active_is("Furina") && total_dice >= 1 && total_dice <= 2 && can_switch && char_hp("Jahoda") > 0 {
-        try switch "Jahoda"
-      }
-      if flag firstRound && active_is("Jahoda") && total_dice >= 1 && total_dice <= 2 && can_switch && char_hp("Furina") > 0 {
-        try switch "Furina"
-      }
     } else {
       # ===== SALON NON ATTIVO =====
       if active_is("Linnea") {
@@ -661,19 +692,43 @@ policy "Linnea + Furina + Jahoda — LiveMeta-096 v0" {
     call playCard()
 
     if active_is("Furina") {
+      if active_energy >= 2 && not can_skill("Let the People Rejoice") && total_dice >= 4 && hand_size >= 2 && can_tune_useful {
+        call canTune(4 - active_dice)
+      }
       if active_energy >= 2 && can_skill("Let the People Rejoice") {
         try skill "Let the People Rejoice"
+      }
+      if not has_summon("Salon") && not has_summon("Singer") && can_skill("Salon Solitaire") && (hand_size == 0 || (active_dice >= 4 && total_dice >= 6)) {
+        try skill "Salon Solitaire"
+      }
+      if can_skill("Soloist's Solicitation") {
+        try skill "Soloist's Solicitation"
+      }
+      if not has_summon("Salon") && not has_summon("Singer") && can_skill("Salon Solitaire") {
+        try skill "Salon Solitaire"
+      }
+      if not has_summon("Salon") && not has_summon("Singer") && not can_skill("Salon Solitaire") && total_dice >= 3 && hand_size >= 2 && can_tune_useful {
+        call canTune(3 - active_dice)
+      }
+      if not has_summon("Salon") && not has_summon("Singer") && can_skill("Salon Solitaire") {
+        try skill "Salon Solitaire"
       }
       if can_skill("Soloist's Solicitation") {
         try skill "Soloist's Solicitation"
       }
     }
     if active_is("Jahoda") {
+      if active_energy >= 2 && not can_skill("Hidden Aces: Seven Tools of the Hunter") && total_dice >= 3 && hand_size >= 2 && can_tune_useful {
+        call canTune(3 - active_dice)
+      }
       if active_energy >= 2 && can_skill("Hidden Aces: Seven Tools of the Hunter") {
         try skill "Hidden Aces: Seven Tools of the Hunter"
       }
       if char_hp("Linnea") <= 0 && can_skill("Savvy Strategy: Splitting the Spoils") && (hand_size <= 1 || total_dice <= 4) {
         try skill "Savvy Strategy: Splitting the Spoils"
+      }
+      if not can_skill("Strike While the Arrow's Hot") && total_dice >= 3 && hand_size >= 2 && can_tune_useful {
+        call canTune(1)
       }
       if can_skill("Strike While the Arrow's Hot") {
         try skill "Strike While the Arrow's Hot"

@@ -91,7 +91,7 @@ pub enum DieSel { Worst, Any, Element(String), Index(usize) }
 #[derive(Clone, Debug)]
 pub enum PolicyAction {
     Play { card_id: String, card_query: String, target: TargetSel },
-    PlayCardTune { card_id: String, card_query: String, target: TargetSel },
+    PlayCardTune { card_id: String, card_query: String, target: TargetSel, avoid: Vec<String> },
     Skill { query: String, index: Option<usize> },
     Switch { target: TargetSel },
     Tune { card: Option<String>, die: DieSel },

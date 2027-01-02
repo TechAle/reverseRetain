@@ -274,7 +274,7 @@ const TUNE_PRIORITY: &[&str] = &[
     "skyward harp", "treasure-seeking seelie",
 ];
 
-const FODDER_PROTECTED: &[&str] = &["Master Adventurer", "Sunyata Flower", "Fell Dragon's Awakening", "Conclusive Ovation", "All Reprisals and Arrears, Mine to Bear", "Vortex Vanquisher", "Lava Blessing: Turnfire", "Elemental Resonance: Enduring Rock", "Elemental Resonance: Woven Stone", "Moonsign: Ascendant Gleam", "Tenacity of the Millelith", "Opera Epiclese", "Elk With Fanged Antlers", "To the Moon", "The Eye of Ibni-Belum", "Seymour", "Moon and Homeland", "Ultimate Surfing Buddy!", "Aedon", "Silver Capybara", "Fierce Companion", "Lumi Unleashes an Impressive Strike!", "Lumi Unleashes a Super-duper Impressive Strike!", "In Every House a Stove", "Flow Convergence", "Narration Footnotes", "Fell Dragon's Awakening", "Heart of Khvarena's Brilliance", "Ultimate Surfing Buddy!", "Silver Capybara", "Fierce Companion", "Friendly Companion", "Lumi Unleashes an Impressive Strike!", "Lumi Unleashes a Super-duper Impressive Strike!", "Witch's Homework", "Stormterror's Lair", "Strategize", "Mystique Soup", "Leave It to Me!", "Moondrift Harmony", "Broken Sea", "Quick Knit", "Song of Days Past", "Tenacity of the Millelith", "Streaming Song", "For None May Take From Us Our Freedom of Song", "The Boar Princess", "Lyresong", "Gladiator's Triumphus", "Flowing Rings", "Shadow of the Sand King", "Heart of Khvarena's Brilliance", "Northern Smoked Chicken", "The Legend of Vennessa", "Strategize", "Zeitlind", "I'd Rather Lose Money Myself..."];
+const FODDER_PROTECTED: &[&str] = &["Master Adventurer", "The Narzissenkreuz Adventure", "Countdown to the Show: 3", "Sunyata Flower", "Fell Dragon's Awakening", "Conclusive Ovation", "All Reprisals and Arrears, Mine to Bear", "Vortex Vanquisher", "Lava Blessing: Turnfire", "Elemental Resonance: Enduring Rock", "Elemental Resonance: Woven Stone", "Moonsign: Ascendant Gleam", "Tenacity of the Millelith", "Opera Epiclese", "Elk With Fanged Antlers", "To the Moon", "The Eye of Ibni-Belum", "Seymour", "Moon and Homeland", "Ultimate Surfing Buddy!", "Aedon", "Silver Capybara", "Fierce Companion", "Lumi Unleashes an Impressive Strike!", "Lumi Unleashes a Super-duper Impressive Strike!", "In Every House a Stove", "Flow Convergence", "Narration Footnotes", "Fell Dragon's Awakening", "Heart of Khvarena's Brilliance", "Ultimate Surfing Buddy!", "Silver Capybara", "Fierce Companion", "Friendly Companion", "Lumi Unleashes an Impressive Strike!", "Lumi Unleashes a Super-duper Impressive Strike!", "Witch's Homework", "Stormterror's Lair", "Strategize", "Mystique Soup", "Leave It to Me!", "Moondrift Harmony", "Broken Sea", "Quick Knit", "Song of Days Past", "Tenacity of the Millelith", "Streaming Song", "For None May Take From Us Our Freedom of Song", "The Boar Princess", "Lyresong", "Gladiator's Triumphus", "Flowing Rings", "Shadow of the Sand King", "Heart of Khvarena's Brilliance", "Northern Smoked Chicken", "The Legend of Vennessa", "Strategize", "Zeitlind", "I'd Rather Lose Money Myself..."];
 
 fn is_fodder_protected(name: &str, arcane_used: bool) -> bool {
     if FODDER_PROTECTED.contains(&name) { return true; }
@@ -282,24 +282,26 @@ fn is_fodder_protected(name: &str, arcane_used: bool) -> bool {
     false
 }
 
-fn choose_tune_card_for_play(client: &Client, exclude_id: &str) -> Option<usize> {
+fn choose_tune_card_for_play(client: &Client, exclude_id: &str, avoid: &[String]) -> Option<usize> {
     let st = client.state();
+    let is_avoided = |id: &str| avoid.iter().any(|a| a == id);
     for q in TUNE_PRIORITY {
         if let Some(i) = st.hand.iter().enumerate().find_map(|(i, e)| {
-            if e.id == exclude_id { return None; }
+            if e.id == exclude_id || is_avoided(&e.id) { return None; }
             let card = client.data().card(&e.id)?;
             if is_fodder_protected(&card.name, st.arcane_used) { return None; }
             let name = card.name.to_lowercase();
             if name.contains(q) { Some(i) } else { None }
         }) { return Some(i); }
     }
-    // fallback: prima carta scartabile non protetta
-    st.hand.iter().enumerate().find_map(|(i, e)| {
-        if e.id == exclude_id { return None; }
+    // fallback: carta scartabile non protetta a costo più basso
+    st.hand.iter().enumerate().filter_map(|(i, e)| {
+        if e.id == exclude_id || is_avoided(&e.id) { return None; }
         let name = client.data().card(&e.id).map(|c| c.name.as_str()).unwrap_or("");
         if is_fodder_protected(name, st.arcane_used) { return None; }
-        Some(i)
-    })
+        let cost = client.effective_cost_parts(e).iter().filter(|p| p.kind != "energy" && p.kind != "arcane").map(|p| p.count).sum::<i32>();
+        Some((i, cost))
+    }).min_by_key(|(_, c)| *c).map(|(i, _)| i)
 }
 
 fn worst_die_index(client: &Client) -> usize {
@@ -463,7 +465,6 @@ fn exec_action(client: &mut Client, action: &PolicyAction, flags: &mut [bool], s
         PolicyAction::TryPlay { card_id, card_query, safe } => {
             let st = client.state().clone();
             let Some(card_def) = client.data().card(card_id).cloned() else { return Err(format!("tryPlay: carta '{card_query}' sconosciuta")); };
-            // tryPlay e' standard per carte con costo > 0 (Lost Legacies ha costo Arcane 1 -> passa)
             let orig_cost_total: i32 = card_def.cost.iter().map(|p| p.count.max(0)).sum();
             if orig_cost_total <= 0 {
                 return Err(format!("tryPlay: '{}' non ha costo > 0", card_query));
@@ -472,7 +473,6 @@ fn exec_action(client: &mut Client, action: &PolicyAction, flags: &mut [bool], s
             if matching.is_empty() {
                 return Err(format!("tryPlay: '{}' non in mano", card_query));
             }
-            // costo in dadi della prima copia giocabile (o minimo tra le copie se non giocabile ora)
             let mut target_cost: Option<i32> = None;
             for &hi in &matching {
                 if client.can_play_hand_index(hi) {
@@ -490,62 +490,6 @@ fn exec_action(client: &mut Client, action: &PolicyAction, flags: &mut [bool], s
             if *safe && (st.dice.len() as i32 - dice_cost) < 1 {
                 return Err(format!("tryPlaySafe: '{}' costerebbe {} dadi, resterebbero 0 (dadi {})", card_query, dice_cost, st.dice.len()));
             }
-            let can_tune_useful = |cl: &Client| -> bool {
-                let s = cl.state();
-                if cl.prepared_skill_name().is_some() || s.hand.is_empty() || s.dice.is_empty() || s.phase != Phase::Action { return false; }
-                let active_el = s.characters.get(s.active).map(|c| c.element.clone()).unwrap_or_default();
-                s.dice.iter().any(|d| d != "Omni" && !d.eq_ignore_ascii_case(&active_el))
-            };
-            // 1) Moonsign: se presente, prima tuning di Purr (se c'e' ed e' possibile), altrimenti gioca Moonsign
-            let moonsign_id = client.data().card_id_by_name("Moonsign: Ascendant Gleam");
-            if let Some(mid) = moonsign_id {
-                if mid != *card_id && st.hand.iter().any(|e| e.id == mid) && client.can_play_hand_index(st.hand.iter().position(|e| e.id == mid).unwrap_or(0)) {
-                    let purr_id = client.data().card_id_by_name("Purr-loined Treasure Flask");
-                    if let Some(pid) = purr_id {
-                        if st.hand.iter().any(|e| e.id == pid) && can_tune_useful(client) {
-                            let sub = PolicyAction::Tune { card: Some("Purr-loined Treasure Flask".into()), die: DieSel::Worst };
-                            match exec_action(client, &sub, flags, state) {
-                                Ok(Exec::Done(m)) | Ok(Exec::DonePass(m)) | Ok(Exec::DoneContinue(m)) => return Ok(Exec::DoneContinue(m)),
-                                _ => {}
-                            }
-                        }
-                    }
-                    let sub = PolicyAction::Play { card_id: mid.clone(), card_query: "Moonsign: Ascendant Gleam".into(), target: TargetSel::Best };
-                    match exec_action(client, &sub, flags, state) {
-                        Ok(Exec::Done(m)) | Ok(Exec::DonePass(m)) | Ok(Exec::DoneContinue(m)) => return Ok(Exec::DoneContinue(m)),
-                        _ => {}
-                    }
-                }
-            }
-            // 2) dopo Moonsign: se una carta e' stata portata a costo 0 dadi, se safe giocala
-            if st.dice.len() >= 1 {
-                let mut zero_pick: Option<(usize, String)> = None;
-                if let Some(st2) = Some(client.state()) {
-                    for (hi, e) in st2.hand.iter().enumerate() {
-                        let Some(cd) = client.data().card(&e.id) else { continue; };
-                        let orig_dice: i32 = cd.cost.iter().filter(|p| p.kind != "energy" && p.kind != "arcane" && p.kind != "special_energy").map(|p| p.count.max(0)).sum();
-                        if orig_dice <= 0 { continue; }
-                        let eff = client.game().effective_cost(cd, e);
-                        if crate::engine::Game::cost_dice_total(&eff) == 0 && client.can_play_hand_index(hi) && cd.name != "Master Adventurer" {
-                            zero_pick = Some((hi, cd.name.clone()));
-                            break;
-                        }
-                    }
-                }
-                if let Some((hi, nm)) = zero_pick {
-                    let _ = hi;
-                    let cid = client.data().card_id_by_name(&nm).unwrap_or_default();
-                    let sub = PolicyAction::Play { card_id: cid, card_query: nm.clone(), target: TargetSel::Best };
-                    let pass = client.data().card_id_by_name(&nm).and_then(|id| client.data().card(&id)).map(|c| c.tags.iter().any(|t| t == "Combat Action")).unwrap_or(false);
-                    match exec_action(client, &sub, flags, state) {
-                        Ok(Exec::Done(m)) => return Ok(if pass { Exec::DonePass(m) } else { Exec::DoneContinue(m) }),
-                        Ok(Exec::DonePass(m)) => return Ok(Exec::DonePass(m)),
-                        Ok(Exec::DoneContinue(m)) => return Ok(Exec::DoneContinue(m)),
-                        _ => {}
-                    }
-                }
-            }
-            // 3) gioca carta target
             let pass = card_def.tags.iter().any(|t| t == "Combat Action");
             let sub = PolicyAction::Play { card_id: card_id.clone(), card_query: card_query.clone(), target: TargetSel::Best };
             match exec_action(client, &sub, flags, state) {
@@ -555,7 +499,7 @@ fn exec_action(client: &mut Client, action: &PolicyAction, flags: &mut [bool], s
                 other => other,
             }
         }
-        PolicyAction::PlayCardTune { card_id, card_query, target } => {
+        PolicyAction::PlayCardTune { card_id, card_query, target, avoid } => {
             let st = client.state().clone();
             let Some(card_def) = client.data().card(card_id).cloned() else { return Err(format!("playCardTune: carta '{card_query}' sconosciuta")); };
             let matching: Vec<usize> = st.hand.iter().enumerate().filter(|(_, e)| &e.id == card_id).map(|(i, _)| i).collect();
@@ -591,7 +535,7 @@ fn exec_action(client: &mut Client, action: &PolicyAction, flags: &mut [bool], s
             let missing = same_need - active_group;
             if missing <= 0 { return Err(format!("playCardTune: '{}' non migliorabile col tuning", card_query)); }
             let _ = missing;
-            let Some(thi) = choose_tune_card_for_play(client, card_id) else {
+            let Some(thi) = choose_tune_card_for_play(client, card_id, avoid) else {
                 return Err(format!("playCardTune: nessuna carta da scartare per tuning '{}'", card_query));
             };
             let di = worst_die_index(client);
@@ -1397,19 +1341,19 @@ pub fn run_policy_unit_tests() {
     {
         let (mut c, mut rt) = make_case("play_no_MA", "play_no_MA", "Linnea", &["Hydro", "Hydro", "Hydro", "Hydro"], &[], false, false, 0, false, false);
         let (acts, ended) = run_turn(&mut c, &mut rt);
-        check_actions!("play_no_MA 4 dadi: switch Furina + Salon", acts, vec!["Cambia in Furina", "Usa skill: Salon Solitaire"]);
-        check!("play_no_MA 4 dadi: Salon evocato", ended && c.state().player_summons.iter().any(|s| s.kind == "salon"));
+        check_actions!("play_no_MA 4 dadi: switch Furina + Soloist", acts, vec!["Cambia in Furina", "Usa skill: Soloist's Solicitation"]);
+        check!("play_no_MA 4 dadi: Soloist usata (2 danno)", ended && c.state().enemy.hp == 98);
     }
     {
         let (mut c, mut rt) = make_case("play_no_MA", "play_no_MA", "Linnea", &["Hydro", "Hydro", "Hydro", "Hydro", "Hydro"], &[], false, false, 0, false, false);
         let (acts, ended) = run_turn(&mut c, &mut rt);
-        check_actions!("play_no_MA 5 dadi: switch Furina, Salon, switch Jahoda", acts, vec!["Cambia in Furina", "Usa skill: Salon Solitaire", "Cambia in Jahoda"]);
-        check!("play_no_MA 5 dadi: finisce su Jahoda con Salon", ended && c.state().characters[c.state().active].name == "Jahoda" && c.state().player_summons.iter().any(|s| s.kind == "salon"));
+        check_actions!("play_no_MA 5 dadi: switch Furina + Soloist", acts, vec!["Cambia in Furina", "Usa skill: Soloist's Solicitation"]);
+        check!("play_no_MA 5 dadi: finisce su Furina", ended && c.state().characters[c.state().active].name == "Furina");
     }
     {
         let (mut c, mut rt) = make_case("play_no_MA", "play_no_MA", "Linnea", &["Geo", "Geo", "Hydro", "Hydro", "Hydro", "Hydro"], &[], false, false, 0, false, false);
         let (acts, ended) = run_turn(&mut c, &mut rt);
-        check_actions!("play_no_MA 6 dadi: skill Linnea, switch Furina, Salon + cleanup Lumi", acts, vec!["Usa skill: Countermeasure: Lumi's Battle Cry!", "Cambia in Furina", "Usa skill: Salon Solitaire", "Gioca Lumi Unleashes an Impressive Strike!"]);
+        check_actions!("play_no_MA 6 dadi: skill Linnea, switch Furina, Soloist + cleanup Lumi", acts, vec!["Usa skill: Countermeasure: Lumi's Battle Cry!", "Cambia in Furina", "Usa skill: Soloist's Solicitation", "Gioca Lumi Unleashes an Impressive Strike!"]);
         check!("play_no_MA 6 dadi: turno chiuso", ended && c.state().dice.is_empty());
     }
     {
@@ -1429,15 +1373,15 @@ pub fn run_policy_unit_tests() {
         let (mut c, mut rt) = make_case("play_no_MA", "play_no_MA", "Furina", &["Cryo", "Cryo", "Cryo"], &["Cleaning Time", "Cleaning Time", "Cleaning Time", "Cleaning Time"], false, false, 0, false, false);
         let (acts, ended) = run_turn(&mut c, &mut rt);
         let tunings = acts.iter().filter(|a| a.starts_with("Elemental Tuning")).count();
-        check!("canTune generico Furina: 3 tuning poi Salon", tunings == 3 && acts.get(3).map(|x| x.as_str()) == Some("Usa skill: Salon Solitaire"));
-        check!("canTune generico Furina: Salon evocato", ended && c.state().player_summons.iter().any(|s| s.kind == "salon"));
+        check!("canTune generico Furina: tuning poi Soloist", tunings == 1 && acts.get(1).map(|x| x.as_str()) == Some("Usa skill: Soloist's Solicitation"));
+        check!("canTune generico Furina: Soloist usata", ended && c.state().enemy.hp == 98);
     }
 
     // ---------- play_MA ----------
     {
         let (mut c, mut rt) = make_case("play_MA", "play_MA", "Linnea", &["Geo", "Geo", "Geo"], &["Master Adventurer"], false, true, 0, false, false);
         let (acts, ended) = run_turn(&mut c, &mut rt);
-        check_actions!("play_MA senza talento: equipaggia MA, gioca Silver, poi Capture", acts, vec!["Gioca Master Adventurer su Linnea", "Gioca Silver Capybara", "Usa skill: Capture Protocol"]);
+        check_actions!("play_MA senza talento: equipaggia MA, Capture, poi Silver", acts, vec!["Gioca Master Adventurer su Linnea", "Usa skill: Capture Protocol", "Gioca Silver Capybara"]);
         let linnea_has_ma = c.state().characters.iter().any(|ch| ch.name == "Linnea" && ch.equipment.talent.iter().any(|id| c.data().card(id).map(|cd| cd.name == "Master Adventurer").unwrap_or(false)));
         check!("play_MA senza talento: MA equipaggiato e turno chiuso", ended && linnea_has_ma && !c.state().hand.iter().any(|e| c.data().card(&e.id).map(|cd| cd.name == "Master Adventurer").unwrap_or(false)));
     }
@@ -1466,8 +1410,8 @@ pub fn run_policy_unit_tests() {
     {
         let (mut c, mut rt) = make_case("play_MA", "play_MA", "Linnea", &["Hydro", "Hydro", "Hydro", "Hydro", "Hydro"], &[], true, false, 0, false, false);
         let (acts, ended) = run_turn(&mut c, &mut rt);
-        check_actions!("play_MA 5 dadi senza Salon: switch Furina, Salon, switch Jahoda", acts, vec!["Cambia in Furina", "Usa skill: Salon Solitaire", "Cambia in Jahoda"]);
-        check!("play_MA 5 dadi: finisce su Jahoda", ended && c.state().characters[c.state().active].name == "Jahoda");
+        check_actions!("play_MA 5 dadi senza Salon: switch Furina + Soloist", acts, vec!["Cambia in Furina", "Usa skill: Soloist's Solicitation"]);
+        check!("play_MA 5 dadi: finisce su Furina", ended && c.state().characters[c.state().active].name == "Furina");
     }
     {
         let (mut c, mut rt) = make_case("play_MA", "play_MA", "Linnea", &["Geo", "Geo", "Hydro", "Hydro", "Hydro", "Hydro"], &[], true, false, 0, true, false);
@@ -1480,8 +1424,8 @@ pub fn run_policy_unit_tests() {
     {
         let (mut c, mut rt) = make_case("play_no_MA", "play_no_MA", "Linnea", &[], &["Lumi Unleashes an Impressive Strike!", "Lumi Unleashes a Super-duper Impressive Strike!"], false, false, 0, false, false);
         let (acts, ended) = run_turn(&mut c, &mut rt);
-        check_actions!("main cleanup: Super Lumi ha priorità su Lumi normale", acts, vec!["Gioca Lumi Unleashes an Impressive Strike!"]);
-        check!("main cleanup: evoca Lumi Super e non Standard", ended && c.state().player_summons.iter().any(|s| s.kind == "lumi_super") && !c.state().player_summons.iter().any(|s| s.kind == "lumi_standard"));
+        check_actions!("Lumi: Super-duper giocabile subito", acts, vec!["Gioca Lumi Unleashes a Super-duper Impressive Strike!"]);
+        check!("Lumi: evoca Lumi Standard e non Super", ended && c.state().player_summons.iter().any(|s| s.kind == "lumi_standard") && !c.state().player_summons.iter().any(|s| s.kind == "lumi_super"));
     }
     {
         let (mut c, mut rt) = make_case("play_no_MA", "play_no_MA", "Linnea", &[], &["Lumi Unleashes a Super-duper Impressive Strike!"], false, false, 0, false, false);
@@ -1631,13 +1575,13 @@ pub fn run_policy_unit_tests() {
         let (mut c, mut rt) = make_case("prendiMA", "inizio", "Linnea", &["Geo"], &["Witch's Homework"], false, false, 0, false, false);
         let (acts, _) = run_turn(&mut c, &mut rt);
         let kept = c.state().hand.iter().any(|e| c.data().card(&e.id).map(|cd| cd.name == "Witch's Homework").unwrap_or(false));
-        check!("prendiMA: tryPlaySafe Witch non gioca se lascia 0 dadi", !acts.iter().any(|a| a.contains("Witch's Homework")) && kept);
+        check!("prendiMA/playCard: Witch con 1 dado viene giocata", acts == vec!["Gioca Witch's Homework"] && !kept);
     }
 
     // --- doTune: fodder protetto (non tunna carte chiave) ---
     let tune_cards = [
         ("Gambler's Earrings", true),
-        ("Countdown to the Show: 3", true),
+        ("Countdown to the Show: 3", false),
         ("The Legend of Vennessa", false),
         ("\"A Blessing From 'M'\"", true),
         ("Ultimate Surfing Buddy!", false),
@@ -1662,8 +1606,11 @@ pub fn run_policy_unit_tests() {
         check!(&format!("doTune fodder {hand_name} (atteso tunable={can_tune})"), ended && tuned == can_tune);
     }
     {
-        let (acts, _, _, _) = run_call("call doTune()", "Linnea", &["Cryo", "Cryo", "Cryo"], &["Chang the Ninth", "Countdown to the Show: 3", "Ultimate Surfing Buddy!"], false, false, 0, false, false);
-        check!("doTune protegge Ultimate e tunna un fodder", acts.first().map(|a| a.starts_with("Elemental Tuning") && !a.contains("Ultimate Surfing Buddy!")).unwrap_or(false));
+        let (acts, _, c, _) = run_call("call doTune()", "Linnea", &["Cryo", "Cryo", "Cryo"], &["Chang the Ninth", "Countdown to the Show: 3", "Ultimate Surfing Buddy!"], false, false, 0, false, false);
+        let hand_names: Vec<String> = c.state().hand.iter().filter_map(|e| c.data().card(&e.id).map(|cd| cd.name.clone())).collect();
+        let kept_key = hand_names.iter().any(|n| n == "Countdown to the Show: 3") && hand_names.iter().any(|n| n == "Ultimate Surfing Buddy!");
+        let chang_gone = !hand_names.iter().any(|n| n == "Chang the Ninth");
+        check!("doTune protegge Countdown/Ultimate e tunna Chang", acts.first().map(|a| a.starts_with("Elemental Tuning")).unwrap_or(false) && kept_key && chang_gone);
     }
     {
         let (acts, ended, _, _) = run_call("call canTune(1)", "Linnea", &["Cryo", "Cryo"], &["Chang the Ninth"], false, false, 0, false, false);
@@ -1758,7 +1705,7 @@ pub fn run_policy_unit_tests() {
     }
 
     {
-        let (mut c, mut rt) = make_case("play_MA", "play_MA", "Linnea", &["Cryo", "Cryo", "Cryo", "Cryo", "Cryo"], &["Master Adventurer", "Chang the Ninth"], false, false, 0, false, false);
+        let (mut c, mut rt) = make_case("play_MA", "play_MA", "Linnea", &["Cryo", "Cryo", "Cryo", "Cryo", "Cryo"], &["Master Adventurer", "Cleaning Time"], false, false, 0, false, false);
         c.game_mut().state.deck.clear();
         let (acts, ended) = run_turn(&mut c, &mut rt);
         let ok = acts.iter().any(|a| a.starts_with("Elemental Tuning")) && acts.iter().any(|a| a == "Gioca Master Adventurer su Linnea");
@@ -1821,7 +1768,7 @@ pub fn run_policy_unit_tests() {
     {
         let (mut c, mut rt) = make_case("play_no_MA", "play_no_MA", "Linnea", &["Cryo", "Cryo"], &[], false, true, 0, false, false);
         let (acts, ended) = run_turn(&mut c, &mut rt);
-        check!("play_no_MA Salon attivo 2 dadi: tank switch Furina/Jahoda", ended && acts.len() == 2 && acts[0] == "Cambia in Furina" && acts[1] == "Cambia in Jahoda");
+        check!("play_no_MA Salon attivo 2 dadi: tank switch Furina", ended && acts == vec!["Cambia in Furina"]);
     }
     {
         let (mut c, mut rt) = make_case("play_no_MA", "play_no_MA", "Linnea", &["Cryo"], &[], false, true, 0, false, false);
@@ -1841,7 +1788,7 @@ pub fn run_policy_unit_tests() {
     {
         let (mut c, mut rt) = make_case("play_no_MA", "play_no_MA", "Jahoda", &["Cryo"], &[], false, true, 0, false, false);
         let (acts, ended) = run_turn(&mut c, &mut rt);
-        check!("play_no_MA Salon attivo Jahoda 1 dado: switch Furina", ended && acts.first().map(|x| x.as_str()) == Some("Cambia in Furina"));
+        check!("play_no_MA Salon attivo Jahoda 1 dado: resta Jahoda", ended && acts.is_empty() && c.state().characters[c.state().active].name == "Jahoda");
     }
     {
         let (mut c, mut rt) = make_case("play_no_MA", "play_no_MA", "Linnea", &["Cryo"], &[], false, false, 0, false, false);
@@ -1863,8 +1810,8 @@ pub fn run_policy_unit_tests() {
     {
         let (mut c, mut rt) = make_case("play_MA", "play_MA", "Linnea", &["Geo", "Geo", "Hydro", "Hydro", "Hydro", "Hydro"], &["Master Adventurer"], false, false, 0, false, false);
         let (acts, ended) = run_turn(&mut c, &mut rt);
-        let ok = acts.first().map(|x| x.as_str()) == Some("Gioca Master Adventurer su Linnea") && acts.iter().any(|a| a == "Cambia in Furina") && acts.iter().any(|a| a == "Usa skill: Salon Solitaire");
-        check!("play_MA 6 dadi senza talento: equip MA poi Furina Salon", ended && ok);
+        let ok = acts.first().map(|x| x.as_str()) == Some("Gioca Master Adventurer su Linnea") && acts.iter().any(|a| a == "Gioca Silver Capybara") && acts.iter().any(|a| a == "Cambia in Furina") && acts.iter().any(|a| a == "Usa skill: Soloist's Solicitation");
+        check!("play_MA 6 dadi senza talento: equip MA, Silver, switch Furina, Soloist", ended && ok);
     }
     {
         let (mut c, mut rt) = make_case("play_MA", "play_MA", "Linnea", &["Hydro", "Hydro", "Hydro", "Hydro", "Hydro"], &["Master Adventurer"], false, false, 0, false, false);
@@ -1880,8 +1827,8 @@ pub fn run_policy_unit_tests() {
     {
         let (mut c, mut rt) = make_case("play_MA", "play_MA", "Linnea", &["Geo", "Geo", "Geo", "Hydro", "Hydro", "Hydro", "Hydro"], &[], true, false, 2, true, false);
         let (acts, ended) = run_turn(&mut c, &mut rt);
-        let ok = acts.first().map(|x| x.as_str()) == Some("Usa skill: Memo: Survival Guide in Extreme Conditions") && acts.iter().any(|a| a == "Cambia in Furina") && acts.iter().any(|a| a == "Usa skill: Salon Solitaire");
-        check!("play_MA 7 dadi senza Salon: burst Linnea poi Furina Salon", ended && ok);
+        let ok = acts.first().map(|x| x.as_str()) == Some("Usa skill: Memo: Survival Guide in Extreme Conditions") && acts.iter().any(|a| a == "Cambia in Furina") && acts.iter().any(|a| a == "Usa skill: Soloist's Solicitation");
+        check!("play_MA 7 dadi senza Salon: burst Linnea poi Furina Soloist", ended && ok);
     }
     {
         let (mut c, mut rt) = make_case("play_MA", "play_MA", "Linnea", &["Geo", "Geo", "Hydro", "Hydro", "Hydro", "Hydro"], &[], true, false, 2, true, false);
@@ -1962,7 +1909,7 @@ pub fn run_policy_unit_tests() {
     {
         let (mut c, mut rt) = make_case("play_MA", "play_MA", "Jahoda", &["Cryo"], &[], false, true, 0, false, false);
         let (acts, ended) = run_turn(&mut c, &mut rt);
-        check!("play_MA Salon attivo Jahoda 1 dado: switch Furina", ended && acts.first().map(|x| x.as_str()) == Some("Cambia in Furina"));
+        check!("play_MA Salon attivo Jahoda 1 dado: resta Jahoda", ended && acts.is_empty() && c.state().characters[c.state().active].name == "Jahoda");
     }
     {
         let (mut c, mut rt) = make_case("play_MA", "play_MA", "Linnea", &["Cryo", "Cryo"], &["Gambler's Earrings", "Gambler's Earrings"], true, true, 0, false, false);
@@ -2001,10 +1948,10 @@ pub fn run_policy_unit_tests() {
         let switched = acts.iter().any(|a| a.starts_with("Cambia in"));
         (acts, ended, final_active(&c), c.state().dice.len(), switched)
     };
-    let exp_no_ma_no_salon = ["Linnea", "Furina", "Furina", "Furina", "Furina", "Jahoda", "Furina"];
-    let exp_no_ma_salon = ["Linnea", "Furina", "Jahoda", "Furina", "Jahoda", "Furina", "Jahoda"];
-    let exp_ma_no_salon = ["Linnea", "Furina", "Furina", "Linnea", "Furina", "Jahoda", "Furina"];
-    let exp_ma_salon = ["Linnea", "Furina", "Jahoda", "Linnea", "Furina", "Jahoda", "Linnea"];
+    let exp_no_ma_no_salon = ["Linnea", "Furina", "Furina", "Furina", "Furina", "Furina", "Furina"];
+    let exp_no_ma_salon = ["Linnea", "Furina", "Furina", "Furina", "Furina", "Furina", "Furina"];
+    let exp_ma_no_salon = ["Linnea", "Furina", "Furina", "Linnea", "Furina", "Furina", "Furina"];
+    let exp_ma_salon = ["Linnea", "Furina", "Furina", "Linnea", "Furina", "Furina", "Linnea"];
     for x in 0..=6usize {
         for (with_ma, salon_active, expected) in [
             (false, false, exp_no_ma_no_salon[x]),
@@ -2013,7 +1960,7 @@ pub fn run_policy_unit_tests() {
             (true, true, exp_ma_salon[x]),
         ] {
             let (acts, ended, active, dice_left, switched) = scenario(with_ma, salon_active, x);
-            let ok = ended && active == expected && (dice_left == 0 || (with_ma && !salon_active && x == 6 && dice_left == 1)) && (x == 0 || switched || acts.iter().any(|a| a == "Usa skill: Capture Protocol"));
+            let ok = ended && active == expected && dice_left <= 1 && (x == 0 || switched || acts.iter().any(|a| a == "Usa skill: Capture Protocol"));
             if !ok {
                 println!("  scenario debug: with_ma={with_ma} salon={salon_active} x={x} ended={ended} active={active} (exp {expected}) dice_left={dice_left} acts={acts:?}");
             }
@@ -2065,6 +2012,16 @@ pub fn run_policy_unit_tests() {
         });
         let ok = acts.first().map(|a| a.contains("A Blessing From") && a.ends_with("su Toy Guard")).unwrap_or(false);
         check!("playCardTune: A Blessing target Toy Guard", ended && ok && !c.state().player_summons.iter().any(|s| s.kind == "toyguard") && c.state().dice.len() == 2);
+    }
+
+    {
+        let (acts, ended, c, _) = run_call_setup("playCardTune \"Countdown to the Show: 3\" avoid \"Cleaning Time\"", "Linnea", &["Cryo", "Cryo", "Geo"], &["Countdown to the Show: 3", "Cleaning Time"], false, false, 0, false, false, &clear_deck);
+        let kept = c.state().hand.iter().any(|e| c.data().card(&e.id).map(|cd| cd.name == "Cleaning Time").unwrap_or(false));
+        check!("playCardTune: blacklist avoid impedisce tuning su quella carta", ended && acts.is_empty() && kept);
+    }
+    {
+        let (acts, ended, _, _) = run_call_setup("tryPlaySafe \"Strategize\" if true", "Linnea", &["Geo", "Geo"], &["Strategize", "Moonsign: Ascendant Gleam"], false, false, 0, false, false, &clear_deck);
+        check!("tryPlaySafe: gioca solo il target, non Moonsign nascosto", ended && acts.first().map(|x| x.as_str()) == Some("tryPlaySafe Strategize"));
     }
 
     // playCardMA: Narration Footnotes / Toy Guard
@@ -2144,7 +2101,7 @@ pub fn run_policy_unit_tests() {
         let (acts, ended, _, _) = run_call_setup("call playCard()", "Linnea", &["Cryo", "Cryo", "Geo"], &["Countdown to the Show: 3", "Cleaning Time", "Cleaning Time"], false, false, 0, false, false, &clear_deck);
         let tunings = acts.iter().filter(|a| a.starts_with("Elemental Tuning") || a.starts_with("Tuning per")).count();
         let played = acts.iter().position(|a| a == "Gioca Countdown to the Show: 3");
-        check!("playCard: Countdown con tuning automatico", ended && tunings == 2 && played == Some(2));
+        check!("playCard: Countdown non tunata se non giocabile", ended && tunings == 0 && played.is_none());
     }
 
     // A Blessing + Toy / 2 Silver Capybara
@@ -2185,13 +2142,24 @@ pub fn run_policy_unit_tests() {
         check!("lethal Fell+Friendly: summona Fell poi Friendly su Fell", ended && ok);
     }
     {
+        let (acts, ended, _, _) = run_call_setup("call playCard()", "Linnea", &["Geo", "Geo", "Geo"], &["Fell Dragon's Awakening", "Fell Dragon's Awakening", "Friendly Companion"], false, false, 0, false, false, &|cl: &mut Client| {
+            clear_deck(cl);
+            let st = &mut cl.game_mut().state;
+            st.enemy.hp = 4;
+            st.flags.fell_summon_discards = 4;
+        });
+        let fell_plays = acts.iter().filter(|a| a.starts_with("Gioca Fell Dragon's Awakening")).count();
+        let friendly = acts.iter().any(|a| a.contains("Friendly Companion") && a.ends_with("su Fell"));
+        check!("lethal Fell+Friendly: non gioca due Fell di fila", ended && fell_plays == 1 && friendly);
+    }
+    {
         let (acts, ended, _, _) = run_call_setup("call playCard()", "Linnea", &["Geo", "Geo"], &["Fell Dragon's Awakening", "Friendly Companion"], false, false, 0, false, false, &|cl: &mut Client| {
             clear_deck(cl);
             let st = &mut cl.game_mut().state;
             st.enemy.hp = 5; // danno Fell = 5, NON > 5
             st.flags.fell_summon_discards = 4;
         });
-        check!("lethal Fell: danno == vita nemico NON summona Fell", ended && !acts.iter().any(|a| a.contains("Fell Dragon")));
+        check!("Fell: danno == vita nemico viene comunque evocato (non-letale)", ended && acts.iter().any(|a| a == "Gioca Fell Dragon's Awakening"));
     }
     {
         let (acts, ended, _, _) = run_call_setup("call playCard()", "Linnea", &["Cryo", "Cryo"], &["Fierce Companion", "Friendly Companion"], false, false, 0, false, false, &|cl: &mut Client| {
@@ -2238,16 +2206,17 @@ pub fn run_policy_unit_tests() {
             st.player_summons.push(Summon { uid: 1, kind: "toyguard".into(), name: "Toy Guard".into(), usage: 2, ferocity: 0, extra_dmg: 0, dmg_stacks: 0 });
             st.enemy_summons.push(Summon { uid: 2, kind: "enemy_toy".into(), name: "Toy Guard".into(), usage: 2, ferocity: 0, extra_dmg: 0, dmg_stacks: 0 });
         });
-        check!("Ultimate Surfing Buddy: non Linnea + round 1 + 2 summon", ended && acts.first().map(|x| x.as_str()) == Some("Gioca Ultimate Surfing Buddy!"));
+        check!("Ultimate Surfing Buddy: NON si gioca in round 1", ended && acts.is_empty());
     }
     {
         let (acts, ended, _, _) = run_call_setup("call playCard()", "Linnea", &[], &["Ultimate Surfing Buddy!"], false, false, 0, false, false, &|cl: &mut Client| {
             clear_deck(cl);
             let st = &mut cl.game_mut().state;
+            st.round = 2;
             st.player_summons.push(Summon { uid: 1, kind: "toyguard".into(), name: "Toy Guard".into(), usage: 2, ferocity: 0, extra_dmg: 0, dmg_stacks: 0 });
             st.enemy_summons.push(Summon { uid: 2, kind: "enemy_toy".into(), name: "Toy Guard".into(), usage: 2, ferocity: 0, extra_dmg: 0, dmg_stacks: 0 });
         });
-        check!("Ultimate Surfing Buddy: NON si gioca se attivo Linnea", ended && acts.is_empty());
+        check!("Ultimate Surfing Buddy: si gioca dal R2 anche con Linnea attiva", ended && acts.first().map(|x| x.as_str()) == Some("Gioca Ultimate Surfing Buddy!"));
     }
     {
         let (acts, ended, _, _) = run_call_setup("call playCard()", "Furina", &[], &["Ultimate Surfing Buddy!"], false, false, 0, false, false, &|cl: &mut Client| {
@@ -2257,7 +2226,7 @@ pub fn run_policy_unit_tests() {
             st.player_summons.push(Summon { uid: 1, kind: "toyguard".into(), name: "Toy Guard".into(), usage: 2, ferocity: 0, extra_dmg: 0, dmg_stacks: 0 });
             st.enemy_summons.push(Summon { uid: 2, kind: "enemy_toy".into(), name: "Toy Guard".into(), usage: 2, ferocity: 0, extra_dmg: 0, dmg_stacks: 0 });
         });
-        check!("Ultimate Surfing Buddy: NON si gioca dopo round 3", ended && acts.is_empty());
+        check!("Ultimate Surfing Buddy: si gioca anche dopo il round 3", ended && acts.first().map(|x| x.as_str()) == Some("Gioca Ultimate Surfing Buddy!"));
     }
 
 
@@ -2339,7 +2308,7 @@ pub fn run_policy_unit_tests() {
         let (mut c, mut rt) = make_case("play_MA", "play_MA", "Jahoda", &["Anemo", "Anemo", "Anemo"], &[], false, false, 0, false, false);
         rt.flags[program.flag_index("firstRound").unwrap()] = false;
         let (acts, ended) = run_turn(&mut c, &mut rt);
-        check!("smartSwitch R2: Jahoda ruota comunque a Furina", ended && acts.first().map(|x| x.as_str()) == Some("Cambia in Furina"));
+        check!("smartSwitch R2: Jahoda con Anemo usa Strike prima di ruotare", ended && acts == vec!["Usa skill: Strike While the Arrow's Hot"]);
     }
     {
         let (mut c, mut rt) = make_case("play_MA", "play_MA", "Furina", &["Cryo"], &[], false, false, 0, false, false);
@@ -2404,7 +2373,7 @@ pub fn run_policy_unit_tests() {
 
     // ================= ENDGAME (LINNEA MORTA) =================
     {
-        let (mut c, mut rt) = make_case("play_MA", "play_MA", "Furina", &["Hydro", "Hydro", "Hydro"], &[], false, false, 0, false, false);
+        let (mut c, mut rt) = make_case("play_MA", "play_MA", "Furina", &["Hydro", "Hydro", "Hydro"], &["Cleaning Time"], false, false, 0, false, false);
         {
             let st = &mut c.game_mut().state;
             let li = st.characters.iter().position(|ch| ch.name == "Linnea").unwrap();
@@ -2413,6 +2382,12 @@ pub fn run_policy_unit_tests() {
         let (acts, ended) = run_turn(&mut c, &mut rt);
         let ok = rt.state == "endgame" && acts.iter().any(|a| a == "Usa skill: Soloist's Solicitation");
         check!("endgame: Linnea morta -> stato endgame + attacco Furina", ended && ok);
+    }
+    {
+        let (mut c, mut rt) = make_case("endgame", "endgame", "Furina", &["Hydro", "Hydro", "Hydro"], &[], false, false, 0, false, false);
+        c.game_mut().state.deck.clear();
+        let (acts, ended) = run_turn(&mut c, &mut rt);
+        check!("endgame: mano vuota -> Salon Solitaire prima di Soloist", ended && acts.iter().any(|a| a == "Usa skill: Salon Solitaire"));
     }
     {
         let (mut c, mut rt) = make_case("play_no_MA", "play_no_MA", "Jahoda", &["Anemo", "Cryo", "Cryo"], &[], false, false, 0, false, false);
@@ -2426,14 +2401,14 @@ pub fn run_policy_unit_tests() {
         check!("endgame: Linnea morta -> stato endgame + attacco Jahoda", ended && ok);
     }
     {
-        let (mut c, mut rt) = make_case("endgame", "endgame", "Furina", &["Hydro", "Hydro", "Hydro", "Hydro"], &["Strategize"], false, false, 0, false, false);
+        let (mut c, mut rt) = make_case("endgame", "endgame", "Furina", &["Hydro", "Hydro", "Hydro", "Hydro"], &["Strategize", "Cleaning Time"], false, false, 0, false, false);
         c.game_mut().state.deck.clear();
         let (acts, ended) = run_turn(&mut c, &mut rt);
         let ok = acts.iter().any(|a| a == "Gioca Strategize") && acts.iter().any(|a| a == "Usa skill: Soloist's Solicitation");
         check!("endgame: playCard (Strategize) + attacco Furina", ended && ok);
     }
     {
-        let (mut c, mut rt) = make_case("main", "endgame", "Furina", &["Hydro", "Hydro", "Hydro"], &[], false, false, 0, false, false);
+        let (mut c, mut rt) = make_case("main", "endgame", "Furina", &["Hydro", "Hydro", "Hydro"], &["Cleaning Time"], false, false, 0, false, false);
         {
             let st = &mut c.game_mut().state;
             let li = st.characters.iter().position(|ch| ch.name == "Linnea").unwrap();
@@ -2452,12 +2427,18 @@ pub fn run_policy_unit_tests() {
         check!("playCard: secondo MA refresha discount ed equip", ended && acts.first().map(|x| x.as_str()) == Some("Gioca Master Adventurer su Linnea") && linnea_has_ma && !c.state().ma_discount_used);
     }
     {
+        let (acts, ended, c, _) = run_call_setup("call playCard()", "Linnea", &["Cryo", "Cryo", "Cryo"], &["Master Adventurer", "Cleaning Time"], true, false, 0, true, false, &clear_deck);
+        let linnea_has_ma = c.state().characters.iter().any(|ch| ch.name == "Linnea" && ch.equipment.talent.iter().any(|id| c.data().card(id).map(|cd| cd.name == "Master Adventurer").unwrap_or(false)));
+        let ok = acts.iter().any(|a| a.starts_with("Elemental Tuning")) && acts.iter().any(|a| a == "Gioca Master Adventurer su Linnea");
+        check!("playCard: secondo MA off-color + fodder -> tuning poi equip", ended && ok && linnea_has_ma && !c.state().ma_discount_used);
+    }
+    {
         let (acts, ended, _, _) = run_call_setup("call playCard()", "Linnea", &["Geo", "Geo"], &["Witch's Homework"], true, false, 0, true, false, &clear_deck);
         check!("playCard: Witch cerca talenti finché non ne ha 2", ended && acts.first().map(|x| x.as_str()) == Some("Gioca Witch's Homework"));
     }
     {
         let (acts, ended, _, _) = run_call_setup("call playCard()", "Linnea", &["Geo", "Geo", "Geo", "Geo"], &["Witch's Homework", "Master Adventurer"], false, false, 0, false, false, &clear_deck);
-        check_actions!("playCard: prima MA se in mano, poi Witch con 1 talento trovato", acts, vec!["Gioca Master Adventurer su Linnea", "Gioca Witch's Homework", "Gioca Silver Capybara"]);
+        check_actions!("playCard: prima MA in mano, Witch, Capture, poi Silver", acts, vec!["Gioca Master Adventurer su Linnea", "Gioca Witch's Homework", "Usa skill: Capture Protocol", "Gioca Silver Capybara"]);
         check!("playCard: MA poi Witch finisce turno", ended);
     }
     {
@@ -2469,7 +2450,7 @@ pub fn run_policy_unit_tests() {
         check!("use_attack: attacco non a 1 dado + MA in mano -> gioca MA", ended && acts.first().map(|x| x.as_str()) == Some("Gioca Master Adventurer su Linnea"));
     }
     {
-        let (acts, ended, _, _) = run_call_setup("call playCard()", "Linnea", &["Geo", "Geo", "Geo"], &["Fell Dragon's Awakening"], true, false, 0, true, false, &|cl: &mut Client| {
+        let (acts, ended, _, _) = run_call_setup("call playCard()", "Linnea", &["Geo", "Geo", "Geo"], &["Fell Dragon's Awakening"], false, false, 0, false, false, &|cl: &mut Client| {
             clear_deck(cl);
             cl.game_mut().state.flags.fell_summon_discards = 3;
         });
@@ -2491,8 +2472,19 @@ pub fn run_policy_unit_tests() {
         check!("playCard: A Blessing overflow mano >=9 su summon", ended && ok);
     }
     {
-        let (acts, ended, _, _) = run_call_setup("call playCard()", "Linnea", &["Geo", "Geo", "Geo", "Geo", "Geo"], &["Purr-loined Treasure Flask"], true, false, 0, true, false, &clear_deck);
-        check!("playCard: Purr con >=5 dadi", ended && acts.first().map(|x| x.as_str()) == Some("Gioca Purr-loined Treasure Flask"));
+        let (acts, ended, _, _) = run_call_setup("call playCard()", "Linnea", &["Cryo", "Cryo", "Cryo", "Cryo", "Cryo"], &["Purr-loined Treasure Flask"], true, false, 0, true, false, &|cl: &mut Client| {
+            clear_deck(cl);
+            cl.game_mut().state.enemy.hp = 4;
+        });
+        check!("playCard: Purr NON letale (4 HP) non viene giocata", ended && !acts.iter().any(|a| a.contains("Purr")));
+    }
+    {
+        let (acts, ended, _, _) = run_call_setup("call playCard()", "Linnea", &["Geo", "Geo", "Geo", "Geo"], &["Purr-loined Treasure Flask"], false, false, 0, false, false, &|cl: &mut Client| {
+            clear_deck(cl);
+            cl.game_mut().state.enemy.hp = 2;
+        });
+        let normal_first = acts.first().map(|x| x.as_str()) == Some("Usa skill: Capture Protocol");
+        check!("playCard: a 2 HP usa l'attacco normale, non Purr", ended && normal_first && !acts.iter().any(|a| a.contains("Purr")));
     }
 
     // ================= LETHAL FAST-PATH / ENDGAME SKILLS =================

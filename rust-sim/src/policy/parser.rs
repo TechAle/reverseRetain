@@ -675,16 +675,31 @@ fn parse_action(toks: &[Tok], data: &Data, flags: &mut Vec<String>, lineno: usiz
             let Some(Tok::Str(query)) = toks.get(1) else { return Err(format!("line {lineno}: playCardTune richiede il nome carta tra virgolette")); };
             let card = resolve_card(data, query).map_err(|e| format!("line {lineno}: {e}"))?;
             let mut target = TargetSel::Best;
+            let mut avoid: Vec<String> = Vec::new();
             let mut i = 2;
             while i < toks.len() {
                 match &toks[i] {
                     Tok::Ident(x) if x.eq_ignore_ascii_case("on") || x.eq_ignore_ascii_case("target") => {
                         let (t, ni) = parse_target(toks, i + 1, lineno)?; target = t; i = ni;
                     }
+                    Tok::Ident(x) if x.eq_ignore_ascii_case("avoid") || x.eq_ignore_ascii_case("blacklist") => {
+                        i += 1;
+                        while i < toks.len() {
+                            match &toks[i] {
+                                Tok::Sym(sm) if sm == "," => { i += 1; }
+                                Tok::Str(q) => {
+                                    let c = resolve_card(data, q).map_err(|e| format!("line {lineno}: {e}"))?;
+                                    avoid.push(c.id.clone()); i += 1;
+                                }
+                                Tok::Ident(x2) if x2.eq_ignore_ascii_case("on") || x2.eq_ignore_ascii_case("target") => break,
+                                _ => return Err(format!("line {lineno}: token inatteso in blacklist playCardTune: {:?}", toks[i])),
+                            }
+                        }
+                    }
                     _ => return Err(format!("line {lineno}: token inatteso dopo playCardTune: {:?}", toks[i])),
                 }
             }
-            Ok(PolicyAction::PlayCardTune { card_id: card.id.clone(), card_query: query.clone(), target })
+            Ok(PolicyAction::PlayCardTune { card_id: card.id.clone(), card_query: query.clone(), target, avoid })
         }
         "skill" => {
             match toks.get(1) {
